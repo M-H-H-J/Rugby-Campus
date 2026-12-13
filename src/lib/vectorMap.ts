@@ -163,7 +163,13 @@ export function mountVectorMap(container: HTMLElement, { style, onSelect, timeou
     map.addLayer({ id: `${SOURCE}-index`, type: 'circle', source: SOURCE, paint: { 'circle-radius': 0, 'circle-opacity': 0 } });
   };
 
-  map.on('styledata', () => { if (!sourceReady && !map.getSource(SOURCE)) syncSource(); });
+  // The last styledata event can fire before isStyleLoaded() is true, so keep trying on each frame until the source exists.
+  const addSourceWhenReady = () => {
+    if (destroyed || map.getSource(SOURCE)) { map.off('render', addSourceWhenReady); map.off('styledata', addSourceWhenReady); return; }
+    syncSource();
+  };
+  map.on('styledata', addSourceWhenReady);
+  map.on('render', addSourceWhenReady);
   map.on('sourcedata', (e: MapSourceDataEvent) => {
     if (e.sourceId !== SOURCE || !e.isSourceLoaded) return;
     if (!sourceReady) sourceReady = true;

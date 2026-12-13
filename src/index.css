@@ -163,7 +163,7 @@ a:has(> .press-card):focus-visible, a.group:focus-visible { outline-offset: 4px;
 .rc-cluster {
   display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
   border-radius: 9999px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(7, 27, 51, 0.4);
-  background: theme('colors.navy'); color: #fff;
+  background: theme('colors.dark'); color: #fff;
   font: 700 13px/1 'Libre Franklin', sans-serif; font-variant-numeric: tabular-nums;
   transition: transform var(--rc-fast) var(--rc-ease-out);
 }
