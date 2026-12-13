@@ -1,12 +1,35 @@
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/config';
 
-let client: SupabaseClient | null = null;
+// Plain fetch to Supabase's REST API (PostgREST) with the public anon key, instead of the full supabase-js client:
+// the site only ever inserts a row or reads the colleges table. Row-level security still decides what the key can do.
+export interface RestError { message: string; code?: string }
+export interface RestResult<T> { data: T | null; error: RestError | null }
 
-export function getSupabase(): SupabaseClient | null {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
-  if (!client) client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  return client;
+export const supabaseConfigured = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+function restUrl(path: string) { return `${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${path}`; }
+const restHeaders = () => ({ apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` });
+
+async function restError(r: Response): Promise<RestError> {
+  const body = await r.json().catch(() => ({})) as { message?: string; code?: string };
+  return { message: body.message || `HTTP ${r.status}`, code: body.code };
+}
+
+/** Inserts one row. Never throws: a network failure comes back as an error. */
+export async function restInsert(table: string, row: Record<string, unknown>): Promise<{ error: RestError | null }> {
+  try {
+    const r = await fetch(restUrl(table), { method: 'POST', headers: { ...restHeaders(), 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+    return { error: r.ok ? null : await restError(r) };
+  } catch { return { error: { message: 'network', code: '' } }; }
+}
+
+/** Reads rows, e.g. restSelect('colleges', 'select=*&order=name'). Never throws. */
+export async function restSelect<T = Record<string, unknown>>(table: string, query: string): Promise<RestResult<T[]>> {
+  try {
+    const r = await fetch(`${restUrl(table)}?${query}`, { headers: { ...restHeaders(), Accept: 'application/json' } });
+    if (!r.ok) return { data: null, error: await restError(r) };
+    return { data: (await r.json()) as T[], error: null };
+  } catch { return { data: null, error: { message: 'network', code: '' } }; }
 }
 
 export type EmailSource = 'coach_unlock' | 'training_program' | 'newsletter' | 'article_notify' | 'search_shortlist';
@@ -19,12 +42,11 @@ function ping(path: string, body: Record<string, unknown>): void {
 
 /** True only when the address was stored (or was already there). The thank-you email goes out after that. */
 export async function captureEmail(email: string, source: EmailSource): Promise<boolean> {
-  const sb = getSupabase();
   let saved = true;
-  if (!sb) {
+  if (!supabaseConfigured()) {
     console.info(`[RugbyCampus] email captured (no DB configured): ${email} — ${source}`);
   } else {
-    const { error } = await sb.from('email_subscribers').insert({ email, source }).then((r) => r, () => ({ error: { message: 'network', code: '' } }));
+    const { error } = await restInsert('email_subscribers', { email, source });
     if (error && error.code !== '23505' && !error.message.includes('duplicate')) {
       console.error('captureEmail failed:', error.message);
       saved = false;
@@ -42,31 +64,29 @@ export async function submitContact(msg: ContactMessage): Promise<boolean> {
   const mailed = fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...msg, website: '' }) })
     .then(async (r) => r.ok && (await r.json().catch(() => ({}))).notified === true)
     .catch(() => false);
-  const sb = getSupabase();
-  const saved = sb
-    ? sb.from('contacts').insert(msg).then(({ error }) => {
+  const saved = supabaseConfigured()
+    ? restInsert('contacts', { ...msg }).then(({ error }) => {
       if (error) console.error('submitContact failed:', error.message);
       return !error;
-    }, () => false)
+    })
     : Promise.resolve(false);
   const [a, b] = await Promise.all([mailed, saved]);
   return a || b;
 }
 
 
-export interface CoachingEnquiry { firstName: string; lastName: string; age: string; location: string; position: string; email: string; whatsapp: string; website?: string }
+export interface CoachingEnquiry { role: string; firstName: string; lastName: string; age: string; location: string; position: string; email: string; parentEmail?: string; whatsapp?: string; website?: string }
 
 /** Paid-coaching form. Emails Hugh via /api/coaching-enquiry and saves a copy to the existing contacts table (type 'coaching'). True if either worked. */
 export async function submitCoachingEnquiry(q: CoachingEnquiry): Promise<boolean> {
   const mailed = fetch('/api/coaching-enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q) })
     .then(async (r) => r.ok && (await r.json().catch(() => ({}))).notified === true)
     .catch(() => false);
-  const sb = getSupabase();
-  const saved = sb && !q.website
-    ? sb.from('contacts').insert({
+  const saved = supabaseConfigured() && !q.website
+    ? restInsert('contacts', {
       name: `${q.firstName} ${q.lastName}`, email: q.email, type: 'coaching',
-      message: `Age: ${q.age}\nWhere they live: ${q.location}\nPosition: ${q.position}\nWhatsApp: ${q.whatsapp}`,
-    }).then(({ error }) => !error, () => false)
+      message: `Filled in by: ${q.role}\nAge: ${q.age}\nWhere they live: ${q.location}\nPosition: ${q.position}\nParent email: ${q.parentEmail || '(none)'}\nWhatsApp: ${q.whatsapp || '(none)'}`,
+    }).then(({ error }) => !error)
     : Promise.resolve(false);
   const [a, b] = await Promise.all([mailed, saved]);
   return a || b;

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { colleges as bundled, College } from '@/data/colleges';
 import { sortColleges } from '@/lib/collegeOrder';
-import { getSupabase } from '@/lib/supabase';
+import { restSelect, supabaseConfigured } from '@/lib/supabase';
 
 // Lookup bundled data by slug for merging with Supabase
 const bundledBySlug = new Map(bundled.map((c) => [c.slug, c]));
@@ -123,10 +123,9 @@ let remote: Promise<College[] | null> | null = null;
 let remoteResult: College[] | null = null;
 
 export function loadRemoteColleges(): Promise<College[] | null> {
-  const sb = getSupabase();
-  if (!sb) return Promise.resolve(null);
+  if (!supabaseConfigured()) return Promise.resolve(null);
   if (!remote) {
-    remote = Promise.resolve(sb.from('colleges').select('*').order('name')).then(({ data: rows, error }) => {
+    remote = restSelect('colleges', 'select=*&order=name').then(({ data: rows, error }) => {
       const live = rows ? dropRetired(rows as Record<string, unknown>[]) : [];
       if (error || live.length === 0) { remote = null; return null; }
       remoteResult = mergeRemote(live);
