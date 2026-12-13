@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ArrowRight, Check } from 'lucide-react';
 import { useColleges } from '@/lib/useColleges';
 import { usePageMeta } from '@/lib/usePageMeta';
-import { articles } from '@/data/articles';
+import type { Article } from '@/data/articles';
 import USMap from '@/components/USMap';
 import { captureEmail } from '@/lib/supabase';
 import { useSaveState } from '@/lib/useSaveState';
@@ -26,7 +26,15 @@ export default function Home() {
   const [findHint, setFindHint] = useState(false);
 
   const featured = pickTopPrograms(colleges);
-  const fullArticles = articles.filter((a) => !a.content.startsWith('Coming soon'));
+  // Guide text is only needed below the fold, so it stays out of the first download.
+  const [fullArticles, setFullArticles] = useState<Article[]>([]);
+  useEffect(() => {
+    let off = false;
+    import('@/data/articles').then(({ articles }) => {
+      if (!off) setFullArticles(articles.filter((a) => !a.content.startsWith('Coming soon')));
+    }).catch(() => undefined);
+    return () => { off = true; };
+  }, []);
   const [lead, ...rest] = fullArticles;
 
   const handleSubscribe = async (e: React.FormEvent) => {
@@ -49,9 +57,6 @@ export default function Home() {
             <h1 className="font-heading text-[44px] md:text-[64px] leading-[0.95] tracking-[-0.03em] text-ink">
               {HOME_HEADLINE}
             </h1>
-            <p className="mt-5 text-[14px] text-muted">
-              Built by <Link href="/about" className="text-navy font-medium underline underline-offset-2">Hugh Johnston</Link>, 2023 NCR D1 national championship coach.
-            </p>
             <form onSubmit={(e) => {
               e.preventDefault();
               if (find.trim().length >= 3) navigate('/colleges?find=' + encodeURIComponent(find.trim().slice(0, 300)));
@@ -61,7 +66,7 @@ export default function Home() {
               <input id="home-find" value={find} onChange={(e) => { setFind(e.target.value); setFindHint(false); }} maxLength={300} placeholder="Engineering, good rugby, mild winters"
                 aria-describedby={findHint ? 'home-find-hint' : undefined}
                 className="flex-1 min-w-0 bg-transparent border-b-2 border-ink py-2 font-heading text-[18px] sm:text-[22px] outline-none placeholder:text-faint" />
-              <button className="btn bg-navy text-white px-4 py-2.5 rounded-md text-[13px] font-semibold">Find colleges</button>
+              <button className="btn bg-gold text-dark px-5 py-2.5 min-h-[44px] rounded-md text-[14px] font-bold">Find colleges</button>
             </form>
             {findHint && <p id="home-find-hint" role="status" className="mt-2 text-[13px] text-muted">Type a short sentence about what you want in a college, like the example above.</p>}
             <p className="mt-6 text-[13px] text-muted tabular-nums">{colleges.length} men's programs across CRAA D1A and NCR D1.</p>
@@ -70,7 +75,7 @@ export default function Home() {
             <Link href="/map" className="block" aria-label="Open the interactive map">
               <USMap colleges={colleges} onSelect={() => navigate('/map')} height={420} interactive={false} />
             </Link>
-            <Link href="/map" className="btn mt-4 inline-flex items-center gap-2 bg-navy text-white px-5 py-2.5 rounded-md text-[13px] font-semibold">
+            <Link href="/map" className="mt-4 inline-flex items-center gap-2 min-h-[44px] text-[14px] font-semibold text-navy hover:text-navy-deep">
               Explore the map <ArrowRight size={14} />
             </Link>
           </div>
@@ -87,9 +92,9 @@ export default function Home() {
             <figcaption className="mt-2 text-[12.5px] text-faint">{HUGH_PHOTOS.westPoint.caption}</figcaption>
           </figure>
           <div className="md:col-span-6 lg:col-span-7">
-            <p className="kicker mb-3">Built by a coach</p>
+            <p className="kicker mb-3">Built by a former student-athlete turned coach</p>
             <p className="font-heading text-[24px] md:text-[30px] leading-snug text-ink max-w-xl">
-              I played at Notre Dame College, then coached the team to the 2023 NCR D1 national championship.
+              I loved my time in the USA playing and coaching collegiate rugby union. I'd love to help other rugby players pursue their dream too!
             </p>
             <Link href="/about" className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-navy">
               Why I built this <ArrowRight size={14} />
@@ -194,12 +199,12 @@ export default function Home() {
             <p className="kicker mb-4 !text-white/80">New guides by email</p>
             <h2 className="font-heading text-[32px] md:text-[44px] text-white leading-[1.1] tracking-[-0.02em] mb-5">New guides, when they're worth sending.</h2>
             <p className="text-white/50 text-[16px] leading-relaxed mb-8 max-w-lg">
-              Program updates, recruitment windows and new guides. A short email, only when there's something worth sending.
+              Program updates, results and tier changes, and new guides. A short email, only when there's something worth sending.
             </p>
             {subscribeState === 'done' ? (
               <>
               <p className="inline-flex items-center gap-2 text-[15px] text-white font-medium">
-                <Check size={18} className="text-gold" /> You're on the list. Welcome aboard.
+                <Check size={18} /> You're on the list. Welcome aboard.
               </p>
               <FoundUsPrompt context="newsletter" dark className="mt-5 max-w-md" />
               </>
@@ -209,9 +214,10 @@ export default function Home() {
                 <input
                   type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email"
-                  className="flex-1 min-w-0 px-4 py-3.5 rounded-md bg-white/10 border border-white/15 text-white text-[15px] outline-none placeholder:text-white/40 focus:border-white/40 transition-colors"
+                  aria-label="Your email"
+                  className="flex-1 min-w-0 px-4 py-3.5 rounded-md bg-white/10 border border-white/15 text-white text-[16px] sm:text-[15px] outline-none placeholder:text-white/40 focus:border-white/40 transition-colors"
                 />
-                <button type="submit" disabled={subscribeState === 'busy'} className="btn bg-gold text-dark px-6 py-3.5 rounded-md text-[14px] font-bold whitespace-nowrap disabled:opacity-60">
+                <button type="submit" disabled={subscribeState === 'busy'} className="btn border border-white/70 text-white px-6 py-3.5 rounded-md text-[14px] font-bold whitespace-nowrap hover:border-white disabled:opacity-60">
                   {subscribeState === 'busy' ? 'Subscribing…' : 'Subscribe'}
                 </button>
               </form>
