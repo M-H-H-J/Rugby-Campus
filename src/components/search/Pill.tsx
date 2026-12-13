@@ -1,8 +1,8 @@
 import type { Check } from '@/lib/search/match';
 
 const STYLE = {
-  match: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  miss: 'bg-amber-50 text-amber-900 border-amber-200',
+  match: 'bg-fit-bg text-fit border-fit-line',
+  miss: 'bg-miss-bg text-miss border-miss-line',
   unknown: 'bg-line/60 text-muted border-line',
 } as const;
 const MARK = { match: '✓', miss: '✗', unknown: '?' } as const;

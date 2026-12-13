@@ -3,7 +3,14 @@ import { useLocation, Link } from 'wouter';
 import { Search, Map as MapIcon } from 'lucide-react';
 import { useColleges } from '@/lib/useColleges';
 import { usePageMeta } from '@/lib/usePageMeta';
-import { TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, TIER_GUIDE_NOTE, Tier, type College } from '@/data/colleges';
+import { TIER_LABELS, TIER_ORDER, TIER_SUBLINE, TIER_GUIDE_NOTE, Tier, type College } from '@/data/colleges';
+import { PAGE_META } from '@/data/pageMeta';
+import { SEASON_LINE } from '@/lib/seasonLine';
+import { COST_DISCLAIMER } from '@/lib/search/cost';
+import type { CollegeFacts } from '@/lib/search/facts';
+import { useFacts } from '@/lib/search/useFacts';
+import { directoryLine } from '@/lib/directoryLine';
+import { useShortlist } from '@/lib/useShortlist';
 import { sortColleges } from '@/lib/collegeOrder';
 import { hasExactAlias, matchesCollegeQuery } from '@/lib/collegeAliases';
 import { readParam, writeParams } from '@/lib/search/urlState';
@@ -31,30 +38,52 @@ function TierHeading({ tier, count }: { tier: Tier; count: number }) {
   );
 }
 
-function PhotoGrid({ items }: { items: College[] }) {
+type Facts = Record<string, CollegeFacts> | null;
+
+/** Tier 1: photo cards from the small breakpoint up; compact rows with a 72px photo on phones, so Tier 2 isn't 2,600px down. */
+function PhotoGrid({ items, facts }: { items: College[]; facts: Facts }) {
   return (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 min-w-0">
-      {items.map((c) => (
-        <Link key={c.slug} href={`/colleges/${c.slug}`} className="group">
-          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-line mb-3">
-            {c.imageUrl && <CampusPhoto src={c.imageUrl} alt={`${c.name} campus`} size="card" width={800} height={600} className="card-img w-full h-full object-cover" />}
-          </div>
-          <h3 className="font-heading text-[20px] leading-snug text-ink group-hover:text-navy">{c.name}</h3>
-          <p className="text-[13px] text-muted mt-1">{c.location}</p>
-          <p className="text-[12px] text-faint mt-1">{c.conference}</p>
-        </Link>
-      ))}
-    </div>
+    <>
+      <ul className="sm:hidden border-t border-line min-w-0">
+        {items.map((c) => (
+          <li key={c.slug} className="border-b border-line">
+            <Link href={`/colleges/${c.slug}`} className="group flex items-center gap-3 py-3 min-w-0">
+              <span className="w-[72px] h-[72px] shrink-0 rounded-md overflow-hidden bg-line">
+                {c.imageUrl && <CampusPhoto src={c.imageUrl} alt="" size="thumb" width={72} height={72} className="w-full h-full object-cover" />}
+              </span>
+              <span className="min-w-0">
+                <span className="block font-heading text-[18px] leading-snug text-ink group-hover:text-navy break-words">{c.name}</span>
+                <span className="block text-[13px] text-muted">{c.location} · {c.conference}</span>
+                <span className="block text-[12px] text-faint mt-0.5 tabular-nums">{directoryLine(c, facts?.[c.slug])}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 min-w-0">
+        {items.map((c) => (
+          <Link key={c.slug} href={`/colleges/${c.slug}`} className="group">
+            <div className="aspect-[4/3] rounded-lg overflow-hidden bg-line mb-3">
+              {c.imageUrl && <CampusPhoto src={c.imageUrl} alt={`${c.name} campus`} size="card" width={800} height={600} className="card-img w-full h-full object-cover" />}
+            </div>
+            <h3 className="font-heading text-[20px] leading-snug text-ink group-hover:text-navy">{c.name}</h3>
+            <p className="text-[13px] text-muted mt-1">{c.location} · {c.conference}</p>
+            <p className="text-[12px] text-faint mt-1 tabular-nums">{directoryLine(c, facts?.[c.slug])}</p>
+          </Link>
+        ))}
+      </div>
+    </>
   );
 }
 
-function ProgramList({ items }: { items: College[] }) {
+function ProgramList({ items, facts }: { items: College[]; facts: Facts }) {
   return (
     <div className="grid sm:grid-cols-2 gap-x-10 min-w-0">
       {items.map((c) => (
         <Link key={c.slug} href={`/colleges/${c.slug}`} className="block py-2.5 border-b border-line min-w-0">
           <span className="block text-[15px] text-ink font-medium break-words">{c.name}</span>
-          <span className="text-[13px] text-muted">{c.location} · {c.conference}</span>
+          <span className="block text-[13px] text-muted">{c.location} · {c.conference}</span>
+          <span className="block text-[12px] text-faint mt-0.5 tabular-nums">{directoryLine(c, facts?.[c.slug])}</span>
         </Link>
       ))}
     </div>
@@ -66,8 +95,10 @@ const asTier = (v: string): 'all' | Tier => ((TIER_ORDER as string[]).includes(v
 const asType = (v: string): TypeFilter => (['Varsity', 'Club', 'unconfirmed'].includes(v) ? (v as TypeFilter) : 'all');
 
 export default function Colleges() {
-  usePageMeta('Best College Rugby Programs in America', `Best college rugby programs in America for ${SEASON_LABEL.split(' ·')[0].replace(' season', '')}, grouped into Tier 1 to Tier 4 across CRAA D1A and NCR D1, with coach contacts and campus facts.`);
+  usePageMeta(PAGE_META['/colleges'].title, PAGE_META['/colleges'].description);
   const { colleges } = useColleges();
+  const facts = useFacts();
+  const shortlist = useShortlist();
   const [location] = useLocation();
 
   const initialFind = useMemo(() => readParam('find').slice(0, 300), [location]);
@@ -111,9 +142,10 @@ export default function Colleges() {
       {/* Heading row */}
       <div className="flex items-start justify-between gap-3 mb-6">
         <div className="min-w-0">
-          <h1 className="font-heading text-[30px] md:text-[38px] leading-[1.05] text-ink">College rugby programs</h1>
+          <h1 className="font-heading text-[30px] md:text-[38px] leading-[1.05] text-ink">College rugby programs in America</h1>
           <p className="mt-2 text-[14px] text-ink/80">{TIER_GUIDE_NOTE} Tier 1 is the strongest group.</p>
-          <p className="mt-1 text-[12px] text-faint">{SEASON_LABEL}</p>
+          <p className="mt-1 text-[12px] text-faint">{SEASON_LINE}</p>
+          <a href="#shortlist" className="mt-2 inline-flex items-center min-h-[32px] text-[13px] font-semibold text-navy">Your shortlist ({shortlist.length})</a>
         </div>
         <Link href="/map" className="btn inline-flex items-center gap-1.5 shrink-0 bg-white border border-line text-ink px-3 py-1.5 min-h-[44px] rounded-md text-[12px] font-medium hover:border-navy/30">
           <MapIcon size={14} /> Map
@@ -144,7 +176,7 @@ export default function Colleges() {
               </button>
             ))}
           </div>
-          <div className="flex items-center w-full sm:w-auto sm:max-w-[220px] bg-white border border-line rounded-md px-2 focus-within:border-navy transition-colors">
+          <div className="flex items-center w-full sm:w-auto sm:max-w-[220px] bg-white border border-line-strong rounded-md px-2 focus-within:border-navy transition-colors">
             <Search size={12} className="text-faint flex-shrink-0" />
             <input
               type="text" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search college name"
@@ -186,19 +218,20 @@ export default function Colleges() {
       ) : (
         <>
           <p className="text-[15px] text-ink mb-1">
-            {filtersOn ? `${filtered.length} of ${colleges.length} Division I programs.` : `${colleges.length} Division I programs. Same division, very different standard.`}
+            {filtersOn ? `${filtered.length} of ${colleges.length} programs across CRAA D1A and NCR D1.` : `${colleges.length} programs across CRAA D1A and NCR D1. Same divisions, very different standards.`}
           </p>
           <p className="text-[14px] text-muted mb-2">This list is men's rugby. Women's programs aren't up yet.</p>
+          <p className="text-[12px] text-faint">Costs are {COST_DISCLAIMER.charAt(0).toLowerCase() + COST_DISCLAIMER.slice(1)} Public universities show the out-of-state price.</p>
           {grouped.filter((g) => g.tier === 'championship').map(({ tier, items }) => (
             <section key={tier} className="mt-8 grid md:grid-cols-[14rem_1fr] gap-4 md:gap-10 border-t border-line pt-8 min-w-0">
               <TierHeading tier={tier} count={items.length} />
-              <PhotoGrid items={items} />
+              <PhotoGrid items={items} facts={facts} />
             </section>
           ))}
           {grouped.filter((g) => g.tier !== 'championship').map(({ tier, items }) => (
             <section key={tier} className="mt-8 grid md:grid-cols-[14rem_1fr] gap-4 md:gap-10 border-t border-line pt-8 min-w-0">
               <TierHeading tier={tier} count={items.length} />
-              <ProgramList items={items} />
+              <ProgramList items={items} facts={facts} />
             </section>
           ))}
         </>

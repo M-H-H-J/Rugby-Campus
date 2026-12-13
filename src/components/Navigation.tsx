@@ -41,7 +41,7 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-5">
         <div className="flex justify-between items-center h-14">
           <Link href="/" className="flex items-center" aria-label="Rugby Campus home">
-            <img src="/logo.png" alt="Rugby Campus" className="h-9 w-auto" />
+            <img src="/logo.png" alt="Rugby Campus" width={97} height={36} className="h-9 w-auto" />
           </Link>
 
           <div className="hidden md:flex items-center gap-6">
@@ -49,6 +49,7 @@ export default function Navigation() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
                 className={`relative text-[13px] font-medium transition-colors py-1 ${
                   isActive(item.href) ? 'text-ink' : 'text-muted hover:text-ink'
                 }`}
@@ -76,6 +77,7 @@ export default function Navigation() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
               className={`block px-5 py-3 text-[14px] font-medium border-b border-line ${
                 isActive(item.href) ? 'text-navy' : 'text-muted'
               }`}
