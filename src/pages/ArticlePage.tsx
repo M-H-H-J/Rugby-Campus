@@ -9,7 +9,7 @@ import SaveError from '@/components/SaveError';
 import PrivacyNote from '@/components/PrivacyNote';
 import FoundUsPrompt from '@/components/FoundUsPrompt';
 import { usePageMeta, useNoindex } from '@/lib/usePageMeta';
-import { startsTable, readTable } from '@/lib/markdownTable';
+import { startsTable, readTable, headingId, guideSections, GUIDES_WITH_CONTENTS } from '@/lib/markdownTable';
 import { guideCard } from '@/data/shareImages';
 import RuleTable from '@/components/RuleTable';
 
@@ -37,9 +37,9 @@ function renderContent(content: string) {
     if (line.startsWith('### ')) {
       elements.push(<h3 key={i} className="font-heading text-[22px] text-ink mt-9 mb-3">{line.slice(4)}</h3>);
     } else if (line.startsWith('## ')) {
-      elements.push(<h2 key={i} className="font-heading text-[27px] text-ink mt-12 mb-4 leading-[1.2]">{line.slice(3)}</h2>);
+      elements.push(<h2 key={i} id={headingId(line.slice(3))} className="font-heading text-[27px] text-ink mt-12 mb-4 leading-[1.2] scroll-mt-20 max-w-[38rem]">{line.slice(3)}</h2>);
     } else if (line.startsWith('**') && line.endsWith('**')) {
-      elements.push(<p key={i} className="font-heading text-[17.5px] font-semibold text-ink mt-5 mb-2">{line.slice(2, -2)}</p>);
+      elements.push(<p key={i} className="font-heading text-[17.5px] font-semibold text-ink mt-5 mb-2 max-w-[38rem]">{line.slice(2, -2)}</p>);
     } else if (line.startsWith('- ')) {
       // Collect consecutive list items
       const items: string[] = [];
@@ -48,7 +48,7 @@ function renderContent(content: string) {
         i++;
       }
       elements.push(
-        <ul key={`list-${i}`} className="space-y-2 my-4">
+        <ul key={`list-${i}`} className="space-y-2 my-4 max-w-[38rem]">
           {items.map((item, j) => (
             <li key={j} className="flex items-start gap-3 font-heading text-[17.5px] text-ink/85 leading-[1.7]">
               <span className="w-1.5 h-1.5 rounded-full bg-navy mt-[11px] flex-shrink-0" />
@@ -65,7 +65,7 @@ function renderContent(content: string) {
         i++;
       }
       elements.push(
-        <ol key={`ol-${i}`} className="space-y-2 my-4 list-decimal list-inside">
+        <ol key={`ol-${i}`} className="space-y-2 my-4 list-decimal list-inside max-w-[38rem]">
           {items.map((item, j) => (
             <li key={j} className="font-heading text-[17.5px] text-ink/85 leading-[1.7]">
               <span dangerouslySetInnerHTML={{ __html: formatInline(item) }} />
@@ -75,7 +75,7 @@ function renderContent(content: string) {
       );
       continue;
     } else {
-      elements.push(<p key={i} className="font-heading text-[17.5px] text-ink/85 leading-[1.75] mb-5" dangerouslySetInnerHTML={{ __html: formatInline(line) }} />);
+      elements.push(<p key={i} className="font-heading text-[17.5px] text-ink/85 leading-[1.75] mb-5 max-w-[38rem]" dangerouslySetInnerHTML={{ __html: formatInline(line) }} />);
     }
     i++;
   }
@@ -121,7 +121,7 @@ function NotifyForm() {
   return (
     <>
     <form className="flex flex-col sm:flex-row gap-3 max-w-sm mx-auto" onSubmit={async (e) => { e.preventDefault(); await run(() => captureEmail(email, 'article_notify')); }}>
-      <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className="flex-1 px-4 py-3 rounded-md border border-line text-[14px] outline-none focus:border-navy transition-colors" />
+      <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" aria-label="Your email" className="flex-1 px-4 py-3 rounded-md border border-line-strong text-[16px] sm:text-[14px] outline-none focus:border-navy transition-colors" />
       <button type="submit" disabled={state === 'busy'} className="btn px-5 py-3 bg-navy text-white rounded-md text-[13px] font-semibold whitespace-nowrap disabled:opacity-60">Notify me</button>
     </form>
     {state === 'failed' && <SaveError className="mt-3 text-center" />}
@@ -157,6 +157,16 @@ export default function ArticlePage() {
           By <Link href="/about" className="text-ink font-medium hover:text-navy">Hugh Johnston</Link>
           {' · '}Updated <time dateTime={article.updatedDate}>{formatGuideDate(article.updatedDate)}</time>
         </p>
+        {!isComingSoon && GUIDES_WITH_CONTENTS.includes(article.slug) && (
+          <nav aria-label="In this guide" className="mt-6 border-t border-line pt-4">
+            <p className="kicker mb-2">In this guide</p>
+            <ol className="space-y-1 text-[14px]">
+              {guideSections(article.content).map((sct) => (
+                <li key={sct.id}><a href={`#${sct.id}`} className="inline-flex min-h-[32px] items-center text-navy font-medium hover:text-navy-deep">{sct.title}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
       </header>
 
       <hr className="border-line mb-10" />

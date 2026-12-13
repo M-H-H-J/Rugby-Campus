@@ -1,9 +1,10 @@
 import { Link } from 'wouter';
 import { usePageMeta } from '@/lib/usePageMeta';
 import { articles } from '@/data/articles';
+import { PAGE_META } from '@/data/pageMeta';
 
 export default function Learn() {
-  usePageMeta('College Rugby Guides', 'Guides on how US college rugby works: structure, programs, rankings, and what to know before you commit.');
+  usePageMeta(PAGE_META['/learn'].title, PAGE_META['/learn'].description);
   const full = articles.filter((a) => !a.content.startsWith('Coming soon'));
   const stubs = articles.filter((a) => a.content.startsWith('Coming soon'));
 

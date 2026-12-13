@@ -40,3 +40,16 @@ export function tablesIn(content: string): MdTable[] {
   }
   return out;
 }
+
+/** Anchor id for a guide's "## " heading, the same on the live page and in the prerendered HTML. */
+export function headingId(text: string): string {
+  return text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+}
+
+/** The "## " headings of a guide, for its "In this guide" jump links. */
+export function guideSections(content: string): { id: string; title: string }[] {
+  return content.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('## ')).map((l) => ({ id: headingId(l.slice(3)), title: l.slice(3) }));
+}
+
+/** Guides long enough to open with an "In this guide" list. */
+export const GUIDES_WITH_CONTENTS: readonly string[] = ['best-rugby-colleges-usa'];

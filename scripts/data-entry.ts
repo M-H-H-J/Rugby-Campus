@@ -1,4 +1,4 @@
-export { colleges, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, collegeUpdated, tierNumber } from '@/data/colleges';
+export { colleges, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, DATA_REVIEWED, collegeUpdated, tierNumber } from '@/data/colleges';
 export { articles, formatGuideDate } from '@/data/articles';
 export { SITE_URL, SITE_NAME, CONTACT_EMAIL, HOME_HEADLINE, homeDescription, MONEY_LINE, HUGH_TITLE, HUGH_SOURCES } from '@/config';
 export { costText } from '@/lib/search/cost';
@@ -7,3 +7,7 @@ export { shareCardFor, guideCard, OG_WIDTH, OG_HEIGHT } from '@/data/shareImages
 export { campusSources, CAMPUS_SIZES } from '@/lib/campusImage';
 export { startsTable, readTable } from '@/lib/markdownTable';
 export { KEY_FACTS, GUIDE_TAKEAWAYS } from '@/data/siteFacts';
+export { PAGE_META, fullTitleFor, mapDescription } from '@/data/pageMeta';
+export { collegeTitle, collegeMetaDescription, collegeShareCard, monthYear } from '@/lib/collegeMeta';
+export { SEASON_LINE } from '@/lib/seasonLine';
+export { headingId, guideSections, GUIDES_WITH_CONTENTS } from '@/lib/markdownTable';

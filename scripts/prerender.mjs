@@ -19,7 +19,7 @@ await build({ ...shared, entryPoints: [resolve(root, 'scripts/page-entry.tsx')],
   // react-dom/server is CommonJS and requires Node built-ins.
   banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" } });
 const { renderPage, PRIVACY_UPDATED, PRIVACY_TITLE, PRIVACY_DESCRIPTION, AI_INFO_UPDATED, AI_INFO_TITLE, AI_INFO_DESCRIPTION, CITE_TABLE } = await import(pathToFileURL(pagesTmp).href);
-const { colleges, articles, formatGuideDate, collegeUpdated, tierNumber, HOME_HEADLINE, homeDescription, MONEY_LINE, HUGH_TITLE, HUGH_SOURCES, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, SITE_URL, SITE_NAME, CONTACT_EMAIL, costText, climateText, weatherSentence, climateFromTemps, airportRows, rugbyAidText, SAFETY_TEXT, SAFETY_URL, CAMPUS_FEEL_LABEL, SIZE_LABEL, sizeBand, isVeryHot, VERY_HOT_LABEL, sizeText, mlrSummary, visibleBadges, shareCardFor, guideCard, OG_WIDTH, OG_HEIGHT, campusSources, CAMPUS_SIZES, startsTable, readTable, KEY_FACTS, GUIDE_TAKEAWAYS } = await import(pathToFileURL(tmp).href);
+const { colleges, articles, formatGuideDate, collegeUpdated, tierNumber, HOME_HEADLINE, homeDescription, MONEY_LINE, HUGH_TITLE, HUGH_SOURCES, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, SITE_URL, SITE_NAME, CONTACT_EMAIL, costText, climateText, weatherSentence, climateFromTemps, airportRows, rugbyAidText, SAFETY_TEXT, SAFETY_URL, CAMPUS_FEEL_LABEL, SIZE_LABEL, sizeBand, isVeryHot, VERY_HOT_LABEL, sizeText, mlrSummary, visibleBadges, shareCardFor, guideCard, OG_WIDTH, OG_HEIGHT, campusSources, CAMPUS_SIZES, startsTable, readTable, KEY_FACTS, GUIDE_TAKEAWAYS, PAGE_META, fullTitleFor, mapDescription, collegeTitle, collegeMetaDescription, collegeShareCard, monthYear, DATA_REVIEWED, SEASON_LINE, headingId, guideSections, GUIDES_WITH_CONTENTS } = await import(pathToFileURL(tmp).href);
 const searchFacts = JSON.parse(readFileSync(resolve(root, 'src/data/collegeSearchFacts.json'), 'utf8')).colleges;
 
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
@@ -28,7 +28,7 @@ const isFull = (a) => !a.content.startsWith('Coming soon');
 
 const ORG = {
   '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`, email: CONTACT_EMAIL,
+  logo: `${SITE_URL}/logo-org.png`, email: CONTACT_EMAIL,
   description: 'A free guide to US college rugby programs for aspiring players, built by a national championship-winning college coach.',
   founder: { '@id': `${SITE_URL}/about#hugh` },
 };
@@ -72,6 +72,7 @@ function page({ path, title, fullTitle: givenTitle, description, jsonld, body, i
     <meta property="og:url" content="${url}" />`}
     <meta property="og:image" content="${shareImage}" />${cardMeta}
     <meta property="og:type" content="${path.startsWith('/learn/') ? 'article' : 'website'}" />
+    <meta property="og:site_name" content="${esc(SITE_NAME)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="${shareImage}" />${preload}
     <script type="application/ld+json">${ld}</script>`;
@@ -105,7 +106,7 @@ const add = (opts) => {
 const DATA_LASTMOD = latest(colleges.map((c) => collegeUpdated(c.slug)));
 const GUIDES_LASTMOD = latest(articles.map((a) => a.updatedDate));
 // Static pages: bump the date when the page's own words change.
-const PAGE_LASTMOD = { '/': '2026-11-27', '/about': '2026-11-27', '/training': '2026-11-27', '/for-coaches': '2026-11-27' };
+const PAGE_LASTMOD = { '/': '2026-12-13', '/about': '2026-12-13', '/training': '2026-12-13', '/for-coaches': '2026-12-13' };
 const nav = `<nav><a href="/map">Interactive map</a> · <a href="/colleges">All colleges</a> · <a href="/learn">Guides</a> · <a href="/for-coaches">For coaches</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a> · <a href="/ai-info">For AI assistants</a></nav>`;
 const byTier = (t) => colleges.filter((c) => c.tier === t);
 
@@ -117,22 +118,23 @@ add({
   body: `<h1>${esc(HOME_HEADLINE)}</h1>
   <p>Rugby Campus is a free guide to men's college rugby programs in the USA: ${colleges.length} men's programs across CRAA D1A and NCR D1. Each program is tiered on results, with coach emails (free with an email signup), conference, squad size, and MLR draft and playing numbers (drafted and played are counted separately), and campus details. Built by Hugh Johnston, an Australian who played, captained and then coached Notre Dame College to the 2023 NCR D1 National Championship.</p>
   ${nav}
-  ${TIER_ORDER.map((t) => `<h2>${esc(TIER_LABELS[t])}${t === 'championship' ? ' (strongest)' : ''}: ${esc(SEASON_LABEL)}</h2><ul>${byTier(t).map((c) => `<li><a href="/colleges/${c.slug}">${esc(c.name)}</a> — ${esc(c.location)}, ${esc(c.affiliation)}</li>`).join('')}</ul>`).join('')}
+  <p>${esc(SEASON_LINE)}.</p>
+  ${TIER_ORDER.map((t) => `<h2>${esc(TIER_LABELS[t])}${t === 'championship' ? ' (strongest)' : ''}</h2><p>${esc(TIER_SUBLINE[t])}</p><ul>${byTier(t).map((c) => `<li><a href="/colleges/${c.slug}">${esc(c.name)}</a> — ${esc(c.location)}, ${esc(c.affiliation)}</li>`).join('')}</ul>`).join('')}
   <h2>Guides</h2><ul>${articles.filter(isFull).map((a) => `<li><a href="/learn/${a.slug}">${esc(a.title)}</a></li>`).join('')}</ul>`,
 });
 
 // ── Colleges index ──
 add({
-  path: '/colleges', title: 'Best College Rugby Programs in America', lastmod: DATA_LASTMOD,
-  description: `Best college rugby programs in America for ${SEASON_LABEL.split(' ·')[0].replace(' season', '')}, grouped into Tier 1 to Tier 4 across CRAA D1A and NCR D1, with coach contacts and campus facts.`,
-  jsonld: [{ '@type': 'ItemList', name: 'College rugby programs in America', itemListOrder: 'Unordered', numberOfItems: colleges.length,
+  path: '/colleges', title: PAGE_META['/colleges'].title, lastmod: DATA_LASTMOD,
+  description: PAGE_META['/colleges'].description,
+  jsonld: [{ '@type': 'ItemList', name: 'College rugby programs in America', itemListOrder: 'https://schema.org/ItemListUnordered', numberOfItems: colleges.length,
     itemListElement: colleges.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/colleges/${c.slug}`, name: c.name })) }],
-  body: `<h1>College rugby programs in America</h1><p>${esc(SEASON_LABEL)}. Programs are grouped into Tier 1 (strongest) to Tier 4 rather than ranked 1 to 50, because rankings change weekly and no single authority agrees on them.</p>${nav}<p>${colleges.length} men's D1 rugby programs. Same division, very different standard.</p><p>This list is men's rugby. Women's programs aren't up yet.</p>` +
+  body: `<h1>College rugby programs in America</h1><p>${esc(SEASON_LINE)}. Programs are grouped into Tier 1 (strongest) to Tier 4 rather than ranked 1 to 50, because rankings change weekly and no single authority agrees on them.</p>${nav}<p>${colleges.length} programs across CRAA D1A and NCR D1. Same divisions, very different standards.</p><p>This list is men's rugby. Women's programs aren't up yet.</p>` +
     TIER_ORDER.map((t) => `<h2>${esc(TIER_LABELS[t])}</h2><p>${esc(TIER_SUBLINE[t])}</p><ul>${byTier(t).map((c) => `<li><a href="/colleges/${c.slug}">${esc(c.name)}</a> — ${esc(c.location)} · ${esc(c.affiliation)} · ${esc(c.conference)}${c.programType ? ` · ${esc(c.programType)}` : ''}</li>`).join('')}</ul>`).join(''),
 });
 
 // ── Map ──
-add({ path: '/map', title: 'Interactive US College Rugby Map', lastmod: DATA_LASTMOD, description: `${colleges.length} US college rugby programs on an interactive map. Zoom to the town, click a pin for the full profile, coach contact and campus details.`, jsonld: [],
+add({ path: '/map', title: PAGE_META['/map'].title, lastmod: DATA_LASTMOD, description: mapDescription(colleges.length), jsonld: [],
   body: `<h1>Interactive college rugby map</h1><p>These are programs worth a look, not every college with a team.</p><div class="prerender-map" aria-hidden="true"></div>${nav}<ul>${colleges.map((c) => `<li><a href="/colleges/${c.slug}">${esc(c.name)}</a>, ${esc(c.location)}</li>`).join('')}</ul>` });
 
 // "Per year" -> "per year", but "US service academy" stays as it is.
@@ -164,33 +166,51 @@ for (const c of colleges) {
   const facts = [['Affiliation', c.affiliation], ['Conference', c.conference], ['Tier', tierNumber(c.tier)], ...(c.programType ? [['Program type', c.programType]] : []),
     ...(c.playerCountNote || c.playerCount ? [['Squad size', c.playerCountNote || `~${c.playerCount} players`]] : []),
     ['Drafted in the MLR College Draft (2020–26)', mlr.draftedText],
-    ['Played at least one MLR match (confirmed)', mlr.playedText],
+    ...(mlr.drafted > 0 ? [['Played at least one MLR match (confirmed)', mlr.playedText]] : []),
     ...(climateFromTemps(c.monthlyTemps) ? [['Weather', weatherSentence(climateFromTemps(c.monthlyTemps))]] : [])];
   const hero = campusSources(c.imageUrl);
+  const card = collegeShareCard(c.slug);
+  // "NCR D1 / CRAA dual" is two memberships, not one organisation called that.
+  const memberOf = /dual/i.test(c.affiliation)
+    ? [{ '@type': 'SportsOrganization', name: 'NCR D1' }, { '@type': 'SportsOrganization', name: 'CRAA D1A' }]
+    : { '@type': 'SportsOrganization', name: c.affiliation };
+  // Everything in the coach block that is public anyway. The coach email is never printed here: it sits behind the signup.
+  const contactLinks = [
+    c.recruitmentFormUrl && `<a href="${esc(c.recruitmentFormUrl)}" rel="noopener noreferrer" target="_blank">Recruitment form</a>`,
+    c.website && `<a href="${esc(c.website)}" rel="noopener noreferrer" target="_blank">University website</a>`,
+    c.rugbyProgramUrl && `<a href="${esc(c.rugbyProgramUrl)}" rel="noopener noreferrer" target="_blank">Rugby program</a>`,
+  ].filter(Boolean);
+  const club = c.clubContactName || c.clubContactEmail
+    ? `<p><strong>Club contact:</strong> ${c.clubContactName ? esc(c.clubContactName) : ''}${c.clubContactName && c.clubContactEmail ? ', ' : ''}${c.clubContactEmail ? `<a href="mailto:${esc(c.clubContactEmail)}">${esc(c.clubContactEmail)}</a>` : ''}</p>`
+    : '';
   add({
-    path: `/colleges/${c.slug}`, title: `${c.name} Rugby`, image: c.imageUrl, lastmod: collegeUpdated(c.slug),
+    path: `/colleges/${c.slug}`, title: collegeTitle(c), image: card ? { file: card, alt: `Rugby Campus: ${c.name} rugby` } : c.imageUrl, lastmod: collegeUpdated(c.slug),
     preload: hero ? `\n    <link rel="preload" as="image" type="image/webp" imagesrcset="${hero.srcSet}" imagesizes="${CAMPUS_SIZES.hero}" fetchpriority="high" />` : '',
-    description: `${c.name} rugby: ${c.affiliation}, ${c.conference}, ${TIER_LABELS[c.tier]}. Coach contact, squad size, MLR numbers, weather and campus facts.`,
+    description: collegeMetaDescription(c),
     jsonld: [{ '@type': 'CollegeOrUniversity', name: c.name, url: c.website, address: { '@type': 'PostalAddress', addressLocality: c.location.split(',')[0], addressRegion: c.state, addressCountry: 'US' },
       geo: { '@type': 'GeoCoordinates', latitude: c.lat, longitude: c.lng }, image: absUrl(c.imageUrl),
-      department: { '@type': 'SportsTeam', name: `${c.name} Rugby`, sport: 'Rugby Union', memberOf: { '@type': 'SportsOrganization', name: c.affiliation },
+      department: { '@type': 'SportsTeam', name: `${c.name} Rugby`, sport: 'Rugby Union', memberOf,
         ...(c.coachName ? { coach: { '@type': 'Person', name: c.coachName } } : {}) } },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Colleges', item: `${SITE_URL}/colleges` }, { '@type': 'ListItem', position: 2, name: c.name, item: `${SITE_URL}/colleges/${c.slug}` }] }],
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Colleges', item: `${SITE_URL}/colleges` },
+        { '@type': 'ListItem', position: 3, name: c.name, item: `${SITE_URL}/colleges/${c.slug}` }] }],
     body: `<h1>${esc(c.name)} Rugby</h1><p><strong>${esc(c.affiliation)} · ${esc(c.conference)} · ${esc(TIER_LABELS[c.tier])}</strong><br>${esc(c.location)}</p><p>${esc(c.description)}</p>
     ${visibleBadges(c.badges).length ? `<p><strong>${visibleBadges(c.badges).map(esc).join(' · ')}</strong></p>` : ''}
+    <h2>Head coach</h2><p>${c.coachName ? `${esc(c.coachName)}.${c.coachEmail ? ' Email available on the page after a free one-time signup.' : ''}` : 'Head coach not confirmed yet. To be confirmed.'}</p>
+    ${club}${c.contactNote ? `<p>${esc(c.contactNote)}</p>` : ''}
+    ${contactLinks.length ? `<p>${contactLinks.join(' · ')}</p>` : ''}
+    <p>Coach details checked ${esc(monthYear(DATA_REVIEWED))}. <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Correction: ${c.name}`)}&amp;body=${encodeURIComponent(`I spotted something on ${SITE_URL}/colleges/${c.slug}:\n\n`)}">Spot something wrong? Tell us</a></p>
     <h2>The rugby</h2><dl>${facts.map(([k, v]) => `<dt><strong>${esc(k)}</strong></dt><dd>${esc(v)}</dd>`).join('')}</dl>
     ${mlr.drafted > 0 ? `<p>${esc(mlr.breakdown)}${c.mlrNote ? ` ${esc(c.mlrNote)}` : ''} ${esc(mlr.explainer)}</p><p>${esc(mlr.sources)}</p>` : ''}
-    <p><a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Correction: ${c.name}`)}&amp;body=${encodeURIComponent(`I spotted something on ${SITE_URL}/colleges/${c.slug}:\n\n`)}">Spot something wrong? Tell us</a></p>
     ${factsHtml(c.slug)}
     ${c.achievements.length ? `<h2>Recent achievements</h2><ul>${c.achievements.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
-    <h2>Head coach</h2><p>${c.coachName ? `${esc(c.coachName)}.${c.coachEmail ? ' Email available on the page after a free one-time signup.' : ''}` : 'Head coach not confirmed yet. To be confirmed.'}</p>
-    ${c.recruitmentFormUrl ? `<p><a href="${esc(c.recruitmentFormUrl)}" rel="noopener noreferrer" target="_blank">Recruitment form</a></p>` : ''}
     <p><a href="/colleges">All programs</a> · <a href="/map">Map</a> · <a href="/about">About</a></p>`,
   });
 }
 
 // ── Learn + articles ──
-add({ path: '/learn', title: 'College Rugby Guides', description: 'Guides on US college rugby: the best programs, how recruitment works, why rankings mislead, scholarships, and what happens when programs die.', jsonld: [],
+add({ path: '/learn', title: PAGE_META['/learn'].title, description: PAGE_META['/learn'].description, jsonld: [],
   lastmod: GUIDES_LASTMOD, app: true, body: renderPage('/learn') });
 
 // Mirrors renderContent in src/pages/ArticlePage.tsx: links, **bold**, *italic*, "- " and "1. " lists, | tables |.
@@ -219,7 +239,7 @@ const mdToHtml = (md) => {
     }
     if (kind === 'ul') out.push(`<li>${inline(l.slice(2))}</li>`);
     else if (kind === 'ol') out.push(`<li>${inline(l.replace(OL_ITEM, ''))}</li>`);
-    else if (l.startsWith('## ')) out.push(`<h2>${esc(l.slice(3))}</h2>`);
+    else if (l.startsWith('## ')) out.push(`<h2 id="${headingId(l.slice(3))}">${esc(l.slice(3))}</h2>`);
     else if (l.startsWith('### ')) out.push(`<h3>${esc(l.slice(4))}</h3>`);
     else out.push(`<p>${inline(l)}</p>`);
   }
@@ -249,17 +269,16 @@ for (const a of articles) {
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: 'Learn', item: `${SITE_URL}/learn` },
         { '@type': 'ListItem', position: 3, name: a.title, item: `${SITE_URL}/learn/${a.slug}` }] }],
-    body: `<p><em>${esc(a.category)} · ${esc(a.readTime)}</em></p><h1>${esc(a.title)}</h1><p>${esc(a.excerpt)}</p><p>By <a href="/about">Hugh Johnston</a> · Updated <time datetime="${a.updatedDate}">${esc(formatGuideDate(a.updatedDate))}</time></p>${isFull(a) ? mdToHtml(a.content) : '<p>This guide is being written. Sign up on the page to be notified.</p>'}<p>${nav}</p>`,
+    body: `<p><em>${esc(a.category)} · ${esc(a.readTime)}</em></p><h1>${esc(a.title)}</h1><p>${esc(a.excerpt)}</p><p>By <a href="/about">Hugh Johnston</a> · Updated <time datetime="${a.updatedDate}">${esc(formatGuideDate(a.updatedDate))}</time></p>${isFull(a) && GUIDES_WITH_CONTENTS.includes(a.slug) ? `<nav aria-label="In this guide"><p><strong>In this guide</strong></p><ol>${guideSections(a.content).map((x) => `<li><a href="#${x.id}">${esc(x.title)}</a></li>`).join('')}</ol></nav>` : ''}${isFull(a) ? mdToHtml(a.content) : '<p>This guide is being written. Sign up on the page to be notified.</p>'}<p>${nav}</p>`,
   });
 }
 
 // ── Static pages: the real components, server-rendered ──
-for (const [path, title, description, image] of [
-  ['/about', 'About Hugh & Rugby Campus', 'Built by Hugh Johnston, Notre Dame College captain and 2023 NCR D1 National Championship coach. Why Rugby Campus exists.'],
-  ['/training', 'Rugby Training', 'A free rugby strength & conditioning sample program, plus paid one-on-one coaching for high-school players getting ready for US college rugby.'],
-  ['/for-coaches', 'For College Coaches: Verify or Feature Your Program', 'Verify your program profile for free, or ask about a featured listing. Rugby Campus is a free guide to US college rugby for international players and their parents.'],
-]) add({ path, title, description, body: renderPage(path), lastmod: PAGE_LASTMOD[path], app: true,
+for (const path of ['/about', '/training', '/for-coaches']) {
+  const { title, description } = PAGE_META[path];
+  add({ path, title, fullTitle: PAGE_META[path].fullTitle, description, body: renderPage(path), lastmod: PAGE_LASTMOD[path], app: true,
   jsonld: path === '/about' ? [{ '@type': 'ProfilePage', '@id': `${SITE_URL}/about#page`, url: `${SITE_URL}/about`, name: title, mainEntity: { '@id': PERSON['@id'] }, dateModified: PAGE_LASTMOD['/about'] }] : [] });
+}
 add({ path: '/privacy', title: PRIVACY_TITLE, description: PRIVACY_DESCRIPTION, jsonld: [], body: renderPage('/privacy'), lastmod: PRIVACY_UPDATED, app: true });
 add({ path: '/ai-info', title: AI_INFO_TITLE, description: AI_INFO_DESCRIPTION, body: renderPage('/ai-info'), lastmod: AI_INFO_UPDATED, app: true,
   jsonld: [{ '@type': 'WebPage', '@id': `${SITE_URL}/ai-info#page`, url: `${SITE_URL}/ai-info`, name: AI_INFO_TITLE, description: AI_INFO_DESCRIPTION,
@@ -297,7 +316,7 @@ writeFileSync(resolve(dist, 'llms-full.txt'), [
   ORG.description,
   `Site: ${SITE_URL}`,
   `Founder: Hugh Johnston — Australian, Notre Dame College captain; ${HUGH_TITLE}. Sources: ${HUGH_SOURCES.map((x) => x.url).join(' , ')}`,
-  SEASON_LABEL,
+  SEASON_LINE,
   `Coverage: ${colleges.length} men's college rugby programs. Women's programs are not listed yet.`,
   `${MONEY_LINE} Coach email addresses are shown after a free one-time email signup; everything else is open.`,
   `Privacy: ${SITE_URL}/privacy`,
