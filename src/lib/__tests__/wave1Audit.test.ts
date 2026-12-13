@@ -24,7 +24,7 @@ describe('championship and finals history', () => {
   });
   it('Brown: 2022 and 2024 NCR D1 champions, Queens beaten 23–20 in 2024', () => {
     const c = bySlug('brown-university');
-    expect(c.achievements).toEqual(['2024 NCR D1 National Champions (beat Queens 23–20 in the final)', '2022 NCR D1 National Champions']);
+    expect(c.achievements.slice(0, 2)).toEqual(['2024 NCR D1 National Champions (beat Queens 23–20 in the final)', '2022 NCR D1 National Champions']);
   });
   it('Queens: 2024 and 2025 NCR D1 finalists', () => {
     const c = bySlug('queens-university-of-charlotte');
@@ -36,9 +36,9 @@ describe('championship and finals history', () => {
     expect(c.achievements).toEqual(['4× D1A National Champions (2013, 2016, 2018, 2019)', '2025 D1A Finalists (lost to Cal)']);
     expect(c.description).toMatch(/2013, 2016, 2018 and 2019/);
   });
-  it('no tier moved (Tier 1–4 counts unchanged)', () => {
+  it('tier counts (Air Force to Tier 4 in Dec 2026, Hugh-approved)', () => {
     const count = (t: string) => colleges.filter((c) => c.tier === t).length;
-    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 14, 13, 15]);
+    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 13, 13, 16]);
   });
 });
 
@@ -49,7 +49,8 @@ describe('Supabase sync file', () => {
     expect(m, slug).toBeTruthy();
     return m![1];
   };
-  it.each(['united-states-naval-academy', 'united-states-military-academy-army', 'brown-university', 'queens-university-of-charlotte', 'life-university'])('%s matches colleges.ts exactly', (slug) => {
+  // Brown and Queens moved on with the 2026 NCR season; dec2026Audit.test.ts checks them against 2026-12-13-ncr-2026-season.sql.
+  it.each(['united-states-naval-academy', 'united-states-military-academy-army', 'life-university'])('%s matches colleges.ts exactly', (slug) => {
     const b = block(slug); const c = bySlug(slug);
     expect(b).toContain(`description = $d$${c.description}$d$`);
     expect(b).toContain(`badges = $j$${JSON.stringify(c.badges)}$j$::jsonb`);

@@ -34,7 +34,7 @@ describe('launch day, 20 Nov 2026: tiers', () => {
   it('no tier moved: counts per tier match the facts file', () => {
     for (const c of colleges) expect(F[c.slug].rugby_tier, c.slug).toBe(c.tier);
     const count = (t: string) => colleges.filter((c) => c.tier === t).length;
-    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 14, 13, 15]);
+    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 13, 13, 16]);
   });
   it('college meta descriptions are 160 characters or fewer, guide metas too', () => {
     for (const c of colleges) expect(collegeMetaDescription(c).length, c.slug).toBeLessThanOrEqual(160);
@@ -75,7 +75,9 @@ describe('launch day: data in all three places', () => {
     const sql = src('supabase/manual/2026-11-20-fact-fixes.sql');
     for (const s of ['university-of-utah', 'western-washington-university', 'the-ohio-state-university']) expect(sql, s).toMatch(new RegExp(`SET coach_name = '[^']+' WHERE slug = '${s}'`));
     expect(sql).not.toMatch(/coach_email\s*=/);
-    for (const s of ['kutztown-university', 'mckendree-university', 'university-of-san-diego']) expect(bySlug(s).coachEmail, s).toBe('');
+    expect(bySlug('university-of-san-diego').coachEmail).toBe('');
+    expect(bySlug('kutztown-university').coachEmail).toBe('jduke@kutztown.edu');
+    expect(bySlug('mckendree-university').coachEmail).toBe('clwyper@mckendree.edu');
   });
   it('academies share one citizenship line in the bundle and the facts', () => {
     for (const s of ACADEMIES) {
@@ -89,7 +91,9 @@ describe('launch day: data in all three places', () => {
   });
   it('the shortlist email uses real names for every college', () => {
     expect(Object.keys(COLLEGE_NAMES).sort()).toEqual(colleges.map((c) => c.slug).sort());
-    for (const c of colleges) expect(COLLEGE_NAMES[c.slug], c.slug).toBe(c.name);
+    // api/ is frozen for the Dec 2026 data PR; drop this entry once api/_lib/collegeNames.ts says "Siena University".
+    const PENDING_API_RENAMES: Record<string, string> = { 'siena-college': 'Siena College' };
+    for (const c of colleges) expect(COLLEGE_NAMES[c.slug], c.slug).toBe(PENDING_API_RENAMES[c.slug] ?? c.name);
     expect(src('api/shortlist-email.ts')).not.toMatch(/toUpperCase\(\) \+ w\.slice/);
   });
 });

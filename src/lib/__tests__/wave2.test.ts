@@ -219,7 +219,7 @@ describe('Best Rugby Colleges guide', () => {
   });
   it('covers selectivity (IPEDS admit rate + test policy) and international costs', () => {
     expect(best).toContain('## How hard is it to get in? Academic selectivity');
-    expect(best).toContain('| [Brown University](/colleges/brown-university) | 5% | Optional | 1 |');
+    expect(best).toContain('| [Brown University](/colleges/brown-university) | 5% | Required | 1 |');
     expect(best).toContain('## What it costs an international student');
     expect(best).toMatch(/\*\*Public universities:\*\* you pay the \*\*out-of-state\*\* rate/);
     expect(best).toContain("This isn't visa advice.");
@@ -417,12 +417,12 @@ describe('standing locks survive Wave 2', () => {
     expect(src('src/pages/Colleges.tsx')).toContain('placeholder="Search college name"');
     expect(src('src/components/Navigation.tsx')).toContain("{ href: '/training', label: 'Training' }");
   });
-  it('coach locks: Air Force email shown, USD blank, Kutztown and McKendree emails hidden', () => {
+  it('coach locks: Air Force email shown, USD blank, Kutztown and McKendree emails from their 2026–27 staff pages', () => {
     const by = (s: string) => colleges.find((c) => c.slug === s)!;
     expect(by('united-states-air-force-academy').coachEmail).toBe('ZoomieMensRugby@gmail.com');
     expect(by('university-of-san-diego').coachName).toBe('');
-    expect(by('kutztown-university').coachEmail).toBe('');
-    expect(by('mckendree-university').coachEmail).toBe('');
+    expect(by('kutztown-university').coachEmail).toBe('jduke@kutztown.edu');
+    expect(by('mckendree-university').coachEmail).toBe('clwyper@mckendree.edu');
     expect(by('university-of-california-los-angeles-ucla').affiliation).toBe('NCR D1 / CRAA dual');
   });
   it('NDC / Walsh photos stay on About and the Walsh profile only; no Goff or Niche in anything new', () => {

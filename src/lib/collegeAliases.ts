@@ -36,6 +36,7 @@ export const COLLEGE_ALIASES: Record<string, string[]> = {
   'thomas-more-university': ['thomas more'],
   'university-of-rio-grande': ['rio', 'rio grande'],
   'university-of-arizona': ['arizona', 'u of a'],
+  'walsh-university': ['notre dame college', 'ndc'],
 };
 
 /** Lower-case, no punctuation, "saint" -> "st", single spaces. */
