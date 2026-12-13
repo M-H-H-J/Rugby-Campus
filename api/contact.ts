@@ -2,11 +2,11 @@
 // The message is saved to the contacts table by the browser first (submitContact). This only sends:
 // 1) a notification to hello@rugbycampus.org (reply-to = the visitor, so Hugh can just hit Reply), 2) a short auto-reply to the visitor.
 import { hashed, readBody, send, type Req, type Res, rejectRequest } from './_lib/http.js';
-import { overLimit } from './_lib/limits.js';
-import { sendMail, HELLO } from './_lib/mail.js';
+import { overLimit, overRecipientCap } from './_lib/limits.js';
+import { sendMail, HELLO, UNSUBSCRIBE_LINE } from './_lib/mail.js';
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
-const TYPES = ['placement', 'coaching', 'featured_program', 'general'];
+const TYPES = ['placement', 'coaching', 'program_profile', 'featured_program', 'general'];
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\r/g, '').trim().slice(0, max) : '');
 
 export default async function handler(req: Req, res: Res) {
@@ -23,7 +23,9 @@ export default async function handler(req: Req, res: Res) {
   const notified = await sendMail({ to: HELLO, replyTo: email, idempotencyKey: key + ':n', linkify: false,
     subject: `Contact form (${type.replace('_', ' ')}): ${name || email}`,
     text: `From: ${name || '(no name)'} <${email}>\nType: ${type}\n\n${message}\n\nHit Reply to answer them directly.` });
+  // Hugh always gets the message; the auto-reply to the typed address is capped per address per day.
+  if (await overRecipientCap([email])) return send(res, 200, { ok: true, notified, replied: false });
   const replied = await sendMail({ to: email, idempotencyKey: key + ':r', subject: 'Got your message',
-    text: `Thanks, I've got it and will reply myself, usually within a few days.\n\nHugh, Rugby Campus` });
+    text: `Thanks, I've got it and will reply myself, usually within a few days.\n\nHugh, Rugby Campus\n\n${UNSUBSCRIBE_LINE}` });
   return send(res, 200, { ok: true, notified, replied });
 }

@@ -20,11 +20,14 @@ afterEach(() => vi.unstubAllGlobals());
 describe('welcome-email', () => {
   it('sends one thank-you per source with from, reply-to and an idempotency key', async () => {
     mockEnv(MAIL); mockFetch();
-    for (const source of ['newsletter', 'coach_unlock', 'training_program', 'article_notify']) {
-      const r = await call(welcome as never, { email: 'Kid@Example.com', source, article: 'How to play' });
+    // Two addresses: one address gets at most three automatic emails a day.
+    for (const [i, source] of ['newsletter', 'coach_unlock', 'training_program', 'article_notify'].entries()) {
+      const r = await call(welcome as never, { email: i < 3 ? 'Kid@Example.com' : 'kid2@example.com', source, article: 'How to play' });
       expect(r.code).toBe(200); expect(r.body.emailed).toBe(true);
     }
     const m = resend(); expect(m.length).toBe(4);
+    for (const x of m) expect(x.body.text).toContain("Don't want these? Reply 'unsubscribe' and I'll take you off.");
+    expect(m[2].body.text).toContain("don't skip days"); expect(m[2].body.text).not.toContain('conditioning days');
     expect(m[0].body.from).toBe(MAIL.SHORTLIST_FROM); expect(m[0].body.to).toEqual(['kid@example.com']);
     expect(m[0].body.reply_to).toBe('hello@rugbycampus.org'); expect(m[0].headers['Idempotency-Key']).toMatch(/^welcome:newsletter:/);
     expect(m[2].body.text).toContain('/training'); expect(m[3].body.text).toContain('the next guide'); expect(m[3].body.text).not.toContain('How to play');
@@ -88,5 +91,32 @@ describe('shortlist save default', () => {
     expect(sent.some((s) => s.url === 'https://sb.example/rest/v1/shortlist_emails')).toBe(true);
     expect(resend()[0].body.text).toContain('/colleges/brown-university');
     expect(resend()[0].headers['Idempotency-Key']).toMatch(/^shortlist:/);
+  });
+});
+
+describe('per-address daily cap (audit Dec 2026)', () => {
+  it('one address gets at most 3 automatic emails a day across all four forms', async () => {
+    mockEnv(MAIL); mockFetch();
+    const ip = (n: number) => ({ 'x-forwarded-for': `198.51.100.${n}` });
+    await call(welcome as never, { email: 'v@x.co', source: 'newsletter' }, ip(1));
+    await call(contact as never, { email: 'v@x.co', message: 'one' }, ip(2));
+    await call(shortlist as never, { email: 'v@x.co', slugs: ['brown-university'] }, ip(3));
+    const toVictim = () => resend().filter((s) => s.body.to[0] === 'v@x.co').length;
+    expect(toVictim()).toBe(3);
+    const c = await call(contact as never, { email: 'v@x.co', message: 'two' }, ip(4));
+    expect(c.body).toEqual({ ok: true, notified: true, replied: false });
+    const s = await call(shortlist as never, { email: 'v@x.co', slugs: ['brown-university', 'dartmouth-college'] }, ip(5));
+    expect(s.body.emailed).toBe(false);
+    const w = await call(welcome as never, { email: 'v@x.co', source: 'coach_unlock' }, ip(6));
+    expect(w.body.emailed).toBe(false);
+    expect(toVictim()).toBe(3);
+    // Hugh still gets every contact message.
+    expect(resend().filter((x) => x.body.to[0] === 'hello@rugbycampus.org').length).toBe(2);
+  });
+  it('posts with no Origin or Referer are refused; a site Referer alone is fine', async () => {
+    mockEnv(MAIL); mockFetch();
+    expect((await call(contact as never, { email: 'a@x.co', message: 'hi' }, { origin: '' })).code).toBe(403);
+    expect((await call(contact as never, { email: 'a@x.co', message: 'hi' }, { origin: '', referer: 'https://www.rugbycampus.org/about' })).code).toBe(200);
+    expect(resend().length).toBe(2);
   });
 });

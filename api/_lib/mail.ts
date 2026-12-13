@@ -2,9 +2,11 @@
 // Off (returns false) until RESEND_API_KEY and SHORTLIST_FROM are set in Vercel.
 export const HELLO = 'hello@rugbycampus.org';
 export const SITE = (process.env.SITE_URL || 'https://www.rugbycampus.org').replace(/\/$/, '');
+/** Last line of every automatic email to a visitor. */
+export const UNSUBSCRIBE_LINE = "Don't want these? Reply 'unsubscribe' and I'll take you off.";
 
 /** linkify: false for mail that carries visitor text, so nothing they typed becomes a clickable link. */
-export interface Mail { to: string; subject: string; text: string; replyTo?: string; idempotencyKey?: string; linkify?: boolean }
+export interface Mail { to: string; cc?: string[]; subject: string; text: string; replyTo?: string | string[]; idempotencyKey?: string; linkify?: boolean }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Stops before trailing punctuation and escaped quotes, so "see https://x/colleges." links to /colleges. */
@@ -37,7 +39,7 @@ export async function sendMail(m: Mail): Promise<boolean> {
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST', headers, signal: AbortSignal.timeout(6000),
-      body: JSON.stringify({ from, to: [m.to], subject: m.subject, text: m.text, html: textToHtml(m.text, m.linkify !== false), reply_to: m.replyTo ?? HELLO }),
+      body: JSON.stringify({ from, to: [m.to], ...(m.cc?.length ? { cc: m.cc } : {}), subject: m.subject, text: m.text, html: textToHtml(m.text, m.linkify !== false), reply_to: m.replyTo ?? HELLO }),
     });
     if (!r.ok) console.error('RESEND ' + r.status);
     return r.ok;

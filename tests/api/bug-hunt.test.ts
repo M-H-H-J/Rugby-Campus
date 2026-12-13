@@ -27,7 +27,7 @@ afterEach(() => vi.unstubAllGlobals());
 const ENDPOINTS: [string, (req: any, res: any) => Promise<unknown>, Record<string, unknown>][] = [
   ['welcome-email', welcome as never, { email: 'victim@example.com', source: 'newsletter' }],
   ['contact', contact as never, { email: 'victim@example.com', message: 'hi' }],
-  ['coaching-enquiry', coaching as never, { firstName: 'A', lastName: 'B', age: '17', location: 'Ohio', position: 'Wing', email: 'victim@example.com', whatsapp: '+1 555 123 4567' }],
+  ['coaching-enquiry', coaching as never, { role: 'player', firstName: 'A', lastName: 'B', age: '17', location: 'Ohio', position: 'Wing', email: 'victim@example.com', parentEmail: 'parent@example.com' }],
   ['shortlist-email', shortlist as never, { email: 'victim@example.com', slugs: ['brown-university'] }],
   ['search-parse', searchParse as never, { sentence: 'warm and cheap' }],
 ];
@@ -45,7 +45,8 @@ describe('bug hunt S4: cross-site posts are refused', () => {
       mockEnv(MAIL); mockFetch();
       expect((await call(h, body, { origin: 'https://evil.example' })).code).toBe(403);
       expect((await call(h, body, { origin: 'null', referer: 'https://evil.example/page' })).code).toBe(403);
-      expect((await call(h, body, { referer: 'https://evil.example/page' })).code).toBe(403);
+      expect((await call(h, body, { origin: '', referer: 'https://evil.example/page' })).code).toBe(403);
+      expect((await call(h, body, { origin: '' })).code).toBe(403);
       expect(resend().length).toBe(0);
     });
     it(`${name}: the live site is accepted`, async () => {
@@ -103,7 +104,7 @@ describe('bug hunt S5: visitor text never becomes a link in our emails', () => {
 
   it('coaching auto-reply: a URL as the first name is dropped, the greeting stays plain', async () => {
     mockEnv(MAIL); mockFetch();
-    const base = { lastName: 'B', age: '17', location: 'https://evil.example/where', position: 'Wing', email: 'victim@example.com', whatsapp: '+1 555 123 4567' };
+    const base = { role: 'player', lastName: 'B', age: '18', location: 'https://evil.example/where', position: 'Wing', email: 'victim@example.com', whatsapp: '+1 555 123 4567' };
     await call(coaching as never, { ...base, firstName: 'https://evil.example/pay' });
     const [toHugh, reply] = resend();
     expect(reply.body.text.startsWith('Hi there,')).toBe(true);
