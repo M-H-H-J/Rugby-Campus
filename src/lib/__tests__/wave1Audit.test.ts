@@ -36,9 +36,9 @@ describe('championship and finals history', () => {
     expect(c.achievements).toEqual(['4× D1A National Champions (2013, 2016, 2018, 2019)', '2025 D1A Finalists (lost to Cal)']);
     expect(c.description).toMatch(/2013, 2016, 2018 and 2019/);
   });
-  it('no tier moved (Tier 1–4 counts unchanged)', () => {
+  it('tier counts (Air Force to Tier 4 in Dec 2026, Hugh-approved)', () => {
     const count = (t: string) => colleges.filter((c) => c.tier === t).length;
-    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 14, 13, 15]);
+    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 13, 13, 16]);
   });
 });
 

@@ -8,7 +8,9 @@
 -- REVIEW, THEN RUN BY HAND in Supabase -> SQL Editor. Not run by the PR that added it.
 -- Mirrors the same values in src/data/colleges.ts (a test checks they match).
 -- Safe to run twice: every statement sets a fixed value by slug. No inserts or deletes.
--- Not touched: tier, coach_name, affiliation, conference. coach_email changes for McKendree and Kutztown only.
+-- Not touched: coach_name, affiliation, conference. coach_email changes for McKendree and Kutztown only.
+-- Tier: one change, approved by Hugh on PR #25: Air Force moves from Tier 2 (playoff) to Tier 4 (emerging).
+--   Walsh, Marian and Thomas More keep their tiers.
 -- Bundle-only fields (no column, nothing to run): Saint Mary's club inbox, the Wingate and Aquinas
 -- season notes, and the roster notes beside each squad size.
 -- Wrapped in one transaction: if any line fails, nothing changes.
@@ -21,9 +23,9 @@
 --   Siena College became Siena University in fall 2025; the slug stays siena-college.
 
 -- PREVIEW (optional, run first): the rows this file touches, as they are now.
-SELECT slug, name, coach_email, recruitment_form_url, rugby_program_url, draft_picks, mlr_played, player_count, achievements
+SELECT slug, name, tier, coach_email, recruitment_form_url, rugby_program_url, draft_picks, mlr_played, player_count, achievements
   FROM public.colleges
- WHERE slug IN ('mckendree-university','kutztown-university','saint-mary-s-college-of-california','university-of-arizona','university-of-notre-dame','university-of-michigan','university-of-colorado-boulder','university-of-california-santa-cruz','the-ohio-state-university','arkansas-state-university','wheeling-university','siena-college','grand-canyon-university','university-of-mary-washington','western-washington-university','belmont-abbey-college','thomas-more-university')
+ WHERE slug IN ('united-states-air-force-academy','mckendree-university','kutztown-university','saint-mary-s-college-of-california','university-of-arizona','university-of-notre-dame','university-of-michigan','university-of-colorado-boulder','university-of-california-santa-cruz','the-ohio-state-university','arkansas-state-university','wheeling-university','siena-college','grand-canyon-university','university-of-mary-washington','western-washington-university','belmont-abbey-college','thomas-more-university')
  ORDER BY slug;
 
 BEGIN;
@@ -89,6 +91,10 @@ UPDATE public.colleges SET achievements = $j$["2017 Men's D1AA Fall Champions","
 UPDATE public.colleges SET achievements = $j$["2026 CRAA D1AA 15s National Champions (beat Iowa State 19–13)"]$j$::jsonb
  WHERE slug = 'western-washington-university';
 
+-- Tier (Hugh, PR #25): Air Force missed the D1A playoffs in 2025 and 2026.
+
+UPDATE public.colleges SET tier = 'emerging' WHERE slug = 'united-states-air-force-academy';
+
 -- Squad sizes (2026–27 rosters). The bundle wins for player_count; set here so the table agrees.
 
 UPDATE public.colleges SET player_count = 40 WHERE slug = 'kutztown-university';
@@ -109,4 +115,5 @@ SELECT slug, coach_email FROM public.colleges WHERE slug IN ('mckendree-universi
 SELECT name FROM public.colleges WHERE slug = 'siena-college';                                     -- Siena University
 SELECT draft_picks, mlr_played FROM public.colleges WHERE slug = 'university-of-california-santa-cruz';  -- 1, 1
 SELECT count(*) FROM public.colleges WHERE recruitment_form_url <> '' AND slug IN ('saint-mary-s-college-of-california','university-of-arizona','university-of-notre-dame','university-of-michigan','university-of-colorado-boulder');  -- 5
-SELECT tier, count(*) FROM public.colleges GROUP BY tier ORDER BY tier;            -- unchanged: championship 8, competitive 13, emerging 15, playoff 14
+SELECT tier FROM public.colleges WHERE slug = 'united-states-air-force-academy';   -- emerging
+SELECT tier, count(*) FROM public.colleges GROUP BY tier ORDER BY tier;            -- championship 8, competitive 13, emerging 16, playoff 13

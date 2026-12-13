@@ -20,8 +20,9 @@ const sqlBlock = (sql: string, slug: string) => {
   const body = sql.split('\nBEGIN;')[1].split('\nCOMMIT;')[0];
   return [...body.matchAll(/UPDATE public\.colleges SET ([\s\S]*?)\s*WHERE slug = '([^']+)';/g)].filter((m) => m[2] === slug).map((m) => m[1]).join('\n');
 };
-const safeSql = (sql: string) => {
-  const body = sql.split('\nBEGIN;')[1].split('\nCOMMIT;')[0];
+const safeSql = (sql: string, tierLines: string[] = []) => {
+  let body = sql.split('\nBEGIN;')[1].split('\nCOMMIT;')[0];
+  for (const l of tierLines) { expect(body).toContain(l); body = body.replace(l, ''); }
   expect(body).not.toMatch(/\b(INSERT|DELETE|DROP|TRUNCATE|ALTER)\b/i);
   expect(body).not.toMatch(/\b(tier|coach_name|affiliation|conference)\s*=/);
 };
@@ -46,7 +47,7 @@ const NCR = ['walsh-university', 'st-bonaventure-university', 'marian-university
 describe('2026 NCR D1 season (Prompt 2)', () => {
   it('Walsh: 2026 champions over St. Bonaventure, 2023 badge kept', () => {
     const c = bySlug('walsh-university');
-    expect(c.description).toMatch(/^Walsh won the 2026 NCR Division 1 national title, beating defending champions St\. Bonaventure 17–13 in Houston\. The program came to Walsh from Notre Dame College, which won the 2023 NCR D1 title before the college closed in 2024\./);
+    expect(c.description).toMatch(/^Walsh won the 2026 NCR Division 1 national title, beating defending champions St\. Bonaventure 17–13 in Houston\. The program was born from the ruins of the Notre Dame College rugby program, with the majority of the players and coaching staff transitioning when NDC closed in 2024\./);
     expect(c.badges).toEqual(expect.arrayContaining(['2026 NCR D1 National Champions', '2023 NCR D1 Champions (as Notre Dame College)']));
   });
   it('every playoff team carries its 2026 result, with the score', () => {
@@ -67,9 +68,12 @@ describe('2026 NCR D1 season (Prompt 2)', () => {
       expect([c.description, ...c.badges, ...c.achievements].join(' '), s).not.toMatch(/fall 2026|2026 NCR/);
     }
   });
-  it('no tier moved', () => {
+  it('only Air Force moved tier (to Tier 4, approved by Hugh); Walsh, Marian and Thomas More kept theirs', () => {
     const count = (t: string) => colleges.filter((c) => c.tier === t).length;
-    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 14, 13, 15]);
+    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 13, 13, 16]);
+    expect(bySlug('united-states-air-force-academy').tier).toBe('emerging');
+    expect(F['united-states-air-force-academy'].rugby_tier).toBe('emerging');
+    expect(bySlug('thomas-more-university').tier).toBe('emerging');
     expect(bySlug('walsh-university').tier).toBe('playoff');
     expect(bySlug('marian-university').tier).toBe('competitive');
   });
@@ -135,7 +139,7 @@ describe('verified data fixes (Prompt 3)', () => {
   });
   const sql = src('supabase/manual/2026-12-13-audit-data-fixes.sql');
   it('every Supabase-owned change is in the audit SQL, matching colleges.ts', () => {
-    safeSql(sql);
+    safeSql(sql, ["UPDATE public.colleges SET tier = 'emerging' WHERE slug = 'united-states-air-force-academy';"]);
     expect(sqlBlock(sql, 'mckendree-university')).toContain("coach_email = 'clwyper@mckendree.edu'");
     expect(sqlBlock(sql, 'kutztown-university')).toContain("coach_email = 'jduke@kutztown.edu'");
     for (const s of ['saint-mary-s-college-of-california', 'university-of-arizona', 'university-of-notre-dame', 'university-of-michigan', 'university-of-colorado-boulder']) {
@@ -149,7 +153,7 @@ describe('verified data fixes (Prompt 3)', () => {
     for (const s of ['kutztown-university', 'belmont-abbey-college', 'siena-college', 'thomas-more-university', 'mckendree-university']) expect(sqlBlock(sql, s), s).toContain(`player_count = ${bySlug(s).playerCount}`);
   });
   it('every changed profile has a December lastmod', () => {
-    for (const s of [...NCR, 'mckendree-university', 'saint-mary-s-college-of-california', 'university-of-california-santa-cruz', 'the-ohio-state-university', 'arkansas-state-university', 'university-of-arizona', 'university-of-notre-dame', 'university-of-michigan', 'university-of-colorado-boulder', 'wheeling-university', 'siena-college', 'grand-canyon-university', 'university-of-mary-washington', 'western-washington-university', 'wingate-university', 'aquinas-college', 'belmont-abbey-college', 'thomas-more-university', 'fairfield-university']) {
+    for (const s of [...NCR, 'mckendree-university', 'saint-mary-s-college-of-california', 'university-of-california-santa-cruz', 'the-ohio-state-university', 'arkansas-state-university', 'university-of-arizona', 'university-of-notre-dame', 'university-of-michigan', 'university-of-colorado-boulder', 'wheeling-university', 'siena-college', 'grand-canyon-university', 'university-of-mary-washington', 'western-washington-university', 'wingate-university', 'aquinas-college', 'belmont-abbey-college', 'thomas-more-university', 'fairfield-university', 'united-states-air-force-academy']) {
       expect(collegeUpdated(s), s).toBe('2026-12-13');
     }
   });

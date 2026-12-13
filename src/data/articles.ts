@@ -67,7 +67,6 @@ All 50 programs on Rugby Campus, by tier. Inside each tier the list is alphabeti
 | [Mount St. Mary's University](/colleges/mount-st-mary-s-university) | CRAA D1A | 2 | Varsity | None listed | ~$68k |
 | [Pennsylvania State University](/colleges/pennsylvania-state-university) | CRAA D1A | 2 | Varsity | None listed | ~$21k in-state / ~$45k out-of-state (tuition only) |
 | [Queens University of Charlotte](/colleges/queens-university-of-charlotte) | NCR D1 | 2 | Varsity | 2025 NCR D1 Finalists; 2024 NCR D1 Finalists | ~$75k |
-| [United States Air Force Academy](/colleges/united-states-air-force-academy) | CRAA D1A | 2 | Club | None listed | No tuition (service commitment) |
 | [University of Arizona](/colleges/university-of-arizona) | CRAA D1A | 2 | Club | None listed | ~$37k in-state / ~$68k out-of-state |
 | [University of Mary Washington](/colleges/university-of-mary-washington) | CRAA D1A | 2 | Varsity | None listed | ~$30k in-state / ~$44k out-of-state |
 | [Walsh University](/colleges/walsh-university) | NCR D1 | 2 | Varsity | 2026 NCR D1 National Champions; 2023 NCR D1 Champions (as Notre Dame College) | ~$56k |
@@ -93,6 +92,7 @@ All 50 programs on Rugby Campus, by tier. Inside each tier the list is alphabeti
 | [Southern Virginia University](/colleges/southern-virginia-university) | CRAA D1A | 4 | Varsity | None listed | ~$36k |
 | [St. Thomas University (Florida)](/colleges/st-thomas-university-florida) | CRAA D1A | 4 | Varsity | 2025 CRAA D1AA National Champions | ~$55k |
 | [Thomas More University](/colleges/thomas-more-university) | NCR D1 | 4 | Varsity | None listed | ~$60k |
+| [United States Air Force Academy](/colleges/united-states-air-force-academy) | CRAA D1A | 4 | Club | None listed | No tuition (service commitment) |
 | [University of Colorado Boulder](/colleges/university-of-colorado-boulder) | CRAA D1A | 4 | Club | None listed | ~$35k in-state / ~$67k out-of-state |
 | [University of Michigan](/colleges/university-of-michigan) | NCR D1 | 4 | Club | None listed | ~$40k in-state / ~$88k out-of-state |
 | [University of Rio Grande](/colleges/university-of-rio-grande) | NCR D1 | 4 | Varsity | None listed | ~$13k in-state tuition only; ask the coach |
@@ -209,7 +209,7 @@ The most selective schools on the site (under 35% admitted):
 | [University of California, Berkeley](/colleges/university-of-california-berkeley) | 11% | Not considered | 1 |
 | [University of Notre Dame](/colleges/university-of-notre-dame) | 11% | Optional | 3 |
 | [United States Military Academy (Army)](/colleges/united-states-military-academy-army) | 13% | Required | 1 |
-| [United States Air Force Academy](/colleges/united-states-air-force-academy) | 14% | Check with the school | 2 |
+| [United States Air Force Academy](/colleges/united-states-air-force-academy) | 14% | Check with the school | 4 |
 | [University of Michigan](/colleges/university-of-michigan) | 16% | Optional | 4 |
 | [Fairfield University](/colleges/fairfield-university) | 21% | Optional | 3 |
 | [California Polytechnic State University](/colleges/california-polytechnic-state-university) | 31% | Not considered | 3 |

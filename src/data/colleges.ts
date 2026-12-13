@@ -96,7 +96,6 @@ export const COLLEGE_UPDATED: Readonly<Record<string, string>> = {
   'southern-virginia-university': '2026-11-27',
   'st-thomas-university-florida': '2026-11-27',
   'university-of-rio-grande': '2026-11-27',
-  'united-states-air-force-academy': '2026-11-27',
   'brigham-young-university': '2026-11-27',
   'pennsylvania-state-university': '2026-11-27',
   'walsh-university': '2026-12-13',
@@ -126,6 +125,7 @@ export const COLLEGE_UPDATED: Readonly<Record<string, string>> = {
   'belmont-abbey-college': '2026-12-13',
   'thomas-more-university': '2026-12-13',
   'fairfield-university': '2026-12-13',
+  'united-states-air-force-academy': '2026-12-13',
 };
 export const collegeUpdated = (slug: string): string => COLLEGE_UPDATED[slug] ?? DATA_REVIEWED;
 
@@ -635,7 +635,7 @@ export const colleges: College[] = [
     coachName: "Andrew Martin", coachEmail: "amartin@walsh.edu",
     rugbyProgramUrl: "https://athletics.walsh.edu/sports/mens-rugby",
     recruitmentFormUrl: "https://athletics.walsh.edu/sb_output.aspx?form=4", assistantCoaches: [],
-    description: "Walsh won the 2026 NCR Division 1 national title, beating defending champions St. Bonaventure 17–13 in Houston. The program came to Walsh from Notre Dame College, which won the 2023 NCR D1 title before the college closed in 2024. On the way to the 2026 final Walsh beat Indiana 50–37 in the quarterfinals and Marian 23–5 in the semifinals. In fall 2025 it reached the NCR Division 1 semifinals and lost to St. Bonaventure. Walsh is a Catholic university in North Canton, Ohio, and plays in the ARC.",
+    description: "Walsh won the 2026 NCR Division 1 national title, beating defending champions St. Bonaventure 17–13 in Houston. The program was born from the ruins of the Notre Dame College rugby program, with the majority of the players and coaching staff transitioning when NDC closed in 2024. On the way to the 2026 final Walsh beat Indiana 50–37 in the quarterfinals and Marian 23–5 in the semifinals. In fall 2025 it reached the NCR Division 1 semifinals and lost to St. Bonaventure. Walsh is a Catholic university in North Canton, Ohio, and plays in the ARC.",
     enrollment: 2157, popularMajors: ["Nursing", "Business", "Education", "Exercise Science"],
     weatherSummary: "Warm summers, cool winters.",
     monthlyTemps: [{month:"Jan",hF:36,lF:20,hC:2,lC:-6},{month:"Feb",hF:39,lF:22,hC:4,lC:-6},{month:"Mar",hF:48,lF:29,hC:9,lC:-1},{month:"Apr",hF:62,lF:40,hC:17,lC:4},{month:"May",hF:72,lF:50,hC:22,lC:10},{month:"Jun",hF:80,lF:59,hC:27,lC:15},{month:"Jul",hF:84,lF:63,hC:29,lC:17},{month:"Aug",hF:83,lF:62,hC:28,lC:17},{month:"Sep",hF:76,lF:55,hC:24,lC:13},{month:"Oct",hF:63,lF:44,hC:17,lC:7},{month:"Nov",hF:51,lF:34,hC:10,lC:1},{month:"Dec",hF:40,lF:26,hC:4,lC:-3}],
@@ -879,7 +879,7 @@ export const colleges: College[] = [
     id: 49, slug: "united-states-air-force-academy", name: "United States Air Force Academy",
     location: "Colorado Springs, Colorado", state: "Colorado", region: "west",
     lat: 39.011, lng: -104.8914, mapX: 337.7, mapY: 285.9,
-    affiliation: "CRAA D1A", conference: "Rocky Mountain", tier: "playoff", programType: "Club",
+    affiliation: "CRAA D1A", conference: "Rocky Mountain", tier: "emerging", programType: "Club",
     draftPicks: 0, mlrPlayed: null, mlrUnconfirmed: 0, mlrNoAppearance: 0, mlrNotYet: 0, playerCount: 47, playerCountNote: "47 players (2026–27 roster)",
     coachName: "John Cullen", coachEmail: "ZoomieMensRugby@gmail.com",
     contactNote: "Team inbox published by the Air Force Academy Rugby Foundation.",

@@ -34,7 +34,7 @@ describe('launch day, 20 Nov 2026: tiers', () => {
   it('no tier moved: counts per tier match the facts file', () => {
     for (const c of colleges) expect(F[c.slug].rugby_tier, c.slug).toBe(c.tier);
     const count = (t: string) => colleges.filter((c) => c.tier === t).length;
-    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 14, 13, 15]);
+    expect([count('championship'), count('playoff'), count('competitive'), count('emerging')]).toEqual([8, 13, 13, 16]);
   });
   it('college meta descriptions are 160 characters or fewer, guide metas too', () => {
     for (const c of colleges) expect(collegeMetaDescription(c).length, c.slug).toBeLessThanOrEqual(160);

@@ -23,7 +23,7 @@ SELECT slug, tier, badges, achievements, left(description, 90) AS description_st
 
 BEGIN;
 
-UPDATE public.colleges SET description = $d$Walsh won the 2026 NCR Division 1 national title, beating defending champions St. Bonaventure 17–13 in Houston. The program came to Walsh from Notre Dame College, which won the 2023 NCR D1 title before the college closed in 2024. On the way to the 2026 final Walsh beat Indiana 50–37 in the quarterfinals and Marian 23–5 in the semifinals. In fall 2025 it reached the NCR Division 1 semifinals and lost to St. Bonaventure. Walsh is a Catholic university in North Canton, Ohio, and plays in the ARC.$d$,
+UPDATE public.colleges SET description = $d$Walsh won the 2026 NCR Division 1 national title, beating defending champions St. Bonaventure 17–13 in Houston. The program was born from the ruins of the Notre Dame College rugby program, with the majority of the players and coaching staff transitioning when NDC closed in 2024. On the way to the 2026 final Walsh beat Indiana 50–37 in the quarterfinals and Marian 23–5 in the semifinals. In fall 2025 it reached the NCR Division 1 semifinals and lost to St. Bonaventure. Walsh is a Catholic university in North Canton, Ohio, and plays in the ARC.$d$,
        badges = $j$["2026 NCR D1 National Champions","2023 NCR D1 Champions (as Notre Dame College)","6 drafted into MLR (3 as Notre Dame College) · 3 played"]$j$::jsonb,
        achievements = $j$["2026 NCR D1 National Champions (beat St. Bonaventure 17–13 in the final)","2023 NCR D1 National Champions (as Notre Dame College)","2025 NCR D1 semifinalists"]$j$::jsonb
  WHERE slug = 'walsh-university';
@@ -75,4 +75,4 @@ SELECT count(*) FROM public.colleges
     OR (slug = 'southern-nazarene-university' AND badges ? '2026 NCR D1 quarterfinalists' AND description LIKE '%44–17 play-in%')
     OR (slug = 'indiana-university' AND badges ? '2026 NCR D1 quarterfinalists')
     OR (slug = 'kutztown-university' AND badges ? '2026 NCR D1 quarterfinalists');   -- 8
-SELECT tier, count(*) FROM public.colleges GROUP BY tier ORDER BY tier;            -- unchanged: championship 8, competitive 13, emerging 15, playoff 14
+SELECT tier, count(*) FROM public.colleges GROUP BY tier ORDER BY tier;            -- this file moves no tier. After both 2026-12-13 files (Air Force to emerging): championship 8, competitive 13, emerging 16, playoff 13
