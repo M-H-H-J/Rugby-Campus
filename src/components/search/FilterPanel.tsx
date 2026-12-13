@@ -12,7 +12,8 @@ const BUDGET_STEP = 5000;
 function Chip({ on, children, onClick, title }: { on: boolean; children: React.ReactNode; onClick: () => void; title?: string }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on} title={title}
-      className={`press px-2.5 py-1 rounded-md text-[12px] border ${on ? 'bg-white text-navy border-navy' : 'bg-white text-muted border-line hover:border-navy/40'}`}>
+      className={`press inline-flex items-center gap-1 px-2.5 min-h-[44px] sm:min-h-[30px] rounded-md text-[12px] ${on ? 'bg-navy/[0.06] text-navy font-medium border-2 border-navy' : 'bg-white text-muted border border-line-strong hover:border-navy/40'}`}>
+      {on && <span aria-hidden>✓</span>}
       {children}
     </button>
   );
@@ -31,7 +32,7 @@ function sameTiers(a: string[], b: string[]) {
   return a.length === b.length && b.every((t) => a.includes(t));
 }
 
-export default function FilterPanel({ filters, onChange }: { filters: Filters; onChange: (f: Filters) => void }) {
+export default function FilterPanel({ filters, onChange, fitCount, onShowResults }: { filters: Filters; onChange: (f: Filters) => void; fitCount?: number | null; onShowResults?: () => void }) {
   const presetOpen = filters.control.length > 0 || filters.division.length > 0 || (filters.religion != null && filters.religion !== 'any');
   const [more, setMore] = useState(presetOpen);
   const toggle = (key: ListKey, v: string) => {
@@ -165,6 +166,13 @@ export default function FilterPanel({ filters, onChange }: { filters: Filters; o
           </div>
         )}
       </div>
+
+      {fitCount != null && onShowResults && (
+        <div className="border-t border-line pt-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[13px] text-ink tabular-nums" aria-live="polite">{fitCount} fit everything</p>
+          <button type="button" onClick={onShowResults} className="min-h-[44px] text-[13px] font-semibold text-navy">Show results ↓</button>
+        </div>
+      )}
     </div>
   );
 }

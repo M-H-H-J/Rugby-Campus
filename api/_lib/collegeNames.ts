@@ -33,7 +33,7 @@ export const COLLEGE_NAMES: Record<string, string> = {
   "university-of-san-diego": "University of San Diego",
   "university-of-utah": "University of Utah",
   "walsh-university": "Walsh University",
-  "siena-college": "Siena College",
+  "siena-college": "Siena University",
   "kutztown-university": "Kutztown University",
   "belmont-abbey-college": "Belmont Abbey College",
   "thomas-more-university": "Thomas More University",

@@ -99,6 +99,7 @@ a:has(> .press-card):focus-visible, a.group:focus-visible { outline-offset: 4px;
     scroll-behavior: auto !important;
   }
   .btn:hover, .btn:active, .press:active, .press-card:active, .group:hover .card-img { transform: none; }
+  .rc-cluster:hover { transform: none; }
   .rc-pin-inner, .rc-pin:hover .rc-pin-inner, .rc-pin:focus-visible .rc-pin-inner, .rc-pin:active .rc-pin-inner { transform: none; transition: none; }
 }
 
@@ -158,6 +159,17 @@ a:has(> .press-card):focus-visible, a.group:focus-visible { outline-offset: 4px;
 .maplibregl-ctrl-group button { width: 44px !important; height: 44px !important; }
 .maplibregl-popup-close-button { width: 44px; height: 44px; font-size: 22px; line-height: 44px; top: 0; right: 0; padding: 0; text-align: center; }
 .rc-pin { cursor: pointer; }
+/* Numbered group of nearby pins (both map engines). Tapping zooms in until they separate. */
+.rc-cluster {
+  display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+  border-radius: 9999px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(7, 27, 51, 0.4);
+  background: theme('colors.dark'); color: #fff;
+  font: 700 13px/1 'Libre Franklin', sans-serif; font-variant-numeric: tabular-nums;
+  transition: transform var(--rc-fast) var(--rc-ease-out);
+}
+.rc-cluster:hover { transform: scale(1.06); }
+.rc-cluster-icon { background: none; border: none; }
+.rc-cluster:focus-visible, .rc-cluster-icon:focus-visible { outline: 2px solid var(--rc-navy); outline-offset: 2px; }
 /* Raster fallback (no WebGL2): lift the USGS topo's shaded relief so the national view reads light, keeping its
    state names, towns and roads. One cheap filter, never greyscale and never a chain: chains made Safari zoom stutter. */
 .basemap-raster { filter: brightness(1.2); }

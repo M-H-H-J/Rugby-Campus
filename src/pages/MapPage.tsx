@@ -1,22 +1,38 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { readParam, writeParams } from '@/lib/search/urlState';
 import { useLocation, Link } from 'wouter';
 import { List } from 'lucide-react';
 import { useColleges } from '@/lib/useColleges';
 import { usePageMeta } from '@/lib/usePageMeta';
+import { PAGE_META, mapDescription } from '@/data/pageMeta';
 import CollegeMap from '@/components/CollegeMap';
 import { TIER_LABELS, TIER_ORDER } from '@/data/colleges';
 import TierDot from '@/components/TierDot';
 import TierNote from '@/components/TierNote';
 
 const TABS = ['All', 'CRAA D1A', 'NCR D1'] as const;
+/** The fixed site navigation above this page (h-14). */
+const NAV_HEIGHT = 56;
 
 export default function MapPage() {
   const [, navigate] = useLocation();
   const { colleges } = useColleges();
-  usePageMeta('Interactive US College Rugby Map', `${colleges.length} US college rugby programs on an interactive map. Zoom to the town, click a pin for the full profile, coach contact and campus details.`);
+  usePageMeta(PAGE_META['/map'].title, mapDescription(colleges.length));
   const [tab, setTab] = useState<(typeof TABS)[number]>(() => ((TABS as readonly string[]).includes(readParam('tab')) ? readParam('tab') as (typeof TABS)[number] : 'All'));
   useEffect(() => { writeParams({ tab: tab === 'All' ? null : tab }); }, [tab]);
+
+  // The header bar wraps to two or three rows on a phone, so the map is sized from its real height.
+  const bar = useRef<HTMLDivElement>(null);
+  const [barHeight, setBarHeight] = useState(64);
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const measure = () => setBarHeight(el.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const filtered = useMemo(
     () => (tab === 'All' ? colleges : colleges.filter((c) =>
@@ -25,15 +41,16 @@ export default function MapPage() {
     )),
     [colleges, tab]
   );
+  const alphabetical = useMemo(() => [...colleges].sort((a, b) => a.name.localeCompare(b.name)), [colleges]);
 
   return (
     <div>
       {/* Tight header bar */}
-      <div className="border-b border-line bg-white">
+      <div ref={bar} className="border-b border-line bg-white">
         <div className="max-w-7xl mx-auto px-4 py-2 md:py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 min-w-0">
             <div className="min-w-0">
-              <h1 className="font-heading text-[20px] md:text-[24px] text-ink">Map</h1>
+              <h1 className="font-heading text-[20px] md:text-[24px] text-ink">Interactive college rugby map</h1>
               <p className="hidden sm:block text-[12px] text-muted">These are programs worth a look, not every college with a team.</p>
             </div>
             <div className="flex gap-1 order-last sm:order-none w-full sm:w-auto" role="group" aria-label="Competition">
@@ -53,27 +70,39 @@ export default function MapPage() {
               <List size={14} /> List
             </Link>
           </div>
+          <ul className="w-full flex flex-wrap items-center gap-x-4 gap-y-1 pb-1 text-[12.5px] text-muted" aria-label="Pin colours">
+            {TIER_ORDER.map((tier) => (
+              <li key={tier} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <TierDot tier={tier} /> {TIER_LABELS[tier]}{tier === 'championship' && <span className="hidden sm:inline"> (strongest)</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
       {/* Map with explicit height. isolate keeps the map's z-indexes below the fixed nav and mobile menu. */}
       <div className="relative isolate z-0">
-        <CollegeMap colleges={filtered} onSelect={(slug) => navigate(`/colleges/${slug}`)} height="calc(100vh - 150px)" />
-        <div className="absolute bottom-4 left-4 bg-white rounded-md border border-line px-3 py-2 max-w-[280px]" style={{ zIndex: 500 }}>
-          <div className="space-y-1">
-            {TIER_ORDER.map((tier) => (
-              <div key={tier} className="flex items-center gap-2 text-[11px] text-muted">
-                <TierDot tier={tier} /> {TIER_LABELS[tier]}{tier === 'championship' ? ' (strongest)' : ''}
-              </div>
-            ))}
-          </div>
-        </div>
+        <CollegeMap colleges={filtered} onSelect={(slug) => navigate(`/colleges/${slug}`)} height={`calc(100dvh - ${NAV_HEIGHT + barHeight}px)`} />
       </div>
 
       <div className="bg-white px-4 py-2 border-t border-line">
         <TierNote className="max-w-7xl mx-auto" />
       </div>
 
+      {/* Every profile as a plain link, so the page links all programs without the map. */}
+      <section aria-labelledby="all-programs" className="max-w-7xl mx-auto px-4 py-10">
+        <h2 id="all-programs" className="font-heading text-[22px] text-ink mb-3">All {colleges.length} programs</h2>
+        <ul className="border-t border-line sm:columns-2 lg:columns-3 gap-x-10">
+          {alphabetical.map((c) => (
+            <li key={c.slug} className="break-inside-avoid border-b border-line">
+              <Link href={`/colleges/${c.slug}`} className="flex items-baseline justify-between gap-3 py-2.5 min-h-[44px] text-[14px] text-ink hover:text-navy">
+                <span className="min-w-0">{c.name}</span>
+                <span className="shrink-0 text-[12px] text-muted">{TIER_LABELS[c.tier]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

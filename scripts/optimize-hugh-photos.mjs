@@ -3,7 +3,7 @@
 //        headshot, west-point, ndc-cap, coach-shirt
 //   2. npm i --no-save sharp
 //   3. node scripts/optimize-hugh-photos.mjs [folder]
-// Output per photo: <base>-sm.webp (400px wide) and <base>-lg.webp (max 1600px wide, under 250 KB),
+// Output per photo: <base>-sm.webp (400px wide), <base>-md.webp (828px, for phones) and <base>-lg.webp (max 1600px wide, under 250 KB),
 // plus a JPG of the headshot for link previews. Never enlarges. Rewrites the size numbers in src/lib/hughPhotos.ts.
 import { readdirSync, writeFileSync, readFileSync, mkdirSync, statSync } from 'node:fs';
 import { resolve, extname, basename } from 'node:path';
@@ -44,11 +44,13 @@ const sizes = {};
 for (const j of JOBS) {
   const src = find(j.input);
   const lg = await encode(src, 1600, MAX_BYTES);
+  const md = await encode(src, 828, 100 * 1024);
   const sm = await encode(src, 400, 60 * 1024);
   writeFileSync(resolve(outDir, `${j.base}-lg.webp`), lg.data);
+  writeFileSync(resolve(outDir, `${j.base}-md.webp`), md.data);
   writeFileSync(resolve(outDir, `${j.base}-sm.webp`), sm.data);
-  sizes[j.key] = { width: lg.info.width, height: lg.info.height, smWidth: sm.info.width };
-  console.log(`${j.base}: lg ${lg.info.width}x${lg.info.height} ${(lg.data.length / 1024).toFixed(0)} KB (q${lg.q}), sm ${sm.info.width}px ${(sm.data.length / 1024).toFixed(0)} KB`);
+  sizes[j.key] = { width: lg.info.width, height: lg.info.height, smWidth: sm.info.width, mdWidth: md.info.width };
+  console.log(`${j.base}: lg ${lg.info.width}x${lg.info.height} ${(lg.data.length / 1024).toFixed(0)} KB (q${lg.q}), md ${md.info.width}px ${(md.data.length / 1024).toFixed(0)} KB, sm ${sm.info.width}px ${(sm.data.length / 1024).toFixed(0)} KB`);
   if (j.key === 'headshot') {
     const og = await sharp(src).rotate().resize({ width: 1200, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
     writeFileSync(resolve(outDir, 'hugh-johnston-headshot-og.jpg'), og);
@@ -61,7 +63,7 @@ const tsPath = resolve(root, 'src/lib/hughPhotos.ts');
 let ts = readFileSync(tsPath, 'utf8');
 for (const j of JOBS) {
   const s = sizes[j.key];
-  ts = ts.replace(new RegExp(`(base: '${j.base}', )width: \\d+, height: \\d+, smWidth: \\d+`), `$1width: ${s.width}, height: ${s.height}, smWidth: ${s.smWidth}`);
+  ts = ts.replace(new RegExp(`(base: '${j.base}', )width: \\d+, height: \\d+, smWidth: \\d+, mdWidth: \\d+`), `$1width: ${s.width}, height: ${s.height}, smWidth: ${s.smWidth}, mdWidth: ${s.mdWidth}`);
 }
 writeFileSync(tsPath, ts);
 for (const f of readdirSync(outDir)) if (statSync(resolve(outDir, f)).size > MAX_BYTES) console.warn(`WARNING: ${f} is over 250 KB`);

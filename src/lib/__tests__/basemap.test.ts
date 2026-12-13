@@ -208,7 +208,9 @@ describe('CollegeMap wiring', () => {
     expect(addRaster.indexOf('handleRef.current?.destroy()')).toBeLessThan(addRaster.indexOf("import('@/lib/rasterMap')"));
   });
   it('fits the pins once, then keeps the visitor\'s pan and zoom across tab changes', () => {
-    expect(map.match(/fitted\.current = true/g)).toHaveLength(2);
+    // Three places: a phone's first view (eastern US), a desktop's first fit, and the first data refresh.
+    expect(map.match(/fitted\.current = true/g)).toHaveLength(3);
+    expect(map).toContain('handle.setView(PHONE_START)');
     expect(map).toContain('if (!fitted.current && colleges.length > 0)');
   });
   it('the WebGL check matches what the installed MapLibre needs', () => {

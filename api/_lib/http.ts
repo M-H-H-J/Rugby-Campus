@@ -62,6 +62,7 @@ export function isAllowedOrigin(origin: string, ownHost: string): boolean {
 /**
  * Every /api POST goes through this first. Requiring application/json forces a CORS preflight, which fails from
  * other sites, so a hidden form or no-cors fetch elsewhere can't drive these endpoints from its visitors' browsers.
+ * An Origin or Referer from a Rugby Campus page is required too, so a bare script can't post without one.
  * Returns true when it has already answered (the handler must stop).
  */
 export function rejectRequest(req: Req, res: Res): boolean {
@@ -74,7 +75,8 @@ export function rejectRequest(req: Req, res: Res): boolean {
   const referer = h1(req.headers['referer']);
   const claimed = origin || (originOf(referer)?.origin ?? '');
   const ownHost = h1(req.headers['x-forwarded-host']) || h1(req.headers['host']);
-  if ((origin || referer) && !isAllowedOrigin(claimed, ownHost)) { send(res, 403, { ok: false, reason: 'origin', message: 'Not allowed.' }); return true; }
+  // A browser on a Rugby Campus page always sends one of the two; a script that sends neither is refused.
+  if (!claimed || !isAllowedOrigin(claimed, ownHost)) { send(res, 403, { ok: false, reason: 'origin', message: 'Not allowed.' }); return true; }
   return false;
 }
 

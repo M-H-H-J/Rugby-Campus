@@ -37,3 +37,20 @@ export async function markDone(key: string, days: number): Promise<void> {
   const { store } = limitStore();
   await store.incr(key, 1, days * 86400).catch(() => 0);
 }
+
+/** Emails one address can be sent per day, across the shortlist, contact, coaching and welcome emails. */
+export const RECIPIENT_PER_DAY = 3;
+/**
+ * Counts one email to each address (keyed on its hash, never the address) and returns true when any of them is
+ * over the daily cap, so a script can't use these forms to fill a stranger's inbox. Count only right before sending.
+ */
+export async function overRecipientCap(addresses: string[]): Promise<boolean> {
+  const { store } = limitStore();
+  const day = new Date().toISOString().slice(0, 10);
+  let over = false;
+  for (const a of new Set(addresses.map((x) => x.trim().toLowerCase()).filter(Boolean))) {
+    const n = await store.incr(`rcpt:${hashed(a)}:${day}`, 1, 90000).catch(() => 0);
+    if (n > RECIPIENT_PER_DAY) over = true;
+  }
+  return over;
+}

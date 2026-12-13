@@ -45,8 +45,9 @@ describe('launch fixes, 3 Nov 2026', () => {
   it('Home: credential line, free message, de-duplicated steps, new headings', () => {
     const home = copyOf('src/pages/Home.tsx');
     expect(home).not.toMatch(/don't need an agency/);
-    expect(home).toContain('Hugh Johnston');
-    expect(home).toContain('2023 NCR D1 national championship coach.');
+    // Hugh, Dec 2026: nothing under the headline; the credential lives in the "Built by" band and on /about.
+    expect(home).not.toContain('2023 NCR D1 national championship coach.');
+    expect(home).toContain('Built by a former student-athlete turned coach');
     expect(home).not.toMatch(/Stay across it|Honest Guides|How it works|Stay Connected/);
     expect(home).toContain("New guides, when they're worth sending.");
     expect(home).not.toContain('The season has started');
@@ -57,23 +58,24 @@ describe('launch fixes, 3 Nov 2026', () => {
     expect(about).toContain('Being on both sides of recruiting calls, I was conscious that the decision potential athletes were about to make was a crucial one in their life. I was honest, upfront about Notre Dame College. We were a no-name college, without the best facilities, but we had a tight-knit group of boys from all across the world who all wanted to win. That honesty is some of the gap this site tries to fill.');
     expect(about).toContain('I never visited before I committed though, and it\'s okay if you can\'t.');
     expect(about).toContain("['Coach', HUGH_TITLE]");
-    expect(copyOf('src/config.ts')).toContain("Men's Rugby Head Coach, Notre Dame College (2023 NCR D1 National Champions)");
+    expect(copyOf('src/config.ts')).toContain("Former Men's Rugby Head Coach, Notre Dame College (won the 2023 NCR D1 National Championship)");
     expect(about).not.toMatch(/reply personally|Agencies vary/);
     expect((about.match(/Email me/g) ?? []).length).toBe(1);
     expect(src('scripts/prerender.mjs')).not.toContain('I reply personally');
   });
 
-  it('For Coaches: no recruit pipeline, no unverified claims', () => {
+  it('For Coaches: only the free verify / update offer, no paid listing (Hugh, Dec 2026)', () => {
     const fc = copyOf('src/pages/ForCoaches.tsx');
     expect(fc).not.toMatch(/Recruit pipeline|No fee to the player|every week|where international players|Three ways/i);
-    expect(fc).toContain('Two ways to work with Rugby Campus');
-    expect(fc).toContain('always labelled Featured');
+    expect(fc).not.toMatch(/featured|Feature/);
+    expect(fc).toContain('Verify or update your profile (free)');
   });
 
   it('Training: new opener, coaching aimed at high-schoolers, no invented prices', () => {
     const t = copyOf('src/pages/Training.tsx');
     expect(t).toContain('College rugby is a step up physically. Turn up ready.');
-    expect(t).toContain('high-school players');
+    expect(t).toContain('Paid one-on-one coaching');
+    expect(t).not.toContain('before you leave for college');
     expect(t).not.toMatch(/\$\s?\d/);
   });
 
@@ -149,7 +151,7 @@ describe('launch fixes, 3 Nov 2026', () => {
     const p = new URL('../../../dist/colleges/wheeling-university/index.html', import.meta.url);
     if (!existsSync(p)) return;
     const html = readFileSync(p, 'utf8');
-    expect(html).toMatch(/<meta property="og:image" content="https:\/\/www\.rugbycampus\.org\/college-images\//);
+    expect(html).toMatch(/<meta property="og:image" content="https:\/\/www\.rugbycampus\.org\/og\/colleges\/wheeling-university\.jpg"/);
     expect(readFileSync(new URL('../../../dist/about/index.html', import.meta.url), 'utf8')).not.toContain('reply personally');
   });
 });

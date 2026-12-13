@@ -58,6 +58,7 @@ export default function CoachEmailUnlock({ coachName, coachEmail, recruitmentFor
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [justUnlocked, setJustUnlocked] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -66,7 +67,7 @@ export default function CoachEmailUnlock({ coachName, coachEmail, recruitmentFor
     if (hasEmailUnlock()) setUnlocked(true);
   }, []);
 
-  const closeModal = () => { setShowModal(false); setDone(false); setTimeout(() => trigger.current?.focus(), 0); };
+  const closeModal = () => { setShowModal(false); setDone(false); setSaveFailed(false); setTimeout(() => trigger.current?.focus(), 0); };
   // Touch devices: don't autofocus the input, so the keyboard doesn't jump up over the dialog.
   const touch = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
   useModal(showModal, dialog, closeModal, () => (touch ? dialog.current?.querySelector<HTMLElement>('button[aria-label="Close"]') ?? null : dialog.current?.querySelector<HTMLElement>('input') ?? null));
@@ -74,9 +75,12 @@ export default function CoachEmailUnlock({ coachName, coachEmail, recruitmentFor
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    await captureEmail(email, 'coach_unlock');
-    rememberEmailUnlock();
+    setSaveFailed(false);
+    // Unlock only once the address is really saved, so a failed save can't open every coach email.
+    const saved = await captureEmail(email, 'coach_unlock');
     setBusy(false);
+    if (!saved) { setSaveFailed(true); return; }
+    rememberEmailUnlock();
     setUnlocked(true);
     setJustUnlocked(true);
     setDone(true);
@@ -157,14 +161,16 @@ export default function CoachEmailUnlock({ coachName, coachEmail, recruitmentFor
             ) : (
               <>
                 <p id={titleId} className="font-heading text-[24px] text-ink mb-2">Unlock coach emails</p>
-                <p className="text-muted text-[13.5px] leading-relaxed mb-6">One email unlocks coach contacts across every college. No spam.</p>
+                <p className="text-muted text-[13.5px] leading-relaxed mb-6">One email unlocks coach contacts across every college, plus tips and a template for writing to a coach. No spam.</p>
                 <form onSubmit={handleUnlock}>
                   <label htmlFor={`${titleId}-email`} className="sr-only">Your email</label>
                   <input
                     id={`${titleId}-email`} type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                     placeholder="your@email.com" required autoComplete="email"
-                    className="w-full px-4 py-3 rounded-md border border-line text-[16px] mb-3 outline-none focus:border-navy transition-colors"
+                    aria-describedby={saveFailed ? `${titleId}-error` : undefined}
+                    className="w-full px-4 py-3 rounded-md border border-line-strong text-[16px] mb-3 outline-none focus:border-navy transition-colors"
                   />
+                  {saveFailed && <p id={`${titleId}-error`} role="alert" className="mb-3 text-[13px] text-terra">That didn't save. Please try again.</p>}
                   <button type="submit" disabled={busy}
                     className="btn w-full py-3 min-h-[44px] bg-gold text-dark rounded-md text-[13px] font-bold disabled:opacity-60">
                     {busy ? 'Unlocking…' : 'Unlock coach emails'}

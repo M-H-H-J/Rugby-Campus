@@ -7,7 +7,8 @@ import { readBody, send, type Req, type Res, rejectRequest } from './_lib/http.j
 import { overLimit } from './_lib/limits.js';
 import { stripPII } from '../src/lib/search/filters.js';
 
-export const CHANNELS = ['ai_assistant', 'google', 'reddit', 'coach_teammate', 'instagram_youtube', 'other'] as const;
+// friend_family and facebook_parent_group need the found_us_responses_shape CHECK widened in Supabase; until then they go to the logs.
+export const CHANNELS = ['ai_assistant', 'google', 'reddit', 'coach_teammate', 'friend_family', 'facebook_parent_group', 'instagram_youtube', 'other'] as const;
 export const CONTEXTS = ['coach_unlock', 'training_program', 'newsletter', 'article_notify'] as const;
 export const DETAIL_MAX = 300;
 const RID_RE = /^[a-f0-9]{24}$/;

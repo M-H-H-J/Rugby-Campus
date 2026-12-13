@@ -15,6 +15,11 @@ export default {
         dark: '#071B33',
         ink: '#101E30',
         line: '#e5e9ef',
+        // Input borders only (3.5:1 on white). Rules between rows stay `line`.
+        'line-strong': '#7d8a9c',
+        // Search tags: ✓ fits / ✗ doesn't fit.
+        fit: { DEFAULT: '#065f46', bg: '#ecfdf5', line: '#a7f3d0' },
+        miss: { DEFAULT: '#78350f', bg: '#fffbeb', line: '#fde68a' },
         muted: '#5b6b7d',
         faint: '#677489',
         terra: '#b5573a',

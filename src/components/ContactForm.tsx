@@ -6,7 +6,7 @@ import SaveError from '@/components/SaveError';
 import PrivacyNote from '@/components/PrivacyNote';
 
 interface Props {
-  type: 'placement' | 'coaching' | 'featured_program' | 'general';
+  type: 'placement' | 'coaching' | 'program_profile' | 'featured_program' | 'general';
   submitLabel?: string;
   messagePlaceholder?: string;
   dark?: boolean;
@@ -25,8 +25,8 @@ export default function ContactForm({ type, submitLabel = 'Send inquiry', messag
   };
 
   const input = dark
-    ? 'w-full px-4 py-3 rounded-md bg-white/10 border border-white/15 text-white text-[14px] outline-none placeholder:text-white/40 focus:border-white/40 transition-colors'
-    : 'w-full px-4 py-3 rounded-md border border-line text-[14px] outline-none focus:border-navy transition-colors';
+    ? 'w-full px-4 py-3 rounded-md bg-white/10 border border-white/15 text-white text-[16px] sm:text-[14px] outline-none placeholder:text-white/40 focus:border-white/40 transition-colors'
+    : 'w-full px-4 py-3 rounded-md border border-line-strong text-[16px] sm:text-[14px] outline-none focus:border-navy transition-colors';
 
   if (state === 'done') {
     return (
@@ -39,10 +39,10 @@ export default function ContactForm({ type, submitLabel = 'Send inquiry', messag
   return (
     <form onSubmit={submit} className="space-y-3 max-w-md">
       <div className="grid sm:grid-cols-2 gap-3">
-        <input type="text" required value={name} onChange={(e) => setName(e.target.value)} maxLength={200} placeholder="Your name" className={input} />
-        <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className={input} />
+        <input type="text" required value={name} onChange={(e) => setName(e.target.value)} maxLength={200} placeholder="Your name" aria-label="Your name" className={input} />
+        <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" aria-label="Your email" className={input} />
       </div>
-      <textarea required maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={messagePlaceholder} rows={4} className={input} />
+      <textarea required maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={messagePlaceholder} aria-label="Your message" rows={4} className={input} />
       {state === 'failed' && <SaveError dark={dark} />}
       <button type="submit" disabled={busy}
         className={`btn px-6 py-3 rounded-md text-[13px] font-bold disabled:opacity-60 ${dark ? 'bg-gold text-dark' : 'bg-navy text-white'}`}>

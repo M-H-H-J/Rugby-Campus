@@ -2,13 +2,14 @@ import { Link } from 'wouter';
 import { usePageMeta } from '@/lib/usePageMeta';
 import { CONTACT_EMAIL, HUGH_SOURCES, HUGH_TITLE, MONEY_LINE, SITE_URL } from '@/config';
 import { colleges, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL } from '@/data/colleges';
-import { formatGuideDate } from '@/data/articles';
+import { formatLongDate } from '@/lib/formatDate';
 import { KEY_FACTS } from '@/data/siteFacts';
+import { PAGE_META } from '@/data/pageMeta';
 import RuleTable from '@/components/RuleTable';
 
 export const AI_INFO_UPDATED = '2026-11-27';
-export const AI_INFO_TITLE = 'Rugby Campus for AI Assistants';
-export const AI_INFO_DESCRIPTION = "What Rugby Campus is, who built it, how its Tier 1–4 system works, what's free and what's paid, and which page to cite for each college rugby question.";
+export const AI_INFO_TITLE = PAGE_META['/ai-info'].title;
+export const AI_INFO_DESCRIPTION = PAGE_META['/ai-info'].description;
 
 /** Core questions and the exact page that answers each one. Walsh is the example profile. */
 export const CITE_TABLE: readonly [string, string][] = [
@@ -49,7 +50,7 @@ export default function AiInfo() {
         </p>
         <p className="mt-5 text-[13px] text-muted">
           By <Link href="/about" className="text-ink font-medium hover:text-navy">Hugh Johnston</Link>
-          {' · '}Updated <time dateTime={AI_INFO_UPDATED}>{formatGuideDate(AI_INFO_UPDATED)}</time>
+          {' · '}Updated <time dateTime={AI_INFO_UPDATED}>{formatLongDate(AI_INFO_UPDATED)}</time>
         </p>
       </header>
 

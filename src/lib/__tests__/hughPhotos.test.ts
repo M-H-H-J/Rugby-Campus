@@ -16,7 +16,7 @@ describe("Hugh's photos", () => {
   it('every photo has a small and a large web file, under 250 KB', () => {
     expect(photos).toHaveLength(4);
     for (const p of photos) {
-      for (const size of ['sm', 'lg'] as const) {
+      for (const size of ['sm', 'md', 'lg'] as const) {
         const url = pub(photoSrc(p, size));
         expect(existsSync(url), `${photoSrc(p, size)} is missing; run scripts/optimize-hugh-photos.mjs`).toBe(true);
         expect(statSync(url).size).toBeGreaterThan(1000);
@@ -48,14 +48,17 @@ describe("Hugh's photos", () => {
     expect(lazy).toContain(`height="${p.height}"`);
     expect(lazy).toContain('loading="lazy"');
     expect(lazy).toContain('srcSet=');
+    expect(lazy).toContain(`-md.webp ${p.mdWidth}w`);
     const eager = renderToStaticMarkup(createElement(HughPhoto, { photo: 'headshot', sizes: '128px', eager: true }));
     expect(eager).toContain('loading="eager"');
   });
 
   it('placements: headshot + coach shirt on About, huddle on Home, cap on Training; About link preview uses the headshot', () => {
     const about = src('src/pages/About.tsx');
-    expect(about).toMatch(/photo="headshot"[^>]*eager/);
-    expect(about).toContain('photo="coachShirt"');
+    // Hugh, Dec 2026: the coach-shirt photo leads the page (eager); the headshot sits at the bottom beside the closing text.
+    expect(about).toMatch(/photo="coachShirt"[^>]*eager/);
+    expect(about).toContain('photo="headshot"');
+    expect(about).not.toMatch(/photo="headshot"[^>]*eager/);
     expect(src('src/pages/Home.tsx')).toContain('photo="westPoint"');
     expect(HUGH_PHOTOS.westPoint.caption).toBe('NDC vs Army · 9–9 · 30 Sep 2023');
     expect(src('src/pages/Training.tsx')).toContain('photo="coachCap"');

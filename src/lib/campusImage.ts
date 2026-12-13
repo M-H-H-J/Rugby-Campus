@@ -34,4 +34,6 @@ export const CAMPUS_SIZES = {
   card: '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw',
   /** Homepage lead card: half the 7xl column on desktop. */
   lead: '(min-width: 1024px) 620px, 100vw',
+  /** 72px square row photo (Tier 1 on phones). The smallest srcset width covers 2x screens. */
+  thumb: '144px',
 } as const;

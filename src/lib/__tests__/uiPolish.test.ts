@@ -38,7 +38,7 @@ describe('numbers use tabular figures', () => {
       ['src/pages/CollegeDetail.tsx', '<table className="w-full text-[12px] border-t border-line tabular-nums">'],
       ['src/pages/CollegeDetail.tsx', '<dl className="border-t border-ink tabular-nums">'],
       ['src/components/ProfileFacts.tsx', '<dl className="border-t border-ink tabular-nums">'],
-      ['src/components/search/CollegeFactsSection.tsx', '<dl className="tabular-nums">'],
+      ['src/components/search/CollegeFactsSection.tsx', '<dl className="border-t border-line tabular-nums">'],
       ['src/components/search/SearchResultCard.tsx', 'leading-snug tabular-nums'],
       ['src/pages/Colleges.tsx', '<span className="text-faint tabular-nums">{plural(count'],
       ['src/pages/Home.tsx', 'text-muted tabular-nums">{colleges.length}'],
@@ -62,7 +62,7 @@ describe('map pins press and lift without moving off their anchor', () => {
     const vector = src('src/lib/vectorMap.ts');
     expect(vector).toContain("el.className = 'rc-pin'");
     expect(vector).toContain("new Marker({ element: el, anchor: 'bottom' })");
-    expect(vector).toMatch(/\.addTo\(map\)\.setPopup\(popup\)/);
+    expect(vector).toMatch(/\.addTo\(map\)\.setPopup\(pin\.popup\)/);
     const raster = src('src/lib/rasterMap.ts');
     expect(raster).toContain("className: 'rc-pin'");
     expect(raster).toContain('iconAnchor: [width / 2, height]');

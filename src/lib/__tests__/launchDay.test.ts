@@ -12,7 +12,7 @@ import { describeFilters, search } from '@/lib/search/match';
 import { costText } from '@/lib/search/cost';
 import { profileFactRows } from '@/components/ProfileFacts';
 import CoachEmailUnlock from '@/components/CoachEmailUnlock';
-import { collegeMetaDescription } from '@/pages/CollegeDetail';
+import { collegeMetaDescription } from '@/lib/collegeMeta';
 import { hasExactAlias, matchesCollegeQuery } from '@/lib/collegeAliases';
 import { COLLEGE_NAMES } from '../../../api/_lib/collegeNames';
 import vercel from '../../../vercel.json';
@@ -91,9 +91,9 @@ describe('launch day: data in all three places', () => {
   });
   it('the shortlist email uses real names for every college', () => {
     expect(Object.keys(COLLEGE_NAMES).sort()).toEqual(colleges.map((c) => c.slug).sort());
-    // api/ is frozen for the Dec 2026 data PR; drop this entry once api/_lib/collegeNames.ts says "Siena University".
-    const PENDING_API_RENAMES: Record<string, string> = { 'siena-college': 'Siena College' };
-    for (const c of colleges) expect(COLLEGE_NAMES[c.slug], c.slug).toBe(PENDING_API_RENAMES[c.slug] ?? c.name);
+    // Siena became Siena University in fall 2025 (Dec 2026 audit); the slug stays. Data and api now agree.
+    expect(COLLEGE_NAMES['siena-college']).toBe('Siena University');
+    for (const c of colleges) expect(COLLEGE_NAMES[c.slug], c.slug).toBe(c.name);
     expect(src('api/shortlist-email.ts')).not.toMatch(/toUpperCase\(\) \+ w\.slice/);
   });
 });
@@ -137,10 +137,10 @@ describe('launch day: sentence search', () => {
 describe('launch day: profile and coach box', () => {
   it('unconfirmed facts are hidden, never "Not confirmed" or "TBC"', () => {
     for (const c of colleges) {
-      for (const [, v] of profileFactRows(c)) expect(v, c.slug).not.toMatch(/Not confirmed|TBC/);
+      for (const [, v] of profileFactRows(c, F)) expect(v, c.slug).not.toMatch(/Not confirmed|TBC/);
     }
-    expect(profileFactRows(bySlug('arkansas-state-university')).some(([k]) => k === 'Coach')).toBe(false);
-    expect(profileFactRows(bySlug('united-states-naval-academy')).find(([k]) => k === 'International players')?.[1]).toBe('Only via home-government nomination');
+    expect(profileFactRows(bySlug('arkansas-state-university'), F).some(([k]) => k === 'Coach')).toBe(false);
+    expect(profileFactRows(bySlug('united-states-naval-academy'), F).find(([k]) => k === 'International players')?.[1]).toBe('Only via home-government nomination');
   });
   it('the coach box has no fake address and never offers an unlock without an email', () => {
     for (const c of colleges) {

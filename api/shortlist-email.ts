@@ -1,8 +1,8 @@
 // POST /api/shortlist-email { email, slugs[], sentence?, website (honeypot) }
 // Saves the visitor's email + shortlist. No gating, no double opt-in (Hugh's decision). Optionally emails the list via Resend.
 import { hashed, readBody, send, type Req, type Res, rejectRequest } from './_lib/http.js';
-import { overLimit } from './_lib/limits.js';
-import { sendMail, SITE } from './_lib/mail.js';
+import { overLimit, overRecipientCap } from './_lib/limits.js';
+import { sendMail, SITE, UNSUBSCRIBE_LINE } from './_lib/mail.js';
 import { COLLEGE_NAMES } from './_lib/collegeNames.js';
 import { cleanSentence, stripPII } from '../src/lib/search/filters.js';
 
@@ -36,8 +36,9 @@ export default async function handler(req: Req, res: Res) {
     console.log('SHORTLIST ' + JSON.stringify({ t: new Date().toISOString(), slugs, sentence, email_hash: hashed(email) })); // never log the address itself
   }
 
+  if (await overRecipientCap([email])) return send(res, 200, { ok: true, emailed: false, saved });
   const list = slugs.map((s) => `- ${COLLEGE_NAMES[s]}: ${SITE}/colleges/${s}`).join('\n');
   const emailed = await sendMail({ to: email, subject: 'Your Rugby Campus shortlist', idempotencyKey: 'shortlist:' + hashed(email + '|' + slugs.join(',')),
-    text: `Here are the colleges you picked:\n\n${list}\n\nCosts on the site are before any scholarship, so ask each coach what's on offer. Then email the coaches directly. A short note with your position, your highlights and your grades does more than you'd think. I've been the player sending those emails and the coach reading them.\n\nHugh, Rugby Campus` });
+    text: `Here are the colleges you picked:\n\n${list}\n\nCosts on the site are before any scholarship, so ask each coach what's on offer. Then email the coaches directly. A short note with your position, your highlights and your grades does more than you'd think. I've been the player sending those emails and the coach reading them.\n\nHugh, Rugby Campus\n\n${UNSUBSCRIBE_LINE}` });
   return send(res, 200, { ok: true, emailed, saved });
 }

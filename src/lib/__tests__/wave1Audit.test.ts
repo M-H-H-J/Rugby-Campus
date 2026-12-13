@@ -185,13 +185,15 @@ describe('guide copy', () => {
 describe('privacy', () => {
   const page = src('src/pages/Privacy.tsx');
   it('covers what the audit asked for, in plain English', () => {
-    for (const s of ['New guides by email', 'Unlock coach emails', 'Training program', 'Contact and coaching forms', 'college search', 'High-school students', 'never sold', 'Delete my details']) expect(page, s).toContain(s);
+    for (const s of ['New guides by email', 'Unlock coach emails', 'Training program', 'Contact form', 'Coaching enquiry form', 'college search', 'High-school students', 'never sold', 'Delete my details']) expect(page, s).toContain(s);
     expect(page).toContain('CONTACT_EMAIL');
     expect(CONTACT_EMAIL).toBe('hello@rugbycampus.org');
   });
   it('is linked from the footer and beside every email form', () => {
     expect(src('src/components/Footer.tsx')).toContain('href="/privacy"');
-    for (const p of ['src/components/Footer.tsx', 'src/pages/Home.tsx', 'src/components/CoachEmailUnlock.tsx', 'src/pages/Training.tsx', 'src/components/ContactForm.tsx', 'src/components/CoachingEnquiry.tsx', 'src/pages/ArticlePage.tsx', 'src/components/search/ShortlistEmail.tsx']) {
+    // Hugh, Dec 2026: no privacy line under the /training unlock box.
+    expect(src('src/pages/Training.tsx')).not.toContain('<PrivacyNote');
+    for (const p of ['src/components/Footer.tsx', 'src/pages/Home.tsx', 'src/components/CoachEmailUnlock.tsx', 'src/components/ContactForm.tsx', 'src/components/CoachingEnquiry.tsx', 'src/pages/ArticlePage.tsx', 'src/components/search/ShortlistEmail.tsx']) {
       expect(src(p), p).toContain('<PrivacyNote');
     }
     expect(src('src/components/PrivacyNote.tsx')).toContain('href="/privacy"');
@@ -218,7 +220,8 @@ describe('crawler parity and technical SEO', () => {
     expect(src('src/components/Footer.tsx')).toContain('{MONEY_LINE}');
     expect(src('public/llms.txt')).toContain(MONEY_LINE);
     expect(src('public/llms.txt')).toMatch(/coach email addresses are shown after a free one-time email signup/);
-    expect(homeDescription(50)).toContain('free with an email signup');
+    expect(homeDescription(50)).toContain('free signup');
+    expect(homeDescription(50).length).toBeLessThan(155);
   });
 
   // Built output (checked when dist exists, i.e. after npm run build).
@@ -226,7 +229,7 @@ describe('crawler parity and technical SEO', () => {
     const about = dist('about/index.html'); if (!about) return;
     expect(about).toContain('Being on both sides of recruiting calls');
     expect(dist('training/index.html')).toContain('Day 1: Upper');
-    expect(dist('for-coaches/index.html')).toContain('Verify your profile (free)');
+    expect(dist('for-coaches/index.html')).toContain('Verify or update your profile (free)');
     const learn = dist('learn/index.html')!;
     for (const a of articles) expect(learn, a.slug).toContain(a.excerpt.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;'));
     expect(dist('privacy/index.html')).toContain('Privacy, in plain English');
@@ -234,7 +237,7 @@ describe('crawler parity and technical SEO', () => {
   });
   it('built sitemap lists /privacy and uses content dates', () => {
     const sm = dist('sitemap.xml'); if (!sm) return;
-    expect(sm).toContain('<loc>https://www.rugbycampus.org/privacy</loc><lastmod>2026-11-27</lastmod>');
+    expect(sm).toContain('<loc>https://www.rugbycampus.org/privacy</loc><lastmod>2026-12-13</lastmod>');
     expect(sm).toContain('<loc>https://www.rugbycampus.org/learn/why-college-rugby-rankings-lie</loc><lastmod>2026-06-20</lastmod>');
     expect(sm).toContain('<loc>https://www.rugbycampus.org/colleges/university-of-california-berkeley</loc><lastmod>2026-11-20</lastmod>');
     expect((sm.match(/<url>/g) ?? []).length).toBe(65);
@@ -252,14 +255,16 @@ describe('crawler parity and technical SEO', () => {
 describe("Hugh's credential and verifiable sources", () => {
   it('uses the exact title and the three public sources, with no Goff link', async () => {
     const { HUGH_TITLE, HUGH_SOURCES } = await import('@/config');
-    expect(HUGH_TITLE).toBe("Men's Rugby Head Coach, Notre Dame College (2023 NCR D1 National Champions)");
+    expect(HUGH_TITLE).toBe("Former Men's Rugby Head Coach, Notre Dame College (won the 2023 NCR D1 National Championship)");
     expect(HUGH_SOURCES.map((s) => s.url)).toEqual([
       'https://notredamefalcons.com/news/2023/12/10/mens-rugby-mens-rugby-wins-2023-national-championship.aspx',
       'https://notredamefalcons.com/sports/mens-rugby/coaches',
       'https://www.linkedin.com/in/hugh-johnston-au',
     ]);
     const about = src('src/pages/About.tsx');
-    expect(about).toContain('HUGH_SOURCES.map');
+    // Hugh, Dec 2026: the "Check it yourself" links came off /about; the sources stay in the Person sameAs.
+    expect(about).not.toContain('HUGH_SOURCES.map');
+    expect(src('scripts/prerender.mjs')).toContain('sameAs: HUGH_SOURCES.map');
     expect(about).toContain("['Coach', HUGH_TITLE]");
     for (const p of ['src/pages/About.tsx', 'scripts/prerender.mjs', 'public/llms.txt']) expect(src(p), p).not.toMatch(/goffrugbyreport\.com|href="[^"]*goff/i);
   });
