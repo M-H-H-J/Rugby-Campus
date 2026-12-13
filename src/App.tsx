@@ -38,7 +38,7 @@ function NotFound() {
 }
 
 /** Full-height grey block while the map code loads, so the footer never jumps to the top. */
-const MapFallback = () => <div className="bg-[#f3f4f6]" style={{ height: 'calc(100vh - 56px)' }} aria-hidden />;
+const MapFallback = () => <div className="bg-[#f3f4f6]" style={{ height: 'calc(100dvh - 56px)' }} aria-hidden />;
 const LazyMap = () => <Suspense fallback={<MapFallback />}><MapPage /></Suspense>;
 
 function ScrollToTop() {

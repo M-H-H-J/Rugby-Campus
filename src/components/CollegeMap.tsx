@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { hasWebGL2, mountBasemap } from '@/lib/basemap';
-import { BASEMAP_STYLE, type MapHandle, type MapView } from '@/lib/mapMarkup';
+import { BASEMAP_STYLE, PHONE_MAX_WIDTH, PHONE_START, type MapHandle, type MapView } from '@/lib/mapMarkup';
 import type { College } from '@/data/colleges';
 
 const VECTOR_TIMEOUT_MS = 15000;
@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * /map. Native MapLibre GL (OpenFreeMap Bright) when WebGL2 works; otherwise Leaflet with USGS hydro raster tiles.
+ * /map. Native MapLibre GL (OpenFreeMap Bright) when WebGL2 works; otherwise Leaflet with USGS Topo raster tiles.
  * Each engine is its own chunk, so a visitor downloads only the one that runs.
  */
 export default function CollegeMap({ colleges, onSelect, height = 560 }: Props) {
@@ -35,6 +35,8 @@ export default function CollegeMap({ colleges, onSelect, height = 560 }: Props) 
       handleRef.current = handle;
       handle.setColleges(collegesRef.current);
       if (view) handle.setView(view);
+      // Phones start on the eastern US, where most programs are; the whole continent is too small to tap.
+      else if (window.innerWidth <= PHONE_MAX_WIDTH) { handle.setView(PHONE_START); fitted.current = true; }
       else if (collegesRef.current.length > 0) { handle.fit(collegesRef.current); fitted.current = true; }
     };
 

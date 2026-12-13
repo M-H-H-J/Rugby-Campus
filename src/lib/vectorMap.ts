@@ -1,12 +1,12 @@
 // Loaded on demand by CollegeMap when WebGL2 is available. MapLibre finds its web worker next to its own script,
 // which a bundler moves, so point it at the bundled copy of the worker explicitly.
 import { Map as GLMap, Marker, Popup, NavigationControl, AttributionControl, setWorkerUrl } from 'maplibre-gl';
-import type { ErrorEvent as GLErrorEvent, PopupOptions } from 'maplibre-gl';
+import type { ErrorEvent as GLErrorEvent, GeoJSONSource, MapSourceDataEvent, PopupOptions } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { College } from '@/data/colleges';
 import { visibleTimeout } from '@/lib/basemap';
-import { BASEMAP_ATTRIBUTION, US_CENTER, pinBounds, pinSpec, popupNode, type MapHandle, type MapView } from '@/lib/mapMarkup';
+import { BASEMAP_ATTRIBUTION, CLUSTER_MAX_ZOOM, CLUSTER_RADIUS, US_CENTER, clusterElement, pinBounds, pinLabel, pinSpec, popupNode, syncPopup, type MapHandle, type MapView } from '@/lib/mapMarkup';
 
 setWorkerUrl(workerUrl);
 
@@ -40,9 +40,18 @@ function pinElement(c: College) {
   el.innerHTML = spec.html;
   el.style.width = `${spec.width}px`;
   el.style.height = `${spec.height}px`;
-  el.title = c.name;
-  el.setAttribute('aria-label', c.name);
+  el.title = pinLabel(c);
+  el.setAttribute('aria-label', pinLabel(c));
   return { el, spec };
+}
+
+const SOURCE = 'rc-colleges';
+
+function toGeoJSON(colleges: College[]): GeoJSON.FeatureCollection<GeoJSON.Point, { slug: string }> {
+  return {
+    type: 'FeatureCollection',
+    features: colleges.map((c) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [c.lng, c.lat] }, properties: { slug: c.slug } })),
+  };
 }
 
 /** A constructor that throws can leave MapLibre's classes and children behind; Leaflet needs a clean container. */
@@ -79,24 +88,106 @@ export function mountVectorMap(container: HTMLElement, { style, onSelect, timeou
   map.addControl(new NavigationControl({ showCompass: false }), 'top-left');
   map.addControl(new AttributionControl({ customAttribution: BASEMAP_ATTRIBUTION }), 'bottom-right');
 
-  let markers: Marker[] = [];
+  // Pins stay HTML markers (same markup, popups and keyboard access as before). A clustered GeoJSON source decides
+  // which pins are visible on their own and where the numbered group circles go.
+  let colleges: College[] = [];
+  type Pin = { marker: Marker; popup: Popup; key: string };
+  let pins = new Map<string, Pin>();
+  const pinKey = (c: College) => [c.name, c.tier, c.affiliation, c.location, c.lat, c.lng].join('|');
+  const clusters = new Map<number, Marker>();
+  const shown = new Set<string>();
+  let sourceReady = false;
   let destroyed = false;
-  const handle: MapHandle = {
-    setColleges(colleges) {
-      if (destroyed) return;
-      markers.forEach((m) => m.remove());
-      markers = colleges.map((c) => {
-        const { el, spec } = pinElement(c);
-        // MapLibre's own focusAfterOpen runs before the popup is positioned (scrolling the page) and rings the button
-        // on every tap; move focus only when the pin was opened from the keyboard.
-        const popup = new Popup({ maxWidth: '260px', closeButton: true, focusAfterOpen: false, offset: popupOffset(spec.width, spec.height) })
-          .setDOMContent(popupNode(c, onSelect));
-        popup.on('open', () => {
-          if (el.matches(':focus-visible')) popup.getElement()?.querySelector<HTMLElement>('[data-slug]')?.focus({ preventScroll: true });
-        });
-        // addTo() first: it calls remove(), which drops the Enter/Space listener setPopup() adds.
-        return new Marker({ element: el, anchor: 'bottom' }).setLngLat([c.lng, c.lat]).addTo(map).setPopup(popup);
+
+  const makePin = (c: College) => {
+    const { el, spec } = pinElement(c);
+    // MapLibre's own focusAfterOpen runs before the popup is positioned (scrolling the page) and rings the button
+    // on every tap; move focus only when the pin was opened from the keyboard.
+    const node = popupNode(c, onSelect);
+    const popup = new Popup({ maxWidth: '260px', closeButton: true, focusAfterOpen: false, offset: popupOffset(spec.width, spec.height) })
+      .setDOMContent(node);
+    popup.on('open', () => {
+      syncPopup(node, c.slug);
+      if (el.matches(':focus-visible')) popup.getElement()?.querySelector<HTMLElement>('[data-slug]')?.focus({ preventScroll: true });
+    });
+    return { marker: new Marker({ element: el, anchor: 'bottom' }).setLngLat([c.lng, c.lat]), popup, key: pinKey(c) };
+  };
+
+  const clearClusters = () => { clusters.forEach((m) => m.remove()); clusters.clear(); };
+
+  const update = () => {
+    if (destroyed) return;
+    const visible = new Set<string>();
+    const groups = new Map<number, { count: number; at: [number, number] }>();
+    if (!sourceReady) {
+      for (const c of colleges) visible.add(c.slug);
+    } else {
+      for (const f of map.querySourceFeatures(SOURCE)) {
+        const p = f.properties as { cluster?: boolean; cluster_id?: number; point_count?: number; slug?: string };
+        const at = (f.geometry as GeoJSON.Point).coordinates as [number, number];
+        if (p.cluster && p.cluster_id != null) groups.set(p.cluster_id, { count: p.point_count ?? 0, at });
+        else if (p.slug) visible.add(p.slug);
+      }
+    }
+    for (const slug of [...shown]) {
+      if (!visible.has(slug)) { pins.get(slug)?.marker.remove(); shown.delete(slug); }
+    }
+    for (const slug of visible) {
+      const pin = pins.get(slug);
+      if (shown.has(slug) || !pin) continue;
+      // addTo() first, every time: it calls remove(), which drops the Enter/Space listener setPopup() adds.
+      pin.marker.addTo(map).setPopup(pin.popup);
+      shown.add(slug);
+    }
+    for (const [id, m] of clusters) if (!groups.has(id)) { m.remove(); clusters.delete(id); }
+    for (const [id, g] of groups) {
+      if (clusters.has(id)) continue;
+      const el = clusterElement(g.count);
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        (map.getSource(SOURCE) as GeoJSONSource | undefined)?.getClusterExpansionZoom(id)
+          .then((z) => { if (!destroyed) map.easeTo({ center: g.at, zoom: z + 0.25 }); })
+          .catch(() => map.easeTo({ center: g.at, zoom: map.getZoom() + 2 }));
       });
+      clusters.set(id, new Marker({ element: el, anchor: 'center' }).setLngLat(g.at).addTo(map));
+    }
+  };
+
+  const syncSource = () => {
+    if (destroyed || !map.isStyleLoaded()) return;
+    const data = toGeoJSON(colleges);
+    const src = map.getSource(SOURCE) as GeoJSONSource | undefined;
+    if (src) { src.setData(data); return; }
+    map.addSource(SOURCE, { type: 'geojson', data, cluster: true, clusterRadius: CLUSTER_RADIUS, clusterMaxZoom: CLUSTER_MAX_ZOOM - ZOOM_OFFSET - 1 });
+    // querySourceFeatures only sees tiles some layer has asked for; this one draws nothing.
+    map.addLayer({ id: `${SOURCE}-index`, type: 'circle', source: SOURCE, paint: { 'circle-radius': 0, 'circle-opacity': 0 } });
+  };
+
+  map.on('styledata', () => { if (!sourceReady && !map.getSource(SOURCE)) syncSource(); });
+  map.on('sourcedata', (e: MapSourceDataEvent) => {
+    if (e.sourceId !== SOURCE || !e.isSourceLoaded) return;
+    if (!sourceReady) sourceReady = true;
+    clearClusters();
+    update();
+  });
+  map.on('move', update);
+  map.on('moveend', update);
+
+  const handle: MapHandle = {
+    setColleges(next) {
+      if (destroyed) return;
+      colleges = next;
+      // A pin is rebuilt only when what it shows changed (e.g. the live table replaced the bundled row).
+      const keep = new Map<string, Pin>();
+      for (const c of next) {
+        const old = pins.get(c.slug);
+        keep.set(c.slug, old && old.key === pinKey(c) ? old : makePin(c));
+      }
+      for (const [slug, p] of pins) if (keep.get(slug) !== p) { p.marker.remove(); shown.delete(slug); }
+      pins = keep;
+      clearClusters();
+      syncSource();
+      update();
     },
     fit(colleges) {
       if (destroyed || colleges.length === 0) return;
@@ -114,8 +205,10 @@ export function mountVectorMap(container: HTMLElement, { style, onSelect, timeou
     destroy() {
       if (destroyed) return;
       destroyed = true;
-      markers.forEach((m) => m.remove());
-      markers = [];
+      pins.forEach((p) => p.marker.remove());
+      pins.clear();
+      shown.clear();
+      clearClusters();
       try { map.remove(); } catch (err) { console.warn('[map] MapLibre did not tear down cleanly', err); }
       clearContainer(container);
     },
