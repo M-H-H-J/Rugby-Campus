@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react';
 import { loadFacts, type CollegeFacts } from '@/lib/search/facts';
-import { costText } from '@/lib/search/cost';
 import { CAMPUS_FEEL_LABEL, SAFETY_TEXT, SAFETY_URL, VERY_HOT_LABEL, airportRows, sizeText, climateText, isVeryHot, rugbyAidText, sizeBand } from '@/lib/search/display';
 
 const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'source'; } };
 
-/** Adds the search-backed facts (cost, majors, campus, climate) to a college page. Renders nothing until data loads. */
+/** Adds the search-backed facts (majors, campus, climate) to a college page; cost is in the key facts at the top. Renders nothing until data loads. */
 export default function CollegeFactsSection({ slug }: { slug: string }) {
   const [f, setF] = useState<CollegeFacts | null>(null);
   useEffect(() => { let off = false; loadFacts().then((x) => { if (!off) setF(x.colleges[slug] ?? null); }).catch(() => undefined); return () => { off = true; }; }, [slug]);
   if (!f) return null;
-  const cost = costText(f);
   const climate = climateText(f);
   const band = sizeBand(f.enrollment_undergrad);
   const rows: [string, string][] = [];
@@ -24,13 +22,9 @@ export default function CollegeFactsSection({ slug }: { slug: string }) {
     .filter(([k]) => ['cost', 'majors_cip2', 'climate_tag', 'size_band'].includes(k))
     .filter(([, p]) => { const key = `${p.u}|${p.d}`; if (seen.has(key)) return false; seen.add(key); return true; });
   return (
-    <section aria-label="Cost, majors and campus facts">
-      <h2 className="font-heading text-[24px] text-ink mb-2">Cost, study and campus</h2>
-      <dl className="tabular-nums">
-        <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-6 py-3 border-b border-line text-[14px]">
-          <dt className="text-muted shrink-0">Cost per year</dt>
-          <dd className="font-medium text-ink sm:text-right">{cost.headline}<span className="block text-[12px] font-normal text-muted">{cost.askCoach ? 'Ask the coach what it costs.' : cost.sub}</span></dd>
-        </div>
+    <section aria-label="Study and campus facts">
+      <h2 className="font-heading text-[24px] text-ink mb-2">Study and campus</h2>
+      <dl className="border-t border-line tabular-nums">
         {rows.map(([l, v]) => (
           <div key={l} className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-6 py-3 border-b border-line text-[14px]"><dt className="text-muted shrink-0">{l}</dt><dd className="font-medium text-ink sm:text-right">{v}</dd></div>
         ))}

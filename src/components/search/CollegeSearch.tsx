@@ -5,7 +5,7 @@ import { EXAMPLE_PROMPTS, emptyFilters, hasAnyFilter, parseFilters, type Filters
 import { describeFilters, search as runSearch, type Result } from '@/lib/search/match';
 import { parseSentence } from '@/lib/search/client';
 import { useFacts } from '@/lib/search/useFacts';
-import { loadShortlist, readParam, saveShortlist, writeParams } from '@/lib/search/urlState';
+import { loadShortlist, readParam, saveShortlist, writeParams, SHORTLIST_EVENT, SHORTLIST_MAX } from '@/lib/search/urlState';
 import FilterPanel from './FilterPanel';
 import SearchResultCard from './SearchResultCard';
 import ShortlistEmail from './ShortlistEmail';
@@ -57,6 +57,16 @@ export default function CollegeSearch({ colleges, initialSentence = '', onActive
   }, [initialSentence, run]);
 
   useEffect(() => { saveShortlist(picked); }, [picked]);
+  // This section loads after the page, so a link to /colleges#shortlist lands here once it exists.
+  useEffect(() => {
+    if (window.location.hash === '#shortlist') document.getElementById('shortlist')?.scrollIntoView();
+  }, []);
+  // Toggles on profiles and map popups write the same list.
+  useEffect(() => {
+    const sync = () => setPicked((p) => { const n = loadShortlist(); return n.join() === p.join() ? p : n; });
+    window.addEventListener(SHORTLIST_EVENT, sync);
+    return () => window.removeEventListener(SHORTLIST_EVENT, sync);
+  }, []);
 
   const outcome = useMemo(() => (facts ? runSearch(facts, filters) : null), [facts, filters]);
   const chips = describeFilters(filters);
@@ -75,7 +85,7 @@ export default function CollegeSearch({ colleges, initialSentence = '', onActive
     setFilters(f as unknown as Filters);
   };
   const clearAll = () => { setFilters(emptyFilters()); setSentence(''); setLastSentence(''); setNote(null); };
-  const togglePick = (slug: string) => setPicked((p) => (p.includes(slug) ? p.filter((s) => s !== slug) : [...p, slug].slice(0, 12)));
+  const togglePick = (slug: string) => setPicked((p) => (p.includes(slug) ? p.filter((s) => s !== slug) : [...p, slug].slice(0, SHORTLIST_MAX)));
 
   const list: Result[] = outcome?.results ?? [];
   const fits = outcome?.fitsAll ?? [];
@@ -128,10 +138,15 @@ export default function CollegeSearch({ colleges, initialSentence = '', onActive
         </button>
       </div>
       {lastSentence && filters.unparsed.length > 0 && <p className="mt-2 text-[12px] text-muted">We couldn't use: {filters.unparsed.map((u) => `"${u}"`).join(', ')}.</p>}
-      {panelOpen && <div className="mt-4 rounded-lg bg-navy/[0.04] border border-line p-4 md:p-5"><FilterPanel filters={filters} onChange={setFilters} /></div>}
+      {panelOpen && (
+        <div className="mt-4 rounded-lg bg-navy/[0.04] border border-line p-4 md:p-5">
+          <FilterPanel filters={filters} onChange={setFilters} fitCount={active ? outcome?.fitsAllCount ?? 0 : null}
+            onShowResults={() => document.getElementById('search-results')?.scrollIntoView({ block: 'start' })} />
+        </div>
+      )}
 
       {active && outcome && (
-        <div className="mt-8" aria-live="polite">
+        <div id="search-results" className="mt-8 scroll-mt-20" aria-live="polite">
           {outcome.fitsAllCount === 0 && <p className="text-[15px] text-ink mb-4">Nothing fits every one of your picks. These are the closest.</p>}
           {shownFits.length > 0 && (
             <>
@@ -152,24 +167,22 @@ export default function CollegeSearch({ colleges, initialSentence = '', onActive
         </div>
       )}
 
-      {(active || picked.length > 0) && (
-        <section className="mt-8 border-t border-line pt-5 max-w-xl" aria-label="Your shortlist">
-          <h3 className="font-heading text-[18px] text-ink mb-2">Your shortlist ({picked.length})</h3>
-          {picked.length === 0 ? (
-            <p className="text-[13px] text-muted">Tick "Add to my shortlist" on any college to build your list. It stays on this device.</p>
-          ) : (
-            <ul className="border-t border-line mb-2">
-              {picked.map((slug) => (
-                <li key={slug} className="flex items-center justify-between gap-3 border-b border-line text-[14px] text-ink">
-                  <a href={`/colleges/${slug}`} className="py-2 hover:text-navy">{bySlug.get(slug)?.name ?? slug}</a>
-                  <button type="button" onClick={() => togglePick(slug)} aria-label={`Remove ${bySlug.get(slug)?.name ?? slug} from shortlist`} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted hover:text-ink"><X size={14} /></button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ShortlistEmail slugs={picked} sentence={lastSentence} />
-        </section>
-      )}
+      <section id="shortlist" className="mt-8 border-t border-line pt-5 max-w-xl scroll-mt-28" aria-label="Your shortlist">
+        <h3 className="font-heading text-[18px] text-ink mb-2">Your shortlist ({picked.length})</h3>
+        {picked.length === 0 ? (
+          <p className="text-[13px] text-muted">Tick "Add to my shortlist" on any college profile, map pin or search result to build your list. It stays on this device.</p>
+        ) : (
+          <ul className="border-t border-line mb-2">
+            {picked.map((slug) => (
+              <li key={slug} className="flex items-center justify-between gap-3 border-b border-line text-[14px] text-ink">
+                <a href={`/colleges/${slug}`} className="py-2 hover:text-navy">{bySlug.get(slug)?.name ?? slug}</a>
+                <button type="button" onClick={() => togglePick(slug)} aria-label={`Remove ${bySlug.get(slug)?.name ?? slug} from shortlist`} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-muted hover:text-ink"><X size={14} /></button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <ShortlistEmail slugs={picked} sentence={lastSentence} />
+      </section>
     </section>
   );
 }

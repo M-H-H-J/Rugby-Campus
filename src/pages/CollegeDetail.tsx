@@ -1,20 +1,19 @@
-import { useRoute, Link } from 'wouter';
-import { ExternalLink, ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
+import { useRoute, useLocation, Link } from 'wouter';
+import { ExternalLink, ArrowLeft, Search } from 'lucide-react';
 import { useColleges } from '@/lib/useColleges';
 import { usePageMeta, useNoindex } from '@/lib/usePageMeta';
 import { CONTACT_EMAIL, SITE_URL } from '@/config';
-import { TIER_LABELS, tierNumber } from '@/data/colleges';
+import { DATA_REVIEWED, TIER_LABELS, TIER_SUBLINE, tierNumber } from '@/data/colleges';
 import TierDot from '@/components/TierDot';
-import { climateFromTemps, mlrSummary, visibleBadges, weatherSentence } from '@/lib/search/display';
+import { climateFromTemps, visibleBadges, weatherSentence } from '@/lib/search/display';
 import CoachEmailUnlock from '@/components/CoachEmailUnlock';
-import ProfileFacts from '@/components/ProfileFacts';
+import ProfileFacts, { MlrNotes, rugbyNumberRows } from '@/components/ProfileFacts';
+import ShortlistToggle from '@/components/ShortlistToggle';
 import CollegeFactsSection from '@/components/search/CollegeFactsSection';
 import { WALSH_GALLERY } from '@/data/walshPhotos';
 import CampusPhoto from '@/components/CampusPhoto';
-
-export function collegeMetaDescription(c: { name: string; affiliation: string; conference: string; tier: keyof typeof TIER_LABELS }): string {
-  return `${c.name} rugby: ${c.affiliation}, ${c.conference}, ${TIER_LABELS[c.tier]}. Coach contact, squad size, MLR numbers, weather and campus facts.`;
-}
+import { collegeMetaDescription, collegeShareCard, collegeTitle, monthYear } from '@/lib/collegeMeta';
 
 function CorrectionLink({ name, slug }: { name: string; slug: string }) {
   return (
@@ -27,48 +26,75 @@ function CorrectionLink({ name, slug }: { name: string; slug: string }) {
   );
 }
 
+/** Unknown or retired slug: offer the name search, prefilled from the address, instead of a dead end. */
+function CollegeNotFound({ slug }: { slug: string }) {
+  const [, navigate] = useLocation();
+  const [q, setQ] = useState(() => slug.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60));
+  return (
+    <div className="max-w-6xl mx-auto px-5 py-24 min-h-[60vh]">
+      <h1 className="font-heading text-[32px] text-ink mb-3">College not found</h1>
+      <p className="text-muted text-[15px] mb-6">That program isn't on Rugby Campus, or its address has changed. Try searching by name.</p>
+      <form role="search" onSubmit={(e) => { e.preventDefault(); navigate(`/colleges${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`); }}
+        className="flex flex-col sm:flex-row gap-3 max-w-md mb-8">
+        <div className="flex flex-1 items-center bg-white border border-line-strong rounded-md px-3 focus-within:border-navy transition-colors">
+          <Search size={14} className="text-faint shrink-0" aria-hidden />
+          <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search college name" placeholder="Search college name"
+            className="flex-1 min-w-0 bg-transparent px-2 py-3 text-[16px] sm:text-[14px] outline-none placeholder:text-faint" />
+        </div>
+        <button type="submit" className="btn bg-navy text-white px-5 py-3 min-h-[44px] rounded-md text-[13px] font-semibold">Search</button>
+      </form>
+      <p className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-semibold">
+        <Link href="/colleges" className="text-navy">All colleges</Link>
+        <Link href="/map" className="text-navy">Map</Link>
+        <Link href="/learn" className="text-navy">Guides</Link>
+      </p>
+    </div>
+  );
+}
+
 export default function CollegeDetail() {
   const [, params] = useRoute('/colleges/:slug');
   const { colleges } = useColleges();
   const college = colleges.find((c) => c.slug === params?.slug);
 
   usePageMeta(
-    college ? `${college.name} Rugby` : 'College Not Found',
+    college ? collegeTitle(college) : 'College Not Found',
     college ? collegeMetaDescription(college) : undefined,
     undefined,
-    college?.imageUrl,
+    college ? collegeShareCard(college.slug) ?? college.imageUrl : undefined,
   );
   // Unknown or retired slug: keep this "not found" page out of search engines.
   useNoindex(!college);
 
-  if (!college) {
-    return (
-      <div className="max-w-6xl mx-auto px-5 py-24 min-h-[60vh]">
-        <h1 className="font-heading text-[32px] text-ink mb-3">College not found</h1>
-        <p className="text-muted text-[15px] mb-6">That program isn't on Rugby Campus, or its address has changed.</p>
-        <Link href="/colleges" className="text-navy font-semibold text-[14px]">See all colleges</Link>
-      </div>
-    );
-  }
+  if (!college) return <CollegeNotFound slug={params?.slug ?? ''} />;
 
   const others = colleges.filter((c) => c.slug !== college.slug && c.tier === college.tier).slice(0, 3);
-  const mlr = mlrSummary(college);
 
-  const programFacts: [string, string][] = [
+  const glance: [string, string][] = ([
     ['Affiliation', college.affiliation],
     ['Conference', college.conference],
     ['Tier', tierNumber(college.tier)],
-    ['Program type', college.programType],
-    ['Squad size', college.playerCountNote || (college.playerCount > 0 ? `~${college.playerCount} players` : '')],
-    ['Drafted (2020–26)', mlr.draftedText],
-    ['Played at least one MLR match', mlr.playedText],
-  ];
-  const collegeFacts: [string, string][] = [
-    ['Location', college.location],
-  ];
-  const glance = programFacts.filter(([, v]) => v && v.trim());
-  const coachBlock = (
-    <CoachEmailUnlock coachName={college.coachName} coachEmail={college.coachEmail} recruitmentFormUrl={college.recruitmentFormUrl} collegeName={college.name} clubContactName={college.clubContactName} clubContactEmail={college.clubContactEmail} contactNote={college.contactNote} rugbyProgramUrl={college.rugbyProgramUrl} />
+    ...rugbyNumberRows(college),
+  ] as [string, string][]).filter(([, v]) => v && v.trim());
+
+  const coachArea = (
+    <div>
+      <CoachEmailUnlock coachName={college.coachName} coachEmail={college.coachEmail} recruitmentFormUrl={college.recruitmentFormUrl} collegeName={college.name} clubContactName={college.clubContactName} clubContactEmail={college.clubContactEmail} contactNote={college.contactNote} rugbyProgramUrl={college.rugbyProgramUrl} />
+      <ShortlistToggle slug={college.slug} className="mt-3" />
+      <p className="mt-2 text-[12px] text-muted leading-relaxed">
+        Coach details checked {monthYear(DATA_REVIEWED)}. Something wrong? <CorrectionLink name={college.name} slug={college.slug} />.
+      </p>
+      <p className="mt-4 text-[13px] flex flex-wrap gap-x-5 gap-y-2">
+        <a href={college.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-navy font-medium">
+          University website <ExternalLink size={13} />
+        </a>
+        {college.rugbyProgramUrl && (
+          <a href={college.rugbyProgramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-navy font-medium">
+            Rugby program <ExternalLink size={13} />
+          </a>
+        )}
+      </p>
+    </div>
   );
   const badges = visibleBadges(college.badges);
 
@@ -83,7 +109,7 @@ export default function CollegeDetail() {
         <p className="kicker mb-3">
           {college.affiliation} · {college.conference} · {TIER_LABELS[college.tier]}
         </p>
-        <h1 className="font-heading text-[36px] md:text-[46px] leading-[1.05] text-ink mb-3">{college.name}</h1>
+        <h1 className="font-heading text-[36px] md:text-[46px] leading-[1.05] text-ink mb-3">{college.name} Rugby</h1>
         <p className="text-muted text-[15px]">{college.location}</p>
       </header>
 
@@ -118,8 +144,8 @@ export default function CollegeDetail() {
         <div className="lg:col-span-3 min-w-0 space-y-12">
           <ProfileFacts college={college} />
 
-          {/* On phones the coach block comes straight after the key facts; on desktop it sits in the sidebar. */}
-          <div className="lg:hidden">{coachBlock}</div>
+          {/* On phones the coach block comes straight after the key facts; on desktop it tops the sidebar. */}
+          <div className="lg:hidden">{coachArea}</div>
 
           <section>
             <p className="text-[17px] text-ink leading-[1.7]">{college.description}</p>
@@ -166,51 +192,30 @@ export default function CollegeDetail() {
           )}
         </div>
 
-        {/* Sidebar */}
+        {/* Sidebar: the coach first, so it's on screen on a laptop without scrolling */}
         <aside className="lg:col-span-2 min-w-0">
           <div className="lg:sticky lg:top-24">
-            <h2 className="font-heading text-[22px] text-ink mb-3">At a glance</h2>
-            <dl className="border-t border-ink tabular-nums">
-              {glance.map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 py-2.5 border-b border-line text-[13px]">
-                  <dt className="text-muted shrink-0">{label}</dt>
-                  <dd className="font-medium text-ink text-right min-w-0 break-words">
-                    {label === 'Tier' ? <span className="inline-flex items-center gap-1.5"><TierDot tier={college.tier} size="sm" />{value}</span> : value}
-                  </dd>
-                </div>
-              ))}
-              {collegeFacts.map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 py-2.5 border-b border-line text-[13px]">
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="font-medium text-ink text-right">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 text-[12px] text-muted leading-relaxed">
-              Program type comes from each school's own pages. Something wrong? <CorrectionLink name={college.name} slug={college.slug} />.
-            </p>
-            {mlr.drafted > 0 && (
-              <div className="mt-3 space-y-2 text-[12px] text-muted leading-relaxed">
-                {mlr.breakdown && <p>{mlr.breakdown}</p>}
-                {college.mlrNote && <p>{college.mlrNote}</p>}
-                <p>{mlr.explainer}</p>
-                <p className="text-faint">{mlr.sources}</p>
-              </div>
-            )}
-            <div className="mt-6 hidden lg:block">{coachBlock}</div>
-            <p className="mt-5 text-[13px]">
-              <a href={college.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-navy font-medium">
-                University website <ExternalLink size={13} />
-              </a>
-            </p>
-            {college.rugbyProgramUrl && (
-              <p className="mt-2 text-[13px]">
-                <a href={college.rugbyProgramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-navy font-medium">
-                  Rugby program <ExternalLink size={13} />
-                </a>
-              </p>
-            )}
-            <p className="text-[13px] text-muted leading-relaxed pt-2">
+            <div className="hidden lg:block mb-8">{coachArea}</div>
+            <div className="hidden lg:block">
+              <h2 className="font-heading text-[22px] text-ink mb-3">At a glance</h2>
+              <dl className="border-t border-ink tabular-nums">
+                {glance.map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4 py-2.5 border-b border-line text-[13px]">
+                    <dt className="text-muted shrink-0">{label}</dt>
+                    <dd className="font-medium text-ink text-right min-w-0 break-words">
+                      {label === 'Tier' ? (
+                        <>
+                          <span className="inline-flex items-center gap-1.5"><TierDot tier={college.tier} size="sm" />{value}</span>
+                          <span className="block text-[12px] font-normal text-muted">{TIER_SUBLINE[college.tier]}</span>
+                        </>
+                      ) : value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <MlrNotes college={college} className="mt-2" />
+            </div>
+            <p className="text-[13px] text-muted leading-relaxed pt-4">
               Thinking about this program?{' '}
               <Link href="/learn/best-rugby-colleges-usa" className="text-navy font-medium hover:text-navy-deep">
                 Read the guide
