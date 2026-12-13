@@ -90,7 +90,7 @@ describe('campus photos: WebP at the right size, .jpg kept for Supabase paths', 
     expect(photo).toContain('<source type="image/webp"');
     expect(photo).toContain('src={src}');
     expect(src('src/pages/CollegeDetail.tsx')).toMatch(/<CampusPhoto[^>]*size="hero"[^>]*eager/);
-    expect(Object.keys(CAMPUS_SIZES)).toEqual(['hero', 'card', 'lead']);
+    expect(Object.keys(CAMPUS_SIZES)).toEqual(['hero', 'card', 'lead', 'thumb']);
   });
   it('Supabase image_url values stay .jpg (no DB change needed)', () => {
     for (const c of colleges) expect(c.imageUrl).toMatch(/^\/college-images\/[a-z0-9-]+\.jpg$/);
@@ -152,10 +152,10 @@ describe('1200×630 share cards', () => {
       expect(html, p).not.toMatch(/og:image" content="[^"]*logo\.png/);
     }
   });
-  it.runIf(hasDist)('built college pages keep the campus .jpg for previews and preload the WebP hero', () => {
+  it.runIf(hasDist)('built college pages use their own 1200×630 card for previews and preload the WebP hero', () => {
     const html = dist('colleges/walsh-university/index.html');
-    expect(html).toContain('<meta property="og:image" content="https://www.rugbycampus.org/college-images/walsh-university.jpg" />');
-    expect(html).not.toContain('og:image:width');
+    expect(html).toContain('<meta property="og:image" content="https://www.rugbycampus.org/og/colleges/walsh-university.jpg" />');
+    expect(html).toContain('<meta property="og:image:width" content="1200" />');
     expect(html).toMatch(/<link rel="preload" as="image" type="image\/webp" imagesrcset="\/college-images\/walsh-university-480\.webp 480w, [^"]+" imagesizes="\(min-width: 1200px\) 1152px, 100vw" fetchpriority="high" \/>/);
   });
 });
@@ -367,7 +367,10 @@ describe('"How did you find us?" (optional, after sign-up only)', () => {
     expect([...FOUND_US_CHANNEL_IDS]).toEqual([...CHANNELS]);
     expect([...FOUND_US_CONTEXTS]).toEqual([...CONTEXTS]);
     const sql = src('supabase/manual/2026-11-27-wave2-found-us.sql');
-    expect(sql).toContain(`channel IN (${CHANNELS.map((c) => `'${c}'`).join(', ')})`);
+    // Friend or family and Facebook / parent group (audit Dec 2026) wait for the CHECK to be widened in Supabase;
+    // until then those answers go to the logs. Every other channel must match the SQL exactly.
+    const pending = ['friend_family', 'facebook_parent_group'];
+    expect(sql).toContain(`channel IN (${CHANNELS.filter((c) => !pending.includes(c)).map((c) => `'${c}'`).join(', ')})`);
     expect(sql).toContain(`context IN (${CONTEXTS.map((c) => `'${c}'`).join(', ')})`);
   });
   it('the pills are the six from the brief, and AI assistant opens one optional box', () => {

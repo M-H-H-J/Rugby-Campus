@@ -179,7 +179,8 @@ describe('bug hunt S9: share tags follow in-app navigation', () => {
     expect(meta).toContain("setMeta('meta[property=\"og:image\"]', 'property', 'og:image', shareImage)");
     expect(meta).toContain('absImageUrl(image ?? card?.file)');
     expect(meta).toContain("setMeta('meta[property=\"og:url\"]'");
-    expect(src('src/pages/CollegeDetail.tsx')).toContain('college?.imageUrl,');
+    // A program's own 1200×630 card, else its campus photo.
+    expect(src('src/pages/CollegeDetail.tsx')).toContain('collegeShareCard(college.slug) ?? college.imageUrl');
     expect(src('src/pages/About.tsx')).not.toContain('headshot-og.jpg'); // About uses /og/about.jpg, which shows the headshot
   });
 });
@@ -204,7 +205,8 @@ describe('bug hunt S8: the Training unlock survives a reload, and the email link
   it('Training reads the stored unlock and the link parameter, and stores both unlocks on submit', () => {
     const t = src('src/pages/Training.tsx');
     expect(t).toContain('useState(() => hasTrainingUnlock() || readParam(TRAINING_EMAIL_PARAM) === \'1\')');
-    expect(t).toMatch(/rememberTrainingUnlock\(\);\s*rememberEmailUnlock\(\);/);
+    // The training days always open; coach emails open only when the address really saved (audit Dec 2026).
+    expect(t).toMatch(/const saved = await captureEmail\(email, 'training_program'\);\s*rememberTrainingUnlock\(\);\s*if \(saved\) rememberEmailUnlock\(\);/);
     expect(src('src/components/CoachEmailUnlock.tsx')).toContain('hasEmailUnlock()');
   });
 

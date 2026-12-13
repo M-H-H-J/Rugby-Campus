@@ -42,7 +42,8 @@ describe('launch batch, 6 Nov 2026', () => {
       expect(src(file), file).not.toContain('/images/walsh/');
     }
     expect(src('src/pages/CollegeDetail.tsx')).toContain("college.slug === 'walsh-university'");
-    expect(src('src/pages/About.tsx')).toContain('NDC_ABOUT_PHOTO');
+    // Hugh, Dec 2026: the scrum photo came off About; the Walsh gallery stays on the Walsh profile.
+    expect(src('src/pages/About.tsx')).not.toContain('NDC_ABOUT_PHOTO');
     expect(src('src/data/walshPhotos.ts')).toContain('/images/walsh/');
   });
 });
