@@ -1,28 +1,30 @@
 import { Check } from 'lucide-react';
 import { usePageMeta } from '@/lib/usePageMeta';
+import { PAGE_META } from '@/data/pageMeta';
 import ContactForm from '@/components/ContactForm';
 
 export default function ForCoaches() {
-  usePageMeta('For College Coaches: Verify or Feature Your Program', 'Verify your program profile for free, or ask about a featured listing. Rugby Campus is a free guide to US college rugby for international players and their parents.');
+  const meta = PAGE_META['/for-coaches'];
+  usePageMeta(meta.title, meta.description, meta.fullTitle);
 
   return (
     <div className="max-w-6xl mx-auto px-5 py-10 md:py-16">
       <header className="max-w-3xl mb-14">
         <p className="kicker mb-3">For college coaches</p>
         <h1 className="font-heading text-[38px] md:text-[48px] leading-[1.05] text-ink mb-6">
-          Put your program in front of the players you actually want
+          Make sure your program's profile is right
         </h1>
         <p className="font-heading text-[19px] text-muted leading-[1.6]">
-          Rugby Campus is a free guide to US college rugby for international players and their parents. Your program is already on the map. Here's how to make sure it's right, and how to stand out.
+          Rugby Campus is a free guide to US college rugby for international players and their parents. Your program is already on the map. Checking your profile is free, and it's the most useful thing you can do for the players looking at it.
         </p>
       </header>
 
       <section className="grid lg:grid-cols-12 gap-12 mb-16">
         <div className="lg:col-span-7">
-          <h2 className="font-heading text-[26px] text-ink mb-6">Two ways to work with Rugby Campus</h2>
+          <h2 className="font-heading text-[26px] text-ink mb-6">Verify or update your profile (free)</h2>
           {[
-            ['Verify your profile (free)', "Check your coach details, conference, squad size and description. Send corrections and they go live within a day. This costs nothing and it's the most useful thing you can do."],
-            ['Featured program', 'Highlighted placement across the map, the colleges index and relevant guides, plus a richer profile: photos, a video, what you look for in a recruit, and a direct inquiry button that lands in your inbox. Annual. Featured listings are always labelled Featured.'],
+            ['Check the details', 'Head coach, coach email or recruitment form, conference, squad size and description. If anything is out of date, tell me what it should say.'],
+            ['Send corrections or updates', 'A new coach, a new email, a recruitment form, recent results. Corrections go live within a day. There is no cost and nothing to sign up for.'],
           ].map(([t, d], i) => (
             <div key={t} className={`flex gap-5 py-5 ${i > 0 ? 'border-t border-line' : ''}`}>
               <span className="font-heading text-[30px] text-navy leading-none w-9 flex-shrink-0">{i + 1}</span>
@@ -54,13 +56,13 @@ export default function ForCoaches() {
       <section id="inquire" className="scroll-mt-24 bg-dark rounded-lg p-8 md:p-12 grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5">
           <p className="kicker mb-3 !text-white/80">Get in touch</p>
-          <h2 className="font-heading text-[28px] text-white leading-[1.15] mb-4">Verify, feature, or say hello</h2>
+          <h2 className="font-heading text-[28px] text-white leading-[1.15] mb-4">Verify or update your program</h2>
           <p className="text-white/55 text-[14.5px] leading-relaxed">
-            Tell me which program you coach and what you'd like: a correction or a featured listing. I'll come back to you personally.
+            Tell me which program you coach and what should change. I'll come back to you personally.
           </p>
         </div>
         <div className="lg:col-span-7">
-          <ContactForm type="featured_program" dark submitLabel="Send" messagePlaceholder="Program, your role, and what you'd like to do…" />
+          <ContactForm type="program_profile" dark submitLabel="Send" messagePlaceholder="Program, your role, and what should change…" />
         </div>
       </section>
     </div>

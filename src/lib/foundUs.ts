@@ -7,6 +7,8 @@ export const FOUND_US_CHANNELS = [
   { id: 'google', label: 'Google' },
   { id: 'reddit', label: 'Reddit' },
   { id: 'coach_teammate', label: 'Coach / teammate' },
+  { id: 'friend_family', label: 'Friend or family' },
+  { id: 'facebook_parent_group', label: 'Facebook / parent group' },
   { id: 'instagram_youtube', label: 'Instagram / YouTube' },
   { id: 'other', label: 'Other' },
 ] as const;

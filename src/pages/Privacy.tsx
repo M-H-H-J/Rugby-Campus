@@ -1,11 +1,12 @@
 import { Link } from 'wouter';
 import { usePageMeta } from '@/lib/usePageMeta';
 import { CONTACT_EMAIL } from '@/config';
-import { formatGuideDate } from '@/data/articles';
+import { PAGE_META } from '@/data/pageMeta';
+import { formatLongDate } from '@/lib/formatDate';
 
-export const PRIVACY_UPDATED = '2026-11-27';
-export const PRIVACY_TITLE = 'Privacy Policy';
-export const PRIVACY_DESCRIPTION = 'What Rugby Campus collects (emails you type into a form, and search wording without your name), why, who handles it, and how to have it deleted. No emails are ever sold.';
+export const PRIVACY_UPDATED = '2026-12-13';
+export const PRIVACY_TITLE = PAGE_META['/privacy'].title;
+export const PRIVACY_DESCRIPTION = PAGE_META['/privacy'].description;
 
 const H2 = 'font-heading text-[24px] text-ink mt-10 mb-3';
 const P = 'font-heading text-[17.5px] text-ink/85 leading-[1.75] mb-4';
@@ -18,9 +19,9 @@ export default function Privacy() {
     ['New guides by email', 'Your email address, so I can send new guides and program updates. Only when there is something worth sending.'],
     ['Unlock coach emails', 'Your email address. It opens the coach emails on every college page, and you get one short welcome email.'],
     ['Training program', 'Your email address. It opens days two to four of the strength block, and you get one email with a link to the program.'],
-    ['"Notify me" on a guide', 'Your email address, so I can tell you when that guide is published.'],
     ['Email me this shortlist', 'Your email address, the colleges you ticked, and your search wording with personal details removed, so the list can be emailed to you.'],
-    ['Contact and coaching forms', 'What you type in: your name, email and message. The coaching form also asks for age, where you live, position and a WhatsApp number. Used only to reply to you.'],
+    ['Contact form', 'What you type in: your name, email and message. Used only to reply to you.'],
+    ['Coaching enquiry form', "Who is filling it in (the player, a parent or guardian, or someone else), the player's name, age, position and where they live, your email, and a WhatsApp number only if you choose to give one. If the player is under 18, a parent or guardian's email is required (unless a parent is filling it in), and the parent is copied into every reply. Used only to reply about coaching."],
     ['"How did you find us?" (optional)', 'Asked once, after a sign-up has already worked. The option you tap, and, if you pick AI assistant, anything you type about which AI you used and what you asked. Saved without your email, name or IP address, and emails, phone numbers and links are removed first. Used only to learn how players find the site.'],
   ];
   return (
@@ -29,11 +30,11 @@ export default function Privacy() {
         <p className="kicker mb-3">Privacy</p>
         <h1 className="font-heading text-[36px] md:text-[46px] text-ink leading-[1.06] mb-5">Privacy, in plain English</h1>
         <p className="font-heading text-[19px] text-muted leading-[1.6]">
-          Rugby Campus is free for players. I only collect what you type into a form, and I never sell or rent your email.
+          I collect what you type into forms and the search box, plus anonymous page counts. I never sell or rent your email.
         </p>
         <p className="mt-5 text-[13px] text-muted">
           By <Link href="/about" className="text-ink font-medium hover:text-navy">Hugh Johnston</Link>
-          {' · '}Updated <time dateTime={PRIVACY_UPDATED}>{formatGuideDate(PRIVACY_UPDATED)}</time>
+          {' · '}Updated <time dateTime={PRIVACY_UPDATED}>{formatLongDate(PRIVACY_UPDATED)}</time>
         </p>
       </header>
 
@@ -41,7 +42,7 @@ export default function Privacy() {
 
       <section>
         <h2 className={H2}>What I collect, and why</h2>
-        <p className={P}>Nothing is collected unless you fill in a form. Each form asks for the least it needs:</p>
+        <p className={P}>Each form asks for the least it needs:</p>
         <dl className="border-t border-line mb-6">
           {rows.map(([k, v]) => (
             <div key={k} className="py-4 border-b border-line">
@@ -69,8 +70,9 @@ export default function Privacy() {
         <h2 className={H2}>High-school students</h2>
         <p className={P}>
           A lot of people using this site are still at school, and many are under 18. You never need an account, and an email address is the only thing any
-          unlock asks for. If you're under 13, please ask a parent or guardian to fill in forms for you. Parents can ask me to delete their child's details at any
-          time, using the email below.
+          unlock asks for. If you're under 18 and want to ask about coaching, the coaching form asks for a parent or guardian's email, and I copy them into
+          every reply; a parent can also fill the form in for you. If you're under 13, please ask a parent or guardian to fill in forms for you. Parents can ask
+          me to see or delete their child's details at any time, using the email below.
         </p>
       </section>
 
@@ -78,17 +80,29 @@ export default function Privacy() {
         <h2 className={H2}>Who handles it</h2>
         <p className={P}>
           Your email is never sold, rented or passed to colleges, coaches, agencies or advertisers. A few services run the site for me: Supabase stores the form
-          entries, Resend sends the emails, and Vercel hosts the site and counts page views without cookies. Your browser also remembers, on your own device,
-          whether you've unlocked coach emails or the training days, and which colleges are on your shortlist.
+          entries, Resend sends the emails, Upstash keeps the short-lived counters that limit how often a form or the search can be used, and Vercel hosts the
+          site and counts page views without cookies. These services store data in the United States. Your browser also remembers, on your own device, whether
+          you've unlocked coach emails or the training days, and which colleges are on your shortlist.
+        </p>
+        <p className={P}>
+          Like any website that uses them, the fonts (Google Fonts) and the map tiles (OpenFreeMap, or the USGS National Map if the main map can't load) are
+          fetched from those providers' servers, so they receive your IP address when your browser asks for them.
         </p>
       </section>
 
       <section>
-        <h2 className={H2}>Deleting your details</h2>
+        <h2 className={H2}>How long I keep it</h2>
         <p className={P}>
-          Email {mail} from the address you used, with "Delete my details" in the subject, or just reply to any email from Rugby Campus. I'll delete your email
-          address and anything you sent through a form, and reply to confirm when it's done. Search wording has no name or email attached, so it can't be traced
-          back to you.
+          Until you ask me to delete it, or two years after your last email from me, whichever comes first.
+        </p>
+      </section>
+
+      <section>
+        <h2 className={H2}>Seeing, correcting or deleting your details</h2>
+        <p className={P}>
+          You can ask to see, correct or delete your details. Email {mail} from the address you used (with "Delete my details" in the subject if you want them
+          gone), or just reply to any email from Rugby Campus. I'll do it and reply to confirm when it's done. Every automatic email also says how to stop
+          them: reply "unsubscribe". Search wording has no name or email attached, so it can't be traced back to you.
         </p>
         <p className={P}>
           Questions about any of this go to the same address. If this page changes, the date at the top changes with it.
