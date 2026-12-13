@@ -45,7 +45,7 @@ export function bodyTable(): string {
   const n = (pred: (c: College) => boolean) => String(colleges.filter(pred).length);
   return table(['Body', 'Main 15s championship', 'Latest champion', 'Programs on Rugby Campus'], [
     ['CRAA D1A', 'Spring', 'Cal (2026, beat Navy 36–22)', n((c) => c.affiliation.startsWith('CRAA'))],
-    ['NCR D1', 'Fall', 'St. Bonaventure (2025, beat Queens 55–19)', n((c) => c.affiliation.startsWith('NCR D1') && !c.affiliation.includes('CRAA'))],
+    ['NCR D1', 'Fall', 'Walsh (2026, beat St. Bonaventure 17–13)', n((c) => c.affiliation.startsWith('NCR D1') && !c.affiliation.includes('CRAA'))],
     ['Listed under both', 'Fall and spring', 'See the two rows above', n((c) => c.affiliation.includes('/'))],
   ]);
 }
