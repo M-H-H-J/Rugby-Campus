@@ -1,3 +1,9 @@
+import { coachEmailBody, coachEmailSubject } from '@/data/coachEmailTemplate';
+
+/** The profile's coach email template, one italic line per line, for the recruitment guide. */
+const COACH_EMAIL_EXAMPLE = `Subject: ${coachEmailSubject('[college]')}\n${coachEmailBody('[college]')}`
+  .split('\n').filter(Boolean).map((l) => `*${l}*`).join('\n');
+
 export interface Article {
   id: number;
   slug: string;
@@ -23,7 +29,7 @@ export const articles: Article[] = [
     excerpt: "The top programs in US men's college rugby for 2026–27: who's strong right now, how CRAA and NCR differ, what each costs, and how to pick a fit.",
     category: "College Guide",
     publishedDate: "2026-09-03",
-    updatedDate: "2026-11-27",
+    updatedDate: "2026-12-13",
     readTime: "10 min read",
     content: `
 ## The best men's college rugby programs in America, 2026–27
@@ -32,7 +38,7 @@ This guide is about **men's 15s**, not 7s, and not the women's game (women's pro
 
 I went through the US college rugby pathway as a recruit from Australia, then later as a coach. This guide is opinionated where it needs to be.
 
-**Short version:** the strongest programs right now include **Cal, Navy, Life, Saint Mary's, and Lindenwood**. At the top of NCR D1 are **St. Bonaventure and Brown**. Below that is a deep Tier 2 group (Queens, Walsh, Dartmouth, Wheeling and Kutztown in NCR D1), and a long tail of solid rugby environments where you can still get a proper season.
+**Short version:** the strongest programs right now include **Cal, Navy, Life, Saint Mary's, and Lindenwood**. At the top of NCR D1 are **Walsh, St. Bonaventure and Brown**: Walsh won the 2026 title, beating St. Bonaventure 17–13 in the final. Below that is a deep Tier 2 group (Queens, Dartmouth, Wheeling and Kutztown in NCR D1, plus Walsh, which sits in Tier 2 because tiers are based on recent seasons rather than one result), and a long tail of solid rugby environments where you can still get a proper season.
 
 On Rugby Campus we group programs into Tier 1 to Tier 4 rather than ranking them 1 to 50, because rankings shift and no single list agrees. Goff Rugby Report, NCR, and CRAA all publish their own. Browse programs, with coach contacts, on the [colleges page](/colleges).
 
@@ -48,7 +54,7 @@ All 50 programs on Rugby Campus, by tier. Inside each tier the list is alphabeti
 | [Life University](/colleges/life-university) | CRAA D1A | 1 | Varsity | 4× D1A National Champions; 2026 D1A Semifinalists | ~$28k |
 | [Lindenwood University](/colleges/lindenwood-university) | CRAA D1A | 1 | Varsity | None listed | ~$45k |
 | [Saint Mary's College of California](/colleges/saint-mary-s-college-of-california) | CRAA D1A | 1 | Club | 2024 D1A National Champions; 2026 D1A Semifinalists | ~$88k |
-| [St. Bonaventure University](/colleges/st-bonaventure-university) | NCR D1 | 1 | Varsity | 2025 NCR D1 National Champions | ~$62k |
+| [St. Bonaventure University](/colleges/st-bonaventure-university) | NCR D1 | 1 | Varsity | 2025 NCR D1 National Champions; 2026 NCR D1 Finalists | ~$62k |
 | [United States Military Academy (Army)](/colleges/united-states-military-academy-army) | CRAA D1A | 1 | Varsity | 2022 D1A National Champions | No tuition (service commitment) |
 | [United States Naval Academy](/colleges/united-states-naval-academy) | CRAA D1A | 1 | Varsity | 2023 D1A National Champions; 2026 D1A Finalists | No tuition (service commitment) |
 | [University of California, Berkeley](/colleges/university-of-california-berkeley) | CRAA D1A | 1 | Varsity | 2026 D1A National Champions; Back-to-Back Champions (2025 & 2026) | ~$55k in-state / ~$94k out-of-state |
@@ -57,14 +63,14 @@ All 50 programs on Rugby Campus, by tier. Inside each tier the list is alphabeti
 | [Dartmouth College](/colleges/dartmouth-college) | NCR D1 | 2 | Club | None listed | ~$98k |
 | [Davenport University](/colleges/davenport-university) | CRAA D1A | 2 | Varsity | None listed | ~$52k |
 | [Grand Canyon University](/colleges/grand-canyon-university) | CRAA D1A | 2 | Club | None listed | ~$34k |
-| [Kutztown University](/colleges/kutztown-university) | NCR D1 | 2 | Club | None listed | ~$26k in-state / ~$31k out-of-state |
+| [Kutztown University](/colleges/kutztown-university) | NCR D1 | 2 | Club | 2026 NCR D1 quarterfinalists | ~$26k in-state / ~$31k out-of-state |
 | [Mount St. Mary's University](/colleges/mount-st-mary-s-university) | CRAA D1A | 2 | Varsity | None listed | ~$68k |
 | [Pennsylvania State University](/colleges/pennsylvania-state-university) | CRAA D1A | 2 | Varsity | None listed | ~$21k in-state / ~$45k out-of-state (tuition only) |
 | [Queens University of Charlotte](/colleges/queens-university-of-charlotte) | NCR D1 | 2 | Varsity | 2025 NCR D1 Finalists; 2024 NCR D1 Finalists | ~$75k |
 | [United States Air Force Academy](/colleges/united-states-air-force-academy) | CRAA D1A | 2 | Club | None listed | No tuition (service commitment) |
 | [University of Arizona](/colleges/university-of-arizona) | CRAA D1A | 2 | Club | None listed | ~$37k in-state / ~$68k out-of-state |
 | [University of Mary Washington](/colleges/university-of-mary-washington) | CRAA D1A | 2 | Varsity | None listed | ~$30k in-state / ~$44k out-of-state |
-| [Walsh University](/colleges/walsh-university) | NCR D1 | 2 | Varsity | 2023 NCR D1 Champions (as Notre Dame College) | ~$56k |
+| [Walsh University](/colleges/walsh-university) | NCR D1 | 2 | Varsity | 2026 NCR D1 National Champions; 2023 NCR D1 Champions (as Notre Dame College) | ~$56k |
 | [Wheeling University](/colleges/wheeling-university) | NCR D1 | 2 | Varsity | None listed | ~$45k |
 | [Belmont Abbey College](/colleges/belmont-abbey-college) | NCR D1 | 3 | Varsity | None listed | ~$36k |
 | [California Polytechnic State University](/colleges/california-polytechnic-state-university) | CRAA D1A | 3 | Club | None listed | ~$41k in-state / ~$64k out-of-state |
@@ -72,9 +78,9 @@ All 50 programs on Rugby Campus, by tier. Inside each tier the list is alphabeti
 | [Colorado State University](/colleges/colorado-state-university) | CRAA D1A | 3 | Club | None listed | ~$37k in-state / ~$61k out-of-state |
 | [Fairfield University](/colleges/fairfield-university) | NCR D1 | 3 | Club | None listed | ~$83k |
 | [Indiana Institute of Technology](/colleges/indiana-institute-of-technology) | NCR D1 | 3 | Varsity | None listed | ~$55k |
-| [Indiana University](/colleges/indiana-university) | NCR D1 / CRAA dual | 3 | Club | None listed | ~$31k in-state / ~$63k out-of-state |
-| [Marian University](/colleges/marian-university) | NCR D1 | 3 | Varsity | None listed | ~$58k |
-| [Southern Nazarene University](/colleges/southern-nazarene-university) | NCR D1 | 3 | Varsity | None listed | ~$44k |
+| [Indiana University](/colleges/indiana-university) | NCR D1 / CRAA dual | 3 | Club | 2026 NCR D1 quarterfinalists | ~$31k in-state / ~$63k out-of-state |
+| [Marian University](/colleges/marian-university) | NCR D1 | 3 | Varsity | 2026 NCR D1 semifinalists | ~$58k |
+| [Southern Nazarene University](/colleges/southern-nazarene-university) | NCR D1 | 3 | Varsity | 2026 NCR D1 quarterfinalists | ~$44k |
 | [The Ohio State University](/colleges/the-ohio-state-university) | CRAA D1A | 3 | Club | 2024 Big Ten Universities champions | ~$34k in-state / ~$65k out-of-state |
 | [University of California, Los Angeles (UCLA)](/colleges/university-of-california-los-angeles-ucla) | NCR D1 / CRAA dual | 3 | Club | None listed | ~$46k in-state / ~$85k out-of-state |
 | [University of California, Santa Cruz](/colleges/university-of-california-santa-cruz) | CRAA D1A | 3 | Club | None listed | ~$44k in-state / ~$81k out-of-state |
@@ -83,7 +89,7 @@ All 50 programs on Rugby Campus, by tier. Inside each tier the list is alphabeti
 | [Fordham University](/colleges/fordham-university) | NCR D1 | 4 | Club | None listed | ~$102k |
 | [McKendree University](/colleges/mckendree-university) | CRAA D1A | 4 | Varsity | None listed | ~$53k |
 | [Santa Clara University](/colleges/santa-clara-university) | CRAA D1A | 4 | Club | None listed | ~$93k |
-| [Siena College](/colleges/siena-college) | NCR D1 | 4 | Varsity | None listed | ~$73k |
+| [Siena University](/colleges/siena-college) | NCR D1 | 4 | Varsity | None listed | ~$73k |
 | [Southern Virginia University](/colleges/southern-virginia-university) | CRAA D1A | 4 | Varsity | None listed | ~$36k |
 | [St. Thomas University (Florida)](/colleges/st-thomas-university-florida) | CRAA D1A | 4 | Varsity | 2025 CRAA D1AA National Champions | ~$55k |
 | [Thomas More University](/colleges/thomas-more-university) | NCR D1 | 4 | Varsity | None listed | ~$60k |
@@ -104,12 +110,12 @@ American college rugby has two main governing bodies at the top level. Learning 
 | Body | Main 15s championship | Latest champion | Programs on Rugby Campus |
 | --- | --- | --- | --- |
 | CRAA D1A | Spring | Cal (2026, beat Navy 36–22) | 28 |
-| NCR D1 | Fall | St. Bonaventure (2025, beat Queens 55–19) | 20 |
+| NCR D1 | Fall | Walsh (2026, beat St. Bonaventure 17–13) | 20 |
 | Listed under both | Fall and spring | See the two rows above | 2 |
 
 **CRAA D1A** (College Rugby Association of America) runs a **spring** 15s championship playoff. In 2026, Cal beat Navy in the final in Indianapolis and went back-to-back. Western Washington won the 2025–26 D1AA title and moved up to D1A for 2026–27, and St. Thomas University (Florida), the 2025 D1AA champions, is in its second D1A season.
 
-**NCR D1** (National Collegiate Rugby) runs a **fall** 15s championship. St. Bonaventure won the 2025 title over Queens. Walsh University inherited the Notre Dame College program that won the 2023 title; on this site it sits in Tier 2. For **2026–27, UCLA plays both NCR D1 and CRAA D1A**.
+**NCR D1** (National Collegiate Rugby) runs a **fall** 15s championship. Walsh won the 2026 title, beating St. Bonaventure 17–13 in the final in Houston; St. Bonaventure won in 2025, over Queens. Walsh University inherited the Notre Dame College program that won the 2023 title; on this site it sits in Tier 2, because tiers are based on recent seasons rather than one result. For **2026–27, UCLA plays both NCR D1 and CRAA D1A**.
 
 My view on strength: the very top of D1A is generally stronger than the top of NCR D1. The middle of both divisions is closer than people think. Which division develops players faster depends on the program and the coach, not the badge.
 
@@ -139,9 +145,11 @@ Life (Marietta, Georgia) runs rugby as a varsity sport and has won four D1A nati
 
 After Cal and Life, **Saint Mary's College of California** and **Lindenwood** are the next names most people should study. Both compete at the top end of D1A year after year. Lindenwood runs rugby as a varsity sport; Saint Mary's has won four D1A national titles (2014, 2015, 2017, 2024).
 
-### St. Bonaventure and Brown (NCR D1)
+### Walsh, St. Bonaventure and Brown (NCR D1)
 
-On the NCR side, **[St. Bonaventure](/colleges/st-bonaventure-university)** won the 2025 NCR D1 title, beating Queens 55–19 in the final, and runs rugby as a varsity sport. **[Brown](/colleges/brown-university)** won NCR D1 titles in 2022 and 2024, beating Queens 23–20 in the 2024 final. Brown is an Ivy League school where rugby is a club, and it admits about 5% of applicants, so academics come first.
+On the NCR side, **[Walsh](/colleges/walsh-university)** won the 2026 NCR D1 title, beating Indiana and Marian in the playoffs and St. Bonaventure 17–13 in the final in Houston. Walsh inherited the Notre Dame College program I coached to the 2023 title, and runs rugby as a varsity sport.
+
+**[St. Bonaventure](/colleges/st-bonaventure-university)** won the 2025 NCR D1 title, beating Queens 55–19 in the final, and was back in the final in 2026. It runs rugby as a varsity sport. **[Brown](/colleges/brown-university)** won NCR D1 titles in 2022 and 2024, beating Queens 23–20 in the 2024 final, and reached the 2026 semifinals. Brown is an Ivy League school where rugby is a club, and it admits about 5% of applicants, so academics come first.
 
 ### Military academies (Army / Navy): international caveat
 
@@ -175,7 +183,7 @@ Men's rugby isn't an NCAA sport anywhere (the NCAA lists varsity women's rugby a
 **Varsity programs on Rugby Campus (25):**
 
 - **CRAA D1A:** [Davenport University](/colleges/davenport-university), [Life University](/colleges/life-university), [Lindenwood University](/colleges/lindenwood-university), [McKendree University](/colleges/mckendree-university), [Mount St. Mary's University](/colleges/mount-st-mary-s-university), [Pennsylvania State University](/colleges/pennsylvania-state-university), [Southern Virginia University](/colleges/southern-virginia-university), [St. Thomas University (Florida)](/colleges/st-thomas-university-florida), [United States Military Academy (Army)](/colleges/united-states-military-academy-army), [United States Naval Academy](/colleges/united-states-naval-academy), [University of California, Berkeley](/colleges/university-of-california-berkeley), [University of Mary Washington](/colleges/university-of-mary-washington)
-- **NCR D1:** [Aquinas College](/colleges/aquinas-college), [Belmont Abbey College](/colleges/belmont-abbey-college), [Indiana Institute of Technology](/colleges/indiana-institute-of-technology), [Marian University](/colleges/marian-university), [Queens University of Charlotte](/colleges/queens-university-of-charlotte), [Siena College](/colleges/siena-college), [Southern Nazarene University](/colleges/southern-nazarene-university), [St. Bonaventure University](/colleges/st-bonaventure-university), [Thomas More University](/colleges/thomas-more-university), [University of Rio Grande](/colleges/university-of-rio-grande), [Walsh University](/colleges/walsh-university), [Wheeling University](/colleges/wheeling-university), [Wingate University](/colleges/wingate-university)
+- **NCR D1:** [Aquinas College](/colleges/aquinas-college), [Belmont Abbey College](/colleges/belmont-abbey-college), [Indiana Institute of Technology](/colleges/indiana-institute-of-technology), [Marian University](/colleges/marian-university), [Queens University of Charlotte](/colleges/queens-university-of-charlotte), [Siena University](/colleges/siena-college), [Southern Nazarene University](/colleges/southern-nazarene-university), [St. Bonaventure University](/colleges/st-bonaventure-university), [Thomas More University](/colleges/thomas-more-university), [University of Rio Grande](/colleges/university-of-rio-grande), [Walsh University](/colleges/walsh-university), [Wheeling University](/colleges/wheeling-university), [Wingate University](/colleges/wingate-university)
 
 The service academies (Army and Navy above) charge no tuition in return for military service, so a rugby scholarship isn't how they work.
 
@@ -185,17 +193,17 @@ Most players who get help get it through academic aid. More in [Rugby scholarshi
 
 ## How hard is it to get in? Academic selectivity
 
-A coach's interest helps, but at a selective school it doesn't replace admission. You still have to get in on your grades. Two signals are on every profile:
+A coach's interest helps, but at a selective school it doesn't replace admission. You still have to get in on your grades. Two signals help. Every profile shows the admit rate; the table below adds each school's testing rule:
 
-- **Admitted:** the share of applicants the university admitted (federal IPEDS data). Under about 20% means your grades carry the application, whatever the coach thinks.
+- **Admitted:** the share of applicants the university admitted (federal IPEDS data, or the school's own figure where it's newer). Under about 20% means your grades carry the application, whatever the coach thinks.
 - **SAT / ACT:** whether the school requires, accepts (optional) or ignores test scores. If it's optional, a good score can still help, including for academic aid.
 
 The most selective schools on the site (under 35% admitted):
 
 | School | Admitted | SAT / ACT | Tier |
 | --- | --- | --- | --- |
-| [Brown University](/colleges/brown-university) | 5% | Optional | 1 |
-| [Dartmouth College](/colleges/dartmouth-college) | 5% | Optional | 2 |
+| [Brown University](/colleges/brown-university) | 5% | Required | 1 |
+| [Dartmouth College](/colleges/dartmouth-college) | 5% | Required | 2 |
 | [University of California, Los Angeles (UCLA)](/colleges/university-of-california-los-angeles-ucla) | 9% | Not considered | 3 |
 | [United States Naval Academy](/colleges/united-states-naval-academy) | 9% | Required | 1 |
 | [University of California, Berkeley](/colleges/university-of-california-berkeley) | 11% | Not considered | 1 |
@@ -203,8 +211,10 @@ The most selective schools on the site (under 35% admitted):
 | [United States Military Academy (Army)](/colleges/united-states-military-academy-army) | 13% | Required | 1 |
 | [United States Air Force Academy](/colleges/united-states-air-force-academy) | 14% | Check with the school | 2 |
 | [University of Michigan](/colleges/university-of-michigan) | 16% | Optional | 4 |
+| [Fairfield University](/colleges/fairfield-university) | 21% | Optional | 3 |
 | [California Polytechnic State University](/colleges/california-polytechnic-state-university) | 31% | Not considered | 3 |
-| [Fairfield University](/colleges/fairfield-university) | 33% | Optional | 3 |
+
+Notre Dame requires the SAT or ACT again from fall 2028 entry. Dartmouth accepts IB, A-level or national exam results from schools outside the US. Testing rules change: check each admissions page before you book or skip a test.
 
 Most programs on the site admit more than half of applicants. That doesn't make the course easy; check that your major is offered and what the workload looks like.
 
@@ -216,6 +226,7 @@ The table above shows US prices. If you're coming from overseas, read it this wa
 - **Private universities:** usually one price for everyone, international students included.
 - **On top of that:** flights home, health insurance (most colleges require a plan), visa fees, and summers when you may stay in the US. Budget for them.
 - **Proof of funds:** before a school issues the form you need for a student visa (the I-20), it will ask you to show you can pay for the first year, after any aid.
+- **Need-based aid:** Brown, Dartmouth and Notre Dame give aid based on what your family can afford, international students included, so the price above may not be what you pay. More in [Rugby scholarships explained](/learn/rugby-scholarships-explained).
 - **Service academies:** closed to almost every international player (see above).
 
 This isn't visa advice. Confirm the numbers with each school's international admissions office, and ask the coach what aid is realistic.
@@ -244,7 +255,7 @@ Ready to look? Start with the [map](/map).
 ## Frequently asked questions
 
 **What is the best rugby college in America?**
-Best always changes. Teams rotate. Right now, **Cal** is the best men's 15s college rugby program in America: back-to-back CRAA D1A titles in 2025 and 2026. Navy, Life, Saint Mary's, and Lindenwood sit with them in the top conversation. In NCR D1, St. Bonaventure and Brown are the names at the top.
+Best always changes. Teams rotate. Right now, **Cal** is the best men's 15s college rugby program in America: back-to-back CRAA D1A titles in 2025 and 2026. Navy, Life, Saint Mary's, and Lindenwood sit with them in the top conversation. In NCR D1, Walsh (2026 champions), St. Bonaventure (2025 champions) and Brown are the names at the top.
 
 **Which US universities offer rugby scholarships?**
 Athletic aid for rugby is rare and mostly at varsity programs, and amounts change every year, so Rugby Campus doesn't publish who pays what. 25 of the 50 programs on the site are varsity; they're listed above. Ask each coach what's available.
@@ -347,20 +358,20 @@ Rankings are a photograph of last season. You are choosing the next four years.
     excerpt: "Three programs every rugby person knew closed, lost varsity status or moved to club in a short window. One of them was mine. Here's what happened, and how to protect yourself as a recruit.",
     category: "Straight Talk",
     publishedDate: "2026-06-25",
-    updatedDate: "2026-11-27",
+    updatedDate: "2026-12-13",
     readTime: "3 min read",
     content: `
 ## A program that reached the top, then the college closed
 
-In late 2023 Notre Dame College's rugby program was at the sharp end of NCR D1. Within a year, Notre Dame College, a small college in South Euclid, Ohio, closed for financial reasons. Not a rugby cut. The whole institution.
+In December 2023 Notre Dame College's rugby program won the NCR D1 national title. On 29 February 2024, less than three months later, Notre Dame College, a small college in South Euclid, Ohio, announced it would close for financial reasons. Not a rugby cut. The whole institution.
 
 The program that had climbed hard over a decade, shaped a lot of lives including mine, did not lose because of results on the field. The ground disappeared under it.
 
-**Silver lining:** the program transferred to **Walsh University** in **North Canton, Ohio**. Many players and a lot of the culture carried across. Walsh is a legitimate NCR D1 side now. Find them on the [map](/map). If you had committed to NDC in late 2023 or early 2024, you learned the hard version of a real American higher-ed risk: small colleges can close, and rugby goes with them.
+**Silver lining:** the program transferred to **Walsh University** in **North Canton, Ohio**. Many players and a lot of the culture carried across. In December 2026, Walsh won the NCR D1 national title. Find them on the [map](/map). If you had committed to NDC in late 2023 or early 2024, you learned the hard version of a real American higher-ed risk: small colleges can close, and rugby goes with them.
 
 ## Central Washington: varsity discontinued; club restart
 
-Notre Dame College was not a one-off. Central Washington University discontinued its men's rugby as a funded/varsity pathway. In October 2025, CWU reported that returning players were helping clubs get off the ground again: [Returning CWU rugby players help clubs get off the ground this fall](https://www.cwu.edu/about/media-resources/news/2025/10/returning-cwu-rugby-players-help-clubs-get-off-the-ground-this-fall).
+Notre Dame College was not a one-off. Central Washington University cut its men's and women's varsity rugby programs, announced on 15 April 2025. In October 2025, CWU reported that returning players were helping clubs get off the ground again: [Returning CWU rugby players help clubs get off the ground this fall](https://www.cwu.edu/about/media-resources/news/2025/10/returning-cwu-rugby-players-help-clubs-get-off-the-ground-this-fall).
 
 **Important clarity:** CWU is returning as a **club**, not as a varsity recruit target. The varsity path was discontinued; a historic rugby record or professional pipeline is not a reason to assume a varsity roster is available. Ask the club or university about current funding, competition, and eligibility before treating it as an option.
 
@@ -368,7 +379,7 @@ Notre Dame College was not a one-off. Central Washington University discontinued
 
 Rugby Campus covers men's programs. Quinnipiac's was a **women's varsity** program, and it's here because the lesson applies to every recruit.
 
-Quinnipiac women's rugby is moving from **varsity to club for 2026–27**. That is the primary status to plan around: a club restart or continuation is not the same recruiting pathway as a varsity program. Title IX litigation may still be active. Verify current university status before committing.
+Quinnipiac women's rugby is moving from **varsity to club for 2026–27**. That is the primary status to plan around: a club restart or continuation is not the same recruiting pathway as a varsity program. A federal judge declined to block the move to club while the Title IX lawsuit over it goes ahead. Verify current university status before committing.
 
 The broader lesson still holds: varsity status is not a forever guarantee, so ask where rugby sits structurally before committing.
 
@@ -505,14 +516,14 @@ Who you are, position, size, a highlights link, and why that program. Research t
     excerpt: "Athletic rugby aid is rare and different at every school. Most players lean on academic aid. Here's how it works and what to ask.",
     category: "Scholarships",
     publishedDate: "2026-09-30",
-    updatedDate: "2026-11-27",
-    readTime: "3 min read",
+    updatedDate: "2026-12-13",
+    readTime: "4 min read",
     content: `
 ## The short answer
 
 Rugby scholarships in the US exist, but they're rare and every school does it differently.
 
-Men's rugby isn't an NCAA sport anywhere (the NCAA lists varsity women's rugby as an Emerging Sport for Women), so the big NCAA athletic scholarships you hear about in football and basketball don't apply. A few varsity programs put some athletic money toward rugby. Many players who get help get it through academic aid instead.
+Men's rugby isn't an NCAA sport anywhere (the NCAA lists varsity women's rugby as an Emerging Sport for Women), so the big NCAA athletic scholarships you hear about in football and basketball don't apply. A few varsity programs put some athletic money toward rugby. Many players who get help get it through academic aid instead, and at some of the most expensive universities, need-based aid is the money that matters.
 
 There's no list that tells you who pays what. The only person who can answer that for a school is the coach. So ask.
 
@@ -525,26 +536,41 @@ This is the biggest factor.
 
 Profiles say Varsity or Club when that's confirmed. Where it isn't, the page says not confirmed. Varsity status can change, so check it's current. See [When college rugby programs die](/learn/when-college-rugby-programs-die).
 
-## Athletic aid vs academic aid
+## Athletic, academic and need-based aid
 
 - **Athletic aid** comes from the rugby program. The coach decides who gets it and how much.
-- **Academic aid** comes from the university, based on grades and test scores. For a lot of players this is the bigger number.
+- **Academic aid** (merit aid) comes from the university, based on grades and test scores. For a lot of players this is the bigger number, but not every school offers it.
+- **Need-based aid** comes from the university's financial aid office, based on what your family can afford, not on rugby or grades.
 - **Other help:** campus jobs, housing deals, payment plans. Worth asking about.
 
 | Aid type | Who decides | Where it's most likely | What to ask |
 |---|---|---|---|
 | Athletic (rugby) aid | The rugby coach | Varsity programs | Is there rugby aid here, how much, and for how many years? |
-| Academic aid | The university's admissions or financial aid office | Any school, varsity or club | What academic aid could my grades and scores earn? |
+| Academic aid | The university's admissions or financial aid office | Many schools, varsity or club (not the Ivy League) | Does this school give merit aid, and could my grades and scores earn any? |
+| Need-based aid | The university's financial aid office | Mostly wealthy private universities | What would my family pay after need-based aid? Do I apply for aid when I apply for admission? |
 | Other help | The university | Varies | Campus jobs, housing, payment plans? |
 
 A good package is often a mix. Look at the total cost to attend, not just the rugby line.
+
+## Need-based aid: the money most players miss
+
+Ivy League schools, including Brown and Dartmouth, give no athletic or merit scholarships. People hear that and cross them off. Don't. They give aid based on need instead, and a lot of it.
+
+- **Brown** is need-blind for international applicants from the Class of 2029, and meets full need for admitted international students who apply for aid with their admission application.
+- **Dartmouth** is need-blind for international applicants and meets 100% of demonstrated need.
+- **Notre Dame** is need-blind for international applicants and asks for the CSS Profile when you apply for aid.
+
+Need-blind means asking for aid doesn't count against you in admission. For a middle-income family, a $90k-a-year school that meets full need can cost less than a $45k public university. The hard part is getting in: Brown and Dartmouth admit about 5% of applicants and Notre Dame about 11%, and admission is decided on your grades.
+
+Apply for aid when you apply for admission, not after. Brown requires this of international applicants. Check each school's financial aid page for its forms and deadlines.
 
 ## How to ask the coach
 
 Don't open with money. Lead with who you are, your position, size and film. Once there's interest, ask straight:
 
 - Is there athletic aid for rugby here, and how does it work?
-- What academic aid could I qualify for?
+- Does the school give academic (merit) aid, and could I qualify?
+- Does it give need-based aid to international students?
 - What's the full cost to attend after aid?
 - Can you put any offer in writing?
 
@@ -590,7 +616,7 @@ No. An email with film is enough to start. An agency is fine if you want one.
     excerpt: "Colleges fill rosters through agencies, direct outreach, recruiting, and walk-ons. Here's when to reach out, year by year, and what to send. An email with film is enough to get a look.",
     category: "Recruitment",
     publishedDate: "2026-03-25",
-    updatedDate: "2026-11-27",
+    updatedDate: "2026-12-13",
     readTime: "6 min read",
     content: `
 Colleges can fill their rugby rosters in a multitude of ways:
@@ -620,7 +646,7 @@ US players: junior year is the US 11th grade. International players: read "junio
 | Junior spring | Follow up once with new film. Ask about admission and aid. Book the SAT or ACT if your schools want it (check each admissions page). Visit if you can. | Updated reel, a recent full match, your school transcript if asked. |
 | Summer before senior year | Tournaments, camps and visits. International players: check whether your schools need an English test, and what they want from your school. | Results and new film to the coaches who replied. |
 | Senior fall | Apply. Many US deadlines fall between November and January; check each one. Ask the coach whether they'll support your application. | Your application, plus a note to the coach once it's in. |
-| Senior spring | Decisions arrive. Get any aid offer in writing and compare the full cost. International players: once you commit, the school issues your I-20 for the student visa. | Your decision, to every coach you spoke to. |
+| Senior spring | Decisions arrive. Get any aid offer in writing and compare the full cost. International players: once you're admitted, have accepted your place and shown you can pay for the first year, the school sends your I-20. Then pay the SEVIS fee and book your visa interview. You can arrive up to 30 days before classes start. This isn't visa advice; check with the school's international office. | Your decision, to every coach you spoke to. |
 
 **Coaches' busy seasons differ.** NCR D1 plays its 15s championship in the fall and CRAA D1A its playoffs in the spring. Don't expect a long reply in the weeks around a coach's playoffs. Ask each coach when their quiet months are.
 
@@ -634,11 +660,16 @@ Keep it short enough to read on a phone:
 
 - **Subject line:** your name, position and country, and the college's name.
 - **Who you are:** age, where you're from, your club or school, height and weight.
+- **Grades and start year:** your grades, and the year you'd start college.
 - **Why them:** one real reason. The level, the course, the coach. Not "your great program."
 - **Film:** a highlight reel link, and say you can send full matches.
 - **One question:** what they look for in your position, and whether they expect space on the roster in your year.
 
-There's a copy-paste version on each college page that lists a coach email, once you've unlocked coach emails. Follow up once, then leave it.
+Here's the template I'd use. Fill in the square brackets and cut anything that doesn't apply:
+
+${COACH_EMAIL_EXAMPLE}
+
+The same template is on each college page that lists a coach email, once you've unlocked coach emails, with the college's name already in. Follow up once, then leave it.
 
 ## Highlight reel basics coaches actually watch
 
@@ -654,7 +685,7 @@ There's a copy-paste version on each college page that lists a coach email, once
 2. Draft an email. Do your research about the college.
 3. Email the head coach (and assistant coaches) if you have access to their emails.
 
-Yes, you can apply to the university at the same time, but that won't move the needle. You typically want the coach vouching for you and they typically allocate resources to help you through the process.
+Apply to the university on its normal timeline as well. A coach's support helps, and many coaches will guide you through it, but it doesn't replace the application, and at selective schools admission is decided on your grades.
 
 If you're international it's unlikely you'll be found unless you attend a "recruiting camp". In the USA, you may get lucky and be recruited. However, don't base your college future on luck. Take it into your own hands.
 

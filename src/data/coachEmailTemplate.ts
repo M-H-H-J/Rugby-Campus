@@ -1,4 +1,4 @@
-// "How to email a coach": shown on college pages once a visitor has unlocked coach emails.
+// "How to email a coach": shown on college pages once a visitor has unlocked coach emails, and in the recruitment guide.
 // Plain wording, no invented facts. Square brackets are the bits the player fills in.
 
 export const COACH_EMAIL_TIPS: string[] = [
@@ -17,11 +17,13 @@ export function coachEmailBody(collegeName: string): string {
     '',
     `My name is [your name]. I'm [age], from [city, country], and I play [position] for [your club or school]. I'm [height] and [weight].`,
     '',
+    `I'd start college in [the year you'd start]. My grades are [your grades, and what they're out of].`,
+    '',
     `I'm interested in ${collegeName} because [one real reason: the level of rugby, the course, the coaching].`,
     '',
     `Here is my highlight reel: [link]. I can send full match film too.`,
     '',
-    'Could you tell me what you look for in a [position], and whether you expect to have space on the roster in [year]?',
+    'Could you tell me what you look for in a [position], and whether you expect to have space on the roster that year?',
     '',
     'Thanks for your time,',
     '[Your name]',
