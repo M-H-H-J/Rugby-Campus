@@ -155,3 +155,28 @@ describe('launch fixes, 3 Nov 2026', () => {
     expect(readFileSync(new URL('../../../dist/about/index.html', import.meta.url), 'utf8')).not.toContain('reply personally');
   });
 });
+
+describe('Vercel Web Analytics, 14 Dec 2026', () => {
+  it('counts client-side route changes: no route prop, auto-tracking left on, never forced into development mode', () => {
+    const tag = src('src/App.tsx').match(/<Analytics\b[^>]*\/>/)?.[0] ?? '';
+    expect(tag).toBe('<Analytics />');
+  });
+  it('the same-origin /_vercel/insights script and beacon are allowed by the CSP', () => {
+    const vercel = JSON.parse(src('vercel.json')) as { headers: { headers: { key: string; value: string }[] }[]; rewrites: { source: string }[] };
+    const csp = vercel.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy-Report-Only')?.value ?? '';
+    expect(csp).toMatch(/script-src 'self'/);
+    expect(csp).toMatch(/connect-src 'self'/);
+    expect(vercel.rewrites.some((r) => r.source.startsWith('/_vercel'))).toBe(false);
+  });
+  it('privacy page names Vercel Web Analytics as cookieless with no personal data', () => {
+    const p = src('src/pages/Privacy.tsx');
+    expect(p).toContain('Page counts come from Vercel Web Analytics. It uses no cookies and doesn\'t collect personal data');
+  });
+  it('every prerendered page loads the app bundle, so the analytics script runs there too (when dist exists)', () => {
+    for (const page of ['index.html', 'privacy/index.html', 'colleges/wheeling-university/index.html', 'learn/index.html']) {
+      const p = new URL(`../../../dist/${page}`, import.meta.url);
+      if (!existsSync(p)) return;
+      expect(readFileSync(p, 'utf8'), page).toMatch(/<script type="module"[^>]*src="\/assets\/index-[^"]+\.js"/);
+    }
+  });
+});

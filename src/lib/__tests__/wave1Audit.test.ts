@@ -237,7 +237,7 @@ describe('crawler parity and technical SEO', () => {
   });
   it('built sitemap lists /privacy and uses content dates', () => {
     const sm = dist('sitemap.xml'); if (!sm) return;
-    expect(sm).toContain('<loc>https://www.rugbycampus.org/privacy</loc><lastmod>2026-12-13</lastmod>');
+    expect(sm).toContain('<loc>https://www.rugbycampus.org/privacy</loc><lastmod>2026-12-14</lastmod>');
     expect(sm).toContain('<loc>https://www.rugbycampus.org/learn/why-college-rugby-rankings-lie</loc><lastmod>2026-06-20</lastmod>');
     expect(sm).toContain('<loc>https://www.rugbycampus.org/colleges/university-of-california-berkeley</loc><lastmod>2026-11-20</lastmod>');
     expect((sm.match(/<url>/g) ?? []).length).toBe(65);

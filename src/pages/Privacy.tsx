@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from '@/config';
 import { PAGE_META } from '@/data/pageMeta';
 import { formatLongDate } from '@/lib/formatDate';
 
-export const PRIVACY_UPDATED = '2026-12-13';
+export const PRIVACY_UPDATED = '2026-12-14';
 export const PRIVACY_TITLE = PAGE_META['/privacy'].title;
 export const PRIVACY_DESCRIPTION = PAGE_META['/privacy'].description;
 
@@ -81,8 +81,12 @@ export default function Privacy() {
         <p className={P}>
           Your email is never sold, rented or passed to colleges, coaches, agencies or advertisers. A few services run the site for me: Supabase stores the form
           entries, Resend sends the emails, Upstash keeps the short-lived counters that limit how often a form or the search can be used, and Vercel hosts the
-          site and counts page views without cookies. These services store data in the United States. Your browser also remembers, on your own device, whether
+          site. These services store data in the United States. Your browser also remembers, on your own device, whether
           you've unlocked coach emails or the training days, and which colleges are on your shortlist.
+        </p>
+        <p className={P}>
+          Page counts come from Vercel Web Analytics. It uses no cookies and doesn't collect personal data: I see totals, such as which pages are read, which
+          sites sent visitors and which countries they came from, never who you are.
         </p>
         <p className={P}>
           Like any website that uses them, the fonts (Google Fonts) and the map tiles (OpenFreeMap, or the USGS National Map if the main map can't load) are
