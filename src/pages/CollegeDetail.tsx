@@ -4,7 +4,7 @@ import { ExternalLink, ArrowLeft, Search } from 'lucide-react';
 import { useColleges } from '@/lib/useColleges';
 import { usePageMeta, useNoindex } from '@/lib/usePageMeta';
 import { CONTACT_EMAIL, SITE_URL } from '@/config';
-import { DATA_REVIEWED, TIER_LABELS, TIER_SUBLINE, tierNumber } from '@/data/colleges';
+import { DATA_REVIEWED, TIER_LABELS, TIER_SUBLINE, collegeUpdated, tierNumber } from '@/data/colleges';
 import TierDot from '@/components/TierDot';
 import { climateFromTemps, visibleBadges, weatherSentence } from '@/lib/search/display';
 import CoachEmailUnlock from '@/components/CoachEmailUnlock';
@@ -14,6 +14,8 @@ import CollegeFactsSection from '@/components/search/CollegeFactsSection';
 import { WALSH_GALLERY } from '@/data/walshPhotos';
 import CampusPhoto from '@/components/CampusPhoto';
 import { collegeMetaDescription, collegeShareCard, collegeTitle, monthYear } from '@/lib/collegeMeta';
+import { similarPrograms } from '@/lib/similarPrograms';
+import { formatLongDate } from '@/lib/formatDate';
 
 function CorrectionLink({ name, slug }: { name: string; slug: string }) {
   return (
@@ -68,7 +70,8 @@ export default function CollegeDetail() {
 
   if (!college) return <CollegeNotFound slug={params?.slug ?? ''} />;
 
-  const others = colleges.filter((c) => c.slug !== college.slug && c.tier === college.tier).slice(0, 3);
+  const others = similarPrograms(college, colleges);
+  const checked = collegeUpdated(college.slug);
 
   const glance: [string, string][] = ([
     ['Affiliation', college.affiliation],
@@ -111,6 +114,7 @@ export default function CollegeDetail() {
         </p>
         <h1 className="font-heading text-[36px] md:text-[46px] leading-[1.05] text-ink mb-3">{college.name} Rugby</h1>
         <p className="text-muted text-[15px]">{college.location}</p>
+        <p className="mt-1 text-[12px] text-muted">Last checked <time dateTime={checked}>{formatLongDate(checked)}</time></p>
       </header>
 
       <figure className="mb-10 -mx-5 md:mx-0">
@@ -216,9 +220,9 @@ export default function CollegeDetail() {
               <MlrNotes college={college} className="mt-2" />
             </div>
             <p className="text-[13px] text-muted leading-relaxed pt-4">
-              Thinking about this program?{' '}
+              Thinking about this program? Compare it with the rest in the{' '}
               <Link href="/learn/best-rugby-colleges-usa" className="text-navy font-medium hover:text-navy-deep">
-                Read the guide
+                best rugby colleges in America guide
               </Link>{' '}
               or <Link href="/map" className="text-navy font-medium hover:text-navy-deep">explore the map</Link>.
             </p>
@@ -229,15 +233,15 @@ export default function CollegeDetail() {
       {others.length > 0 && (
         <section className="mt-20 pt-12 border-t border-line">
           <div className="flex flex-wrap items-end justify-between gap-3 mb-8">
-            <h2 className="font-heading text-[24px] text-ink">More {TIER_LABELS[college.tier]} programs</h2>
-            <Link href={`/colleges?tier=${college.tier}`} className="text-[13px] font-semibold text-navy hover:text-navy-deep mb-1 whitespace-nowrap">View all</Link>
+            <h2 className="font-heading text-[24px] text-ink">Similar programs</h2>
+            <Link href={`/colleges?tier=${college.tier}`} className="text-[13px] font-semibold text-navy hover:text-navy-deep mb-1 whitespace-nowrap">All {TIER_LABELS[college.tier]} programs</Link>
           </div>
           <ul className="border-t border-ink">
             {others.map((c) => (
               <li key={c.slug} className="border-b border-line">
                 <Link href={`/colleges/${c.slug}`} className="flex justify-between gap-4 py-3 text-[15px] hover:text-navy">
-                  <span className="text-ink">{c.name}</span>
-                  <span className="text-muted text-[13px]">{c.location}</span>
+                  <span className="text-ink">{c.name} rugby</span>
+                  <span className="text-muted text-[13px] text-right">{TIER_LABELS[c.tier]} · {c.affiliation} · {c.location}</span>
                 </Link>
               </li>
             ))}
