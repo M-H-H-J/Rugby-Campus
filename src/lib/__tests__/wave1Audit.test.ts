@@ -183,20 +183,28 @@ describe('guide copy', () => {
 });
 
 describe('privacy', () => {
-  const page = src('src/pages/Privacy.tsx');
-  it('covers what the audit asked for, in plain English', () => {
-    for (const s of ['New guides by email', 'Unlock coach emails', 'Training program', 'Contact form', 'Coaching enquiry form', 'college search', 'High-school students', 'never sold', 'Delete my details']) expect(page, s).toContain(s);
-    expect(page).toContain('CONTACT_EMAIL');
+  const notice = src('src/components/PrivacyNotice.tsx');
+  it('is one short notice covering what Hugh asked for, in plain English', () => {
+    for (const s of ['Forms', 'College search', 'Page counts', 'never sold', 'Under 18', 'two years after your last email from me', 'CONTACT_EMAIL']) expect(notice, s).toContain(s);
     expect(CONTACT_EMAIL).toBe('hello@rugbycampus.org');
+    expect(src('src/pages/Privacy.tsx')).toContain('<PrivacyNotice />');
+    expect(src('src/pages/Privacy.tsx')).not.toContain('<section');
   });
-  it('is linked from the footer and beside every email form', () => {
-    expect(src('src/components/Footer.tsx')).toContain('href="/privacy"');
+  it('lives in the footer as an expandable notice, opened in place by the link beside every email form', () => {
+    const footer = src('src/components/Footer.tsx');
+    expect(footer).toContain('<PrivacyNotice dark />');
+    expect(footer).toContain('aria-controls="privacy"');
+    expect(footer).toContain('window.addEventListener(OPEN_PRIVACY_EVENT, open)');
+    expect(footer).not.toContain('href="/privacy"');
     // Hugh, Dec 2026: no privacy line under the /training unlock box.
     expect(src('src/pages/Training.tsx')).not.toContain('<PrivacyNote');
     for (const p of ['src/components/Footer.tsx', 'src/pages/Home.tsx', 'src/components/CoachEmailUnlock.tsx', 'src/components/ContactForm.tsx', 'src/components/CoachingEnquiry.tsx', 'src/pages/ArticlePage.tsx', 'src/components/search/ShortlistEmail.tsx']) {
       expect(src(p), p).toContain('<PrivacyNote');
     }
-    expect(src('src/components/PrivacyNote.tsx')).toContain('href="/privacy"');
+    const note = src('src/components/PrivacyNote.tsx');
+    expect(note).toContain('window.dispatchEvent(new Event(OPEN_PRIVACY_EVENT))');
+    // Old links, sent emails and modified clicks still reach the short notice at /privacy.
+    expect(note).toContain('href="/privacy"');
   });
 });
 
@@ -232,12 +240,13 @@ describe('crawler parity and technical SEO', () => {
     expect(dist('for-coaches/index.html')).toContain('Verify or update your profile (free)');
     const learn = dist('learn/index.html')!;
     for (const a of articles) expect(learn, a.slug).toContain(a.excerpt.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;'));
-    expect(dist('privacy/index.html')).toContain('Privacy, in plain English');
+    expect(dist('privacy/index.html')).toContain("It uses no cookies and doesn&#x27;t collect personal data");
+    expect(dist('privacy/index.html')).not.toContain('What I collect, and why');
     expect(dist('index.html')).toContain(`<h1>${HOME_HEADLINE}</h1>`);
   });
   it('built sitemap lists /privacy and uses content dates', () => {
     const sm = dist('sitemap.xml'); if (!sm) return;
-    expect(sm).toContain('<loc>https://www.rugbycampus.org/privacy</loc><lastmod>2026-12-13</lastmod>');
+    expect(sm).toContain('<loc>https://www.rugbycampus.org/privacy</loc><lastmod>2026-12-16</lastmod>');
     expect(sm).toContain('<loc>https://www.rugbycampus.org/learn/why-college-rugby-rankings-lie</loc><lastmod>2026-06-20</lastmod>');
     expect(sm).toContain('<loc>https://www.rugbycampus.org/colleges/university-of-california-berkeley</loc><lastmod>2026-11-20</lastmod>');
     expect((sm.match(/<url>/g) ?? []).length).toBe(65);

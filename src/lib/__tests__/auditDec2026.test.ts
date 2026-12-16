@@ -215,10 +215,10 @@ describe('page weight and security headers (Prompt 12)', () => {
 });
 
 describe('privacy and emails (Prompts 9 and 13)', () => {
-  it('privacy page: new opening, retention, US storage, fonts and tile IPs, rights, under-18s, Upstash; no "Notify me" row', () => {
-    const p = src('src/pages/Privacy.tsx');
-    for (const s of ['I collect what you type into forms and the search box, plus anonymous page counts.', 'two years after your last email from me', 'These services store data in the United States',
-      'Google Fonts', 'map tiles', 'You can ask to see, correct or delete your details', 'Upstash', "parent or guardian's email"]) expect(p, s).toContain(s);
+  it('privacy notice: retention, US storage, rights, under-18s, Upstash, cookieless analytics; no "Notify me" row', () => {
+    const p = src('src/components/PrivacyNotice.tsx');
+    for (const s of ['two years after your last email from me', 'store data in the United States', "I'll show you or delete your details", 'Upstash', "parent or guardian's email",
+      'Your email is never sold, rented or passed to colleges, coaches, agencies or advertisers.', "Page counts come from Vercel Web Analytics. It uses no cookies and doesn't collect personal data."]) expect(p, s).toContain(s);
     expect(p).not.toContain('"Notify me" on a guide');
     expect(p).not.toContain('Nothing is collected unless you fill in a form');
   });

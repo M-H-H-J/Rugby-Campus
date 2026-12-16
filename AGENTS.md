@@ -45,7 +45,8 @@ src/
   lib/usePageMeta.ts        client-side title/meta
   components/               Navigation, Footer, CollegeCard, ArticleCard,
                             CollegeMap, USMap, CoachEmailUnlock, ContactForm,
-                            PrivacyNote (the /privacy line beside every form that takes an email),
+                            PrivacyNote (the "Privacy" line beside every form that takes an email; opens the footer notice in place),
+ PrivacyNotice (the whole privacy notice: an expandable block in the footer, and the same short notice at /privacy for old links and sent emails),
                             CampusPhoto (WebP <picture> with the .jpg fallback), RuleTable,
                             FoundUsPrompt (optional "How did you find us?", confirmation states only)
   pages/                    Home, Map, Colleges, CollegeDetail, Learn,
