@@ -9,8 +9,8 @@ export const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
 export const CONTACT_EMAIL = 'hello@rugbycampus.org';
 export const SITE_URL = 'https://www.rugbycampus.org';
 export const SITE_NAME = 'Rugby Campus';
-/** Shown in the footer on every page. Keep it true: only mention paid listings once they exist, and always label them. */
-export const MONEY_LINE = 'How the site makes money: free for players. Revenue comes from paid one-on-one coaching, and colleges may pay for a featured listing, which is always labelled Featured.';
+/** Shown in the footer on every page, in llms.txt, llms-full.txt and /ai-info. Keep it true. */
+export const MONEY_LINE = 'How the site makes money: free for players. Revenue comes from paid one-on-one coaching.';
 /** Hugh's coaching credential, worded exactly, and the public pages that verify it (About page + Person JSON-LD sameAs). */
 export const HUGH_TITLE = "Former Men's Rugby Head Coach, Notre Dame College (won the 2023 NCR D1 National Championship)";
 export const HUGH_SOURCES: readonly { label: string; url: string }[] = [
@@ -20,6 +20,8 @@ export const HUGH_SOURCES: readonly { label: string; url: string }[] = [
 ];
 /** The homepage H1. scripts/prerender.mjs prints the same string, so crawlers and visitors see one headline. */
 export const HOME_HEADLINE = 'Top college rugby programs in America. Mapped.';
+/** Homepage <title> (React, prerender and index.html). Leads with the search words; the visible headline stays HOME_HEADLINE. */
+export const HOME_TITLE = 'Best Rugby Colleges in America (2026–27): 50 Programs, Tiered and Mapped';
 /** Homepage meta description (React, prerender and index.html). Coach emails need a free email signup, so say so. Under 155 characters. */
-export const homeDescription = (n: number) => `${n} US men's college rugby programs across CRAA D1A and NCR D1, mapped and tiered, with coach emails (free signup) and recruitment guides.`;
+export const homeDescription = (n: number) => `Best rugby colleges in America for 2026–27: ${n} men's college rugby programs in CRAA D1A and NCR D1, tiered and mapped, with coach emails (free signup).`;
 export const SITE_TAGLINE = 'Find Your Rugby College in the USA';

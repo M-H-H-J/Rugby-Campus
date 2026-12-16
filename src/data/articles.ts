@@ -29,7 +29,7 @@ export const articles: Article[] = [
     excerpt: "The top programs in US men's college rugby for 2026–27: who's strong right now, how CRAA and NCR differ, what each costs, and how to pick a fit.",
     category: "College Guide",
     publishedDate: "2026-09-03",
-    updatedDate: "2026-12-13",
+    updatedDate: "2026-12-16",
     readTime: "10 min read",
     content: `
 ## The best men's college rugby programs in America, 2026–27
@@ -38,9 +38,9 @@ This guide is about **men's 15s**, not 7s, and not the women's game (women's pro
 
 I went through the US college rugby pathway as a recruit from Australia, then later as a coach. This guide is opinionated where it needs to be.
 
-**Short version:** the strongest programs right now include **Cal, Navy, Life, Saint Mary's, and Lindenwood**. At the top of NCR D1 are **Walsh, St. Bonaventure and Brown**: Walsh won the 2026 title, beating St. Bonaventure 17–13 in the final. Below that is a deep Tier 2 group (Queens, Dartmouth, Wheeling and Kutztown in NCR D1, plus Walsh, which sits in Tier 2 because tiers are based on recent seasons rather than one result), and a long tail of solid rugby environments where you can still get a proper season.
+**Short version:** the strongest programs right now include **[Cal](/colleges/university-of-california-berkeley), [Navy](/colleges/united-states-naval-academy), [Life](/colleges/life-university), [Saint Mary's](/colleges/saint-mary-s-college-of-california), and [Lindenwood](/colleges/lindenwood-university)**. At the top of NCR D1 are **[Walsh](/colleges/walsh-university), [St. Bonaventure](/colleges/st-bonaventure-university) and [Brown](/colleges/brown-university)**: Walsh won the 2026 title, beating St. Bonaventure 17–13 in the final. Below that is a deep Tier 2 group ([Queens](/colleges/queens-university-of-charlotte), [Dartmouth](/colleges/dartmouth-college), [Wheeling](/colleges/wheeling-university) and [Kutztown](/colleges/kutztown-university) in NCR D1, plus Walsh, which sits in Tier 2 because tiers are based on recent seasons rather than one result), and a long tail of solid rugby environments where you can still get a proper season.
 
-On Rugby Campus we group programs into Tier 1 to Tier 4 rather than ranking them 1 to 50, because rankings shift and no single list agrees. Goff Rugby Report, NCR, and CRAA all publish their own. Browse programs, with coach contacts, on the [colleges page](/colleges).
+On Rugby Campus we group programs into Tier 1 to Tier 4 rather than ranking them 1 to 50, because rankings shift and no single list agrees. Goff Rugby Report, NCR, and CRAA all publish their own; I round up what each says this season in [College rugby rankings 2026–27](/learn/college-rugby-rankings). Browse programs, with coach contacts, on the [colleges page](/colleges).
 
 **Method note:** We label a program **Varsity** or **Club** from university athletics pages or a published varsity designation where possible. If the current designation is unclear, verify it with the school or coach rather than treating an old label as permanent.
 
@@ -113,9 +113,9 @@ American college rugby has two main governing bodies at the top level. Learning 
 | NCR D1 | Fall | Walsh (2026, beat St. Bonaventure 17–13) | 20 |
 | Listed under both | Fall and spring | See the two rows above | 2 |
 
-**CRAA D1A** (College Rugby Association of America) runs a **spring** 15s championship playoff. In 2026, Cal beat Navy in the final in Indianapolis and went back-to-back. Western Washington won the 2025–26 D1AA title and moved up to D1A for 2026–27, and St. Thomas University (Florida), the 2025 D1AA champions, is in its second D1A season.
+**CRAA D1A** (College Rugby Association of America) runs a **spring** 15s championship playoff. In 2026, Cal beat Navy in the final in Indianapolis and went back-to-back. [Western Washington](/colleges/western-washington-university) won the 2025–26 D1AA title and moved up to D1A for 2026–27, and [St. Thomas University (Florida)](/colleges/st-thomas-university-florida), the 2025 D1AA champions, is in its second D1A season.
 
-**NCR D1** (National Collegiate Rugby) runs a **fall** 15s championship. Walsh won the 2026 title, beating St. Bonaventure 17–13 in the final in Houston; St. Bonaventure won in 2025, over Queens. Walsh University inherited the Notre Dame College program that won the 2023 title; on this site it sits in Tier 2, because tiers are based on recent seasons rather than one result. For **2026–27, UCLA plays both NCR D1 and CRAA D1A**.
+**NCR D1** (National Collegiate Rugby) runs a **fall** 15s championship. Walsh won the 2026 title, beating St. Bonaventure 17–13 in the final in Houston; St. Bonaventure won in 2025, over Queens. Walsh University inherited the Notre Dame College program that won the 2023 title; on this site it sits in Tier 2, because tiers are based on recent seasons rather than one result. For **2026–27, [UCLA](/colleges/university-of-california-los-angeles-ucla) plays both NCR D1 and CRAA D1A**.
 
 My view on strength: the very top of D1A is generally stronger than the top of NCR D1. The middle of both divisions is closer than people think. Which division develops players faster depends on the program and the coach, not the badge.
 
@@ -135,15 +135,15 @@ Some schools compete under one body, some under both, and the landscape keeps ev
 
 ### UC Berkeley (Cal)
 
-Cal is the most successful college rugby program in US history on 15s titles, including back-to-back CRAA D1A championships in 2025 and 2026. Berkeley admits about 11% of applicants (federal IPEDS data). You have to be admitted on academics, and the coach's interest opens the athlete track. It does not replace admission. Purpose-built venue at Witter Rugby Field; plays CRAA D1A as an independent.
+[Cal](/colleges/university-of-california-berkeley) is the most successful college rugby program in US history on 15s titles, including back-to-back CRAA D1A championships in 2025 and 2026. Berkeley admits about 11% of applicants (federal IPEDS data). You have to be admitted on academics, and the coach's interest opens the athlete track. It does not replace admission. Purpose-built venue at Witter Rugby Field; plays CRAA D1A as an independent.
 
 ### Life University
 
-Life (Marietta, Georgia) runs rugby as a varsity sport and has won four D1A national titles (2013, 2016, 2018, 2019). Smaller, specialized campus (chiropractic / health sciences). Different feel from a big state school. If your priority is high-level development with a clear rugby focus, Life belongs on the shortlist.
+[Life](/colleges/life-university) (Marietta, Georgia) runs rugby as a varsity sport and has won four D1A national titles (2013, 2016, 2018, 2019). Smaller, specialized campus (chiropractic / health sciences). Different feel from a big state school. If your priority is high-level development with a clear rugby focus, Life belongs on the shortlist.
 
 ### Saint Mary's and Lindenwood
 
-After Cal and Life, **Saint Mary's College of California** and **Lindenwood** are the next names most people should study. Both compete at the top end of D1A year after year. Lindenwood runs rugby as a varsity sport; Saint Mary's has won four D1A national titles (2014, 2015, 2017, 2024).
+After Cal and Life, **[Saint Mary's College of California](/colleges/saint-mary-s-college-of-california)** and **[Lindenwood](/colleges/lindenwood-university)** are the next names most people should study. Both compete at the top end of D1A year after year. Lindenwood runs rugby as a varsity sport; Saint Mary's has won four D1A national titles (2014, 2015, 2017, 2024).
 
 ### Walsh, St. Bonaventure and Brown (NCR D1)
 
@@ -153,7 +153,7 @@ On the NCR side, **[Walsh](/colleges/walsh-university)** won the 2026 NCR D1 tit
 
 ### Military academies (Army / Navy): international caveat
 
-Navy and Army are both in Tier 1 on the field. **You need U.S. citizenship to attend, apart from a small number of students nominated by their own government.** For almost every international player, that closes the door. Factor that in before you romanticize the jersey.
+[Navy](/colleges/united-states-naval-academy) and [Army](/colleges/united-states-military-academy-army) are both in Tier 1 on the field. **You need U.S. citizenship to attend, apart from a small number of students nominated by their own government.** For almost every international player, that closes the door. Factor that in before you romanticize the jersey.
 
 ### Other strong D1A names worth exploring
 
@@ -285,12 +285,12 @@ Highlight reel, short profile (position, size, history), a short email to coache
     excerpt: "Same school: strong side, then 1-7, then missed playoffs, then national champions. Rankings photograph last season. You're choosing the next four years.",
     category: "Straight Talk",
     publishedDate: "2026-06-20",
-    updatedDate: "2026-06-20",
+    updatedDate: "2026-12-16",
     readTime: "4 min read",
     content: `
 ## The same school, four completely different teams
 
-Let me tell you about one college rugby program over a few seasons. In year one it fielded a genuinely strong side in a tough competition, going toe-to-toe with Army, Navy, and Penn State. Two years later that same program went 1-7 (and the one win probably should have been a loss). The year after that it improved but still missed the playoffs. The season after that it won a national championship.
+Let me tell you about one college rugby program over a few seasons. In year one it fielded a genuinely strong side in a tough competition, going toe-to-toe with [Army](/colleges/united-states-military-academy-army), [Navy](/colleges/united-states-naval-academy), and [Penn State](/colleges/pennsylvania-state-university). Two years later that same program went 1-7 (and the one win probably should have been a loss). The year after that it improved but still missed the playoffs. The season after that it won a national championship.
 
 **Key idea up front: programs move in cycles.** That is the piece most rankings miss.
 
@@ -300,7 +300,7 @@ If you had ranked that program from any single season, you would have drawn the 
 
 ## Nobody actually agrees on the rankings
 
-There is no single authority. **Goff Rugby Report** publishes rankings. Read Goff; it is one of the best regular sources of college rugby news. **NCR** publishes power rankings. **CRAA** publishes rankings for its side of the sport too. They regularly disagree.
+There is no single authority. **Goff Rugby Report** publishes rankings. Read Goff; it is one of the best regular sources of college rugby news. **NCR** publishes power rankings. **CRAA** publishes rankings for its side of the sport too. They regularly disagree. I keep a dated round-up of what each one says this season in [College rugby rankings 2026–27](/learn/college-rugby-rankings).
 
 None of them is being dishonest. In a sport with limited crossover games between conferences, rankings are partly opinion. When a team in one conference and a team in another have played zero common opponents, ordering them is an educated guess.
 
@@ -322,9 +322,9 @@ Practical upshot: last season's ranking tells you little about *your* four years
 
 ## The exceptions, and what they tell you
 
-Some programs are often strong: Cal, Navy, Life, Saint Mary's, Lindenwood. Even dynasties have gaps. Cal went years between titles before the recent run.
+Some programs are often strong: [Cal](/colleges/university-of-california-berkeley), [Navy](/colleges/united-states-naval-academy), [Life](/colleges/life-university), [Saint Mary's](/colleges/saint-mary-s-college-of-california), [Lindenwood](/colleges/lindenwood-university). Even dynasties have gaps. Cal went years between titles before the recent run.
 
-**Strong names beyond the usual posters:** St. Bonaventure, Brown and Kutztown are consistently in the conversation in their competitions.
+**Strong names beyond the usual posters:** [St. Bonaventure](/colleges/st-bonaventure-university), [Brown](/colleges/brown-university) and [Kutztown](/colleges/kutztown-university) are consistently in the conversation in their competitions.
 
 ## Don't sleep on sevens
 
@@ -350,6 +350,80 @@ Rankings are a photograph of last season. You are choosing the next four years.
 `.trim(),
   },
   {
+    id: 7,
+    slug: "college-rugby-rankings",
+    title: "College Rugby Rankings 2026–27: What Goff, NCR and CRAA Say",
+    metaTitle: "College Rugby Rankings 2026–27: Goff, NCR and CRAA | Rugby Campus",
+    metaDescription: "What the Goff Rugby Report, NCR and CRAA college rugby rankings say for 2026–27, with dates and links, and where each program sits in Rugby Campus tiers.",
+    excerpt: "Three published rankings, three different answers. What Goff, NCR and CRAA say this season, dated and linked, and where those programs sit in our four tiers.",
+    category: "Rankings",
+    publishedDate: "2026-12-16",
+    updatedDate: "2026-12-16",
+    readTime: "5 min read",
+    content: `
+## The short version, checked 16 December 2026
+
+Three rankings are worth reading in men's college rugby: the **Goff Rugby Report** rankings, the **CRAA D1A Power Rankings** and the **NCR coaches poll**. They don't agree, and they aren't meant to. This page sums up what each one says right now, links to the original, and shows where those programs sit in Rugby Campus's four tiers.
+
+I don't republish anyone's table. Click through for the full lists. Every figure below comes from the published list on the date given. Rankings move every week or month, so check the date before you quote one.
+
+## The three rankings at a glance
+
+| Ranking | Published by | Covers | How it's made | Latest edition I checked |
+| --- | --- | --- | --- | --- |
+| [Goff Rugby Report rankings](https://www.goffrugbyreport.com/goff-rankings) | Goff Rugby Report, an independent college rugby news site | CRAA D1A and NCR D1, on separate lists | Goff's own rankings, written by Alex Goff and updated most weeks in season | NCR D1 final, 15 December 2026. D1A Week 15, 8 December 2026 |
+| [CRAA D1A Power Rankings](https://craa.rugby/news/) | College Rugby Association of America (CRAA) | CRAA D1A | A model with six weighted factors: conference results, out-of-conference results, strength of schedule, and media, coaches' and Competitions Committee polls | November edition, 13 November 2026 |
+| [NCR coaches poll](https://ncr.rugby/coaches-poll/) | National Collegiate Rugby (NCR) | NCR divisions, including Men's Division I | Votes from coaches and conference leadership in each division | Men's Division I, 28 October 2026 |
+
+## NCR D1: Walsh on top after the final
+
+Goff Rugby Report's final NCR D1 ranking for fall 2026, published on 15 December, has **[Walsh](/colleges/walsh-university)** No. 1, **[St. Bonaventure](/colleges/st-bonaventure-university)** No. 2 and **[Brown](/colleges/brown-university)** No. 3, and Goff calls the three "almost tied". Walsh won the national final 17–13 over St. Bonaventure in Houston on 12 December. **[Marian](/colleges/marian-university)** finished No. 4, up from No. 15 in Goff's first ranking of the fall. [Read Goff's final NCR D1 ranking](https://www.goffrugbyreport.com/news/ncr-d1-rankings-fall-2026-final-week).
+
+NCR's own coaches poll is a regular-season snapshot. The latest Men's Division I poll on NCR's site when I checked was dated 28 October 2026, before the playoffs, with St. Bonaventure first, Brown second and Walsh third. NCR's [preseason power rankings](https://ncr.rugby/news/2026/preseason-power-rankings-mens-di/) on 25 August 2026 also had St. Bonaventure at No. 1. [See the NCR coaches poll](https://ncr.rugby/coaches-poll/).
+
+## CRAA D1A: Navy leads at the halfway mark
+
+D1A decides its title in the spring, so the fall rankings are a halfway mark, not a verdict.
+
+CRAA's November D1A Power Rankings, released on 13 November 2026, have **[Navy](/colleges/united-states-naval-academy)** No. 1, then **[Army](/colleges/united-states-military-academy-army)**, **[Lindenwood](/colleges/lindenwood-university)**, **[Saint Mary's](/colleges/saint-mary-s-college-of-california)** and **[Cal](/colleges/university-of-california-berkeley)**. CRAA said its next edition was due on 15 December 2026, with more on 12 February and 12 March 2027, and that results from matches played before 21 March 2027 decide postseason seeding. The December edition wasn't on CRAA's news page when I checked. [Read CRAA's November rankings](https://craa.rugby/2026/11/13/navy-holds-no-1-as-craa-releases-november-d1a-power-rankings/).
+
+Goff Rugby Report's D1A ranking for Week 15, published on 8 December 2026, also has Navy No. 1, followed by Cal, Saint Mary's, **[Arizona](/colleges/university-of-arizona)** and Lindenwood. [Read Goff's Week 15 D1A ranking](https://www.goffrugbyreport.com/news/d1a-rankings-2026-27-week-15).
+
+## Where the lists disagree
+
+Same season, different answers:
+
+- **Army** is No. 2 in CRAA's November list and No. 6 in Goff's Week 15 list.
+- **Cal**, the reigning D1A champions, is No. 5 for CRAA and No. 2 for Goff.
+- **Walsh** was No. 3 in NCR's October coaches poll and is No. 1 in Goff's final list, after winning the title.
+
+Some of that is timing: the lists came out weeks apart, and teams played in between. Some is method. CRAA blends results with polls of coaches, media and its Competitions Committee. Goff's are its own rankings. Goff has written that its D1A rankings feed in part into CRAA's, with coach votes weighing heavily, which is why the two lists are close but rarely identical: [Where the latest CRAA power rankings differ with GRR](https://goffrugbyreport.com/news/where-latest-craa-power-rankings-differ-grr) (6 February 2026).
+
+None of that makes any list wrong. It's why I don't put a number next to a program. More in [Why college rugby rankings lie](/learn/why-college-rugby-rankings-lie).
+
+## Where programs sit in Rugby Campus's tiers
+
+Rugby Campus groups programs into four tiers based on recent seasons, not one week's ranking. Inside a tier the list is alphabetical: a tier is a group, not a rank.
+
+| Tier | What it means | Programs |
+| --- | --- | --- |
+| Tier 1 (strongest) | Regularly in the hunt for national titles. | [Brown University](/colleges/brown-university), [Life University](/colleges/life-university), [Lindenwood University](/colleges/lindenwood-university), [Saint Mary's College of California](/colleges/saint-mary-s-college-of-california), [St. Bonaventure University](/colleges/st-bonaventure-university), [United States Military Academy (Army)](/colleges/united-states-military-academy-army), [United States Naval Academy](/colleges/united-states-naval-academy), [University of California, Berkeley](/colleges/university-of-california-berkeley) |
+| Tier 2 | Competing in the playoffs most seasons. | [Arkansas State University](/colleges/arkansas-state-university), [Brigham Young University](/colleges/brigham-young-university), [Dartmouth College](/colleges/dartmouth-college), [Davenport University](/colleges/davenport-university), [Grand Canyon University](/colleges/grand-canyon-university), [Kutztown University](/colleges/kutztown-university), [Mount St. Mary's University](/colleges/mount-st-mary-s-university), [Pennsylvania State University](/colleges/pennsylvania-state-university), [Queens University of Charlotte](/colleges/queens-university-of-charlotte), [University of Arizona](/colleges/university-of-arizona), [University of Mary Washington](/colleges/university-of-mary-washington), [Walsh University](/colleges/walsh-university), [Wheeling University](/colleges/wheeling-university) |
+| Tier 3 | Solid programs that are in the hunt for playoff spots. | [Belmont Abbey College](/colleges/belmont-abbey-college), [California Polytechnic State University](/colleges/california-polytechnic-state-university), [California State University, Long Beach](/colleges/california-state-university-long-beach), [Colorado State University](/colleges/colorado-state-university), [Fairfield University](/colleges/fairfield-university), [Indiana Institute of Technology](/colleges/indiana-institute-of-technology), [Indiana University](/colleges/indiana-university), [Marian University](/colleges/marian-university), [Southern Nazarene University](/colleges/southern-nazarene-university), [The Ohio State University](/colleges/the-ohio-state-university), [University of California, Los Angeles (UCLA)](/colleges/university-of-california-los-angeles-ucla), [University of California, Santa Cruz](/colleges/university-of-california-santa-cruz), [University of Notre Dame](/colleges/university-of-notre-dame) |
+| Tier 4 | Programs with fewer playoff runs in recent seasons. | [Aquinas College](/colleges/aquinas-college), [Fordham University](/colleges/fordham-university), [McKendree University](/colleges/mckendree-university), [Santa Clara University](/colleges/santa-clara-university), [Siena University](/colleges/siena-college), [Southern Virginia University](/colleges/southern-virginia-university), [St. Thomas University (Florida)](/colleges/st-thomas-university-florida), [Thomas More University](/colleges/thomas-more-university), [United States Air Force Academy](/colleges/united-states-air-force-academy), [University of Colorado Boulder](/colleges/university-of-colorado-boulder), [University of Michigan](/colleges/university-of-michigan), [University of Rio Grande](/colleges/university-of-rio-grande), [University of San Diego](/colleges/university-of-san-diego), [University of Utah](/colleges/university-of-utah), [Western Washington University](/colleges/western-washington-university), [Wingate University](/colleges/wingate-university) |
+
+Tiers are slower than rankings on purpose. A program can top a list this season and still sit in Tier 2 or 3 here, because a tier reflects several seasons, not one. This season that applies to Walsh (No. 1 in Goff's final NCR D1 list, Tier 2 here), Marian (No. 4 in the same list, Tier 3) and Arizona (No. 4 in Goff's Week 15 D1A list, Tier 2).
+
+## How to use rankings when you're choosing
+
+- **Read the date first.** A fall D1A ranking is a halfway mark; the title is decided in the spring.
+- **Compare like with like.** NCR D1 and CRAA D1A are separate competitions, ranked separately.
+- **Use the lists to find programs, not to pick one.** Then ask the coach about next year's squad, game time and the course you want.
+
+For the strongest programs and how to choose between them, read [Best rugby colleges in America](/learn/best-rugby-colleges-usa). To see every program, use the [map](/map) or the [colleges list](/colleges).
+`.trim(),
+  },
+  {
     id: 3,
     slug: "when-college-rugby-programs-die",
     title: "When College Rugby Programs Die: What Recruits Should Learn",
@@ -367,7 +441,7 @@ In December 2023 Notre Dame College's rugby program won the NCR D1 national titl
 
 The program that had climbed hard over a decade, shaped a lot of lives including mine, did not lose because of results on the field. The ground disappeared under it.
 
-**Silver lining:** the program transferred to **Walsh University** in **North Canton, Ohio**. Many players and a lot of the culture carried across. In December 2026, Walsh won the NCR D1 national title. Find them on the [map](/map). If you had committed to NDC in late 2023 or early 2024, you learned the hard version of a real American higher-ed risk: small colleges can close, and rugby goes with them.
+**Silver lining:** the program transferred to **[Walsh University](/colleges/walsh-university)** in **North Canton, Ohio**. Many players and a lot of the culture carried across. In December 2026, Walsh won the NCR D1 national title. Find them on the [map](/map). If you had committed to NDC in late 2023 or early 2024, you learned the hard version of a real American higher-ed risk: small colleges can close, and rugby goes with them.
 
 ## Central Washington: varsity discontinued; club restart
 
@@ -421,7 +495,7 @@ If you want to go to the US to play rugby, go to play rugby. You can transfer. G
     excerpt: "A pathway map for playing college rugby in the USA: where the programs sit, how internationals and US high school players get in, and what to do first.",
     category: "Getting Started",
     publishedDate: "2026-09-30",
-    updatedDate: "2026-11-27",
+    updatedDate: "2026-12-16",
     readTime: "4 min read",
     content: `
 ## This is a pathway map, not a ranking
@@ -438,11 +512,11 @@ Two main governing bodies at the top:
 
 - **CRAA D1A**: spring 15s championship path.
 - **NCR D1**: fall 15s championship path.
-- Some schools sit lower or under both. For **2026–27, UCLA is doing both** (NCR D1 and CRAA D1A).
+- Some schools sit lower or under both. For **2026–27, [UCLA](/colleges/university-of-california-los-angeles-ucla) is doing both** (NCR D1 and CRAA D1A).
 
-We do **not** publish a numbered ranking. Lists disagree: Goff, NCR, CRAA. See [why rankings lie](/learn/why-college-rugby-rankings-lie). “Where should I play” = fit (level, academics, cost, climate, coach, game time), not last week’s poll. Start on the [map](/map) and [colleges](/colleges); dig into [Best rugby colleges](/learn/best-rugby-colleges-usa) for who is strong right now.
+We do **not** publish a numbered ranking. Lists disagree: Goff, NCR, CRAA. What each says this season: [College rugby rankings 2026–27](/learn/college-rugby-rankings). Why that matters: [why rankings lie](/learn/why-college-rugby-rankings-lie). “Where should I play” = fit (level, academics, cost, climate, coach, game time), not last week’s poll. Start on the [map](/map) and [colleges](/colleges); dig into [Best rugby colleges](/learn/best-rugby-colleges-usa) for who is strong right now.
 
-**Military academy caveat:** Army and Navy are excellent on the field. **You need U.S. citizenship to attend, apart from a small number of students nominated by their own government.** Factor that in early.
+**Military academy caveat:** [Army](/colleges/united-states-military-academy-army) and [Navy](/colleges/united-states-naval-academy) are excellent on the field. **You need U.S. citizenship to attend, apart from a small number of students nominated by their own government.** Factor that in early.
 
 ## Domestic high school path (short)
 
@@ -556,9 +630,9 @@ A good package is often a mix. Look at the total cost to attend, not just the ru
 
 Ivy League schools, including Brown and Dartmouth, give no athletic or merit scholarships. People hear that and cross them off. Don't. They give aid based on need instead, and a lot of it.
 
-- **Brown** is need-blind for international applicants from the Class of 2029, and meets full need for admitted international students who apply for aid with their admission application.
-- **Dartmouth** is need-blind for international applicants and meets 100% of demonstrated need.
-- **Notre Dame** is need-blind for international applicants and asks for the CSS Profile when you apply for aid.
+- **[Brown](/colleges/brown-university)** is need-blind for international applicants from the Class of 2029, and meets full need for admitted international students who apply for aid with their admission application.
+- **[Dartmouth](/colleges/dartmouth-college)** is need-blind for international applicants and meets 100% of demonstrated need.
+- **[Notre Dame](/colleges/university-of-notre-dame)** is need-blind for international applicants and asks for the CSS Profile when you apply for aid.
 
 Need-blind means asking for aid doesn't count against you in admission. For a middle-income family, a $90k-a-year school that meets full need can cost less than a $45k public university. The hard part is getting in: Brown and Dartmouth admit about 5% of applicants and Notre Dame about 11%, and admission is decided on your grades.
 
@@ -582,7 +656,7 @@ More on reaching out: [How college rugby recruitment works](/learn/how-college-r
 
 Aid rules can be different for international students. Check with the coach and the school's international office. This isn't visa advice.
 
-Army, Navy and Air Force are generally closed to international players.
+[Army](/colleges/united-states-military-academy-army), [Navy](/colleges/united-states-naval-academy) and [Air Force](/colleges/united-states-air-force-academy) are generally closed to international players.
 
 ## Agencies
 

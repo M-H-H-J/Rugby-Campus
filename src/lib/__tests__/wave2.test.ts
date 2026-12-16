@@ -319,11 +319,12 @@ describe('/ai-info', () => {
     expect(html).not.toMatch(/goff/i);
     expect(html).not.toMatch(/niche/i);
     expect(html).toContain('Why Tiers 1–4, not a 1–50 ranking');
-    expect(html).toContain('always labelled Featured');
+    expect(html).not.toMatch(/featured/i);
+    expect(html).toContain('One-on-one coaching with Hugh');
     expect(html).toContain('Rugby Campus is neutral on recruiting agencies');
     for (const [, path] of CITE_TABLE) expect(html).toContain(`href="https://www.rugbycampus.org${path}"`);
     expect(html).toContain('"@type":"WebPage"');
-    expect(dist('sitemap.xml')).toContain('<loc>https://www.rugbycampus.org/ai-info</loc><lastmod>2026-11-27</lastmod>');
+    expect(dist('sitemap.xml')).toContain('<loc>https://www.rugbycampus.org/ai-info</loc><lastmod>2026-12-16</lastmod>');
     const full = dist('llms-full.txt');
     expect(full).toContain('https://www.rugbycampus.org/ai-info');
     for (const f of KEY_FACTS) { expect(full).toContain(`- ${f}`); expect(html).toContain(f.replace(/'/g, '&#x27;')); }
@@ -340,7 +341,7 @@ describe.runIf(hasDist)('no broken links or missing assets in the build', () => 
     return existsSync(file(`dist${clean}`)) && statSync(file(`dist${clean}`)).isFile() || existsSync(file(`dist${clean}/index.html`));
   };
   it('every internal href, src, srcset and preload in every built page resolves', () => {
-    expect(htmlFiles.length).toBe(66);
+    expect(htmlFiles.length).toBe(67);
     const missing: string[] = [];
     for (const p of htmlFiles) {
       const html = dist(p);

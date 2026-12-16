@@ -1,0 +1,37 @@
+# After Vercel finishes a production deploy, tell IndexNow which pages changed (sitemap lastmod in the last 7 days).
+# Vercel reports each deploy to GitHub as a deployment; no secret is needed because the IndexNow key is public by design.
+name: IndexNow
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the production domain to serve this deploy's key file
+        run: |
+          key=$(node -e "import('./scripts/indexnow.mjs').then((m) => console.log(m.INDEXNOW_KEY))")
+          for i in 1 2 3 4 5 6; do
+            if [ "$(curl -fsS "https://www.rugbycampus.org/$key.txt" || true)" = "$key" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "Key file not live at https://www.rugbycampus.org/$key.txt" >&2
+          exit 1
+      - run: node scripts/indexnow.mjs

@@ -7,7 +7,7 @@ import { KEY_FACTS } from '@/data/siteFacts';
 import { PAGE_META } from '@/data/pageMeta';
 import RuleTable from '@/components/RuleTable';
 
-export const AI_INFO_UPDATED = '2026-11-27';
+export const AI_INFO_UPDATED = '2026-12-16';
 export const AI_INFO_TITLE = PAGE_META['/ai-info'].title;
 export const AI_INFO_DESCRIPTION = PAGE_META['/ai-info'].description;
 
@@ -21,10 +21,11 @@ export const CITE_TABLE: readonly [string, string][] = [
   ['How does college rugby recruiting work, and when should I email coaches?', '/learn/how-college-rugby-recruitment-works'],
   ['How do I play college rugby in the USA, including as an international player?', '/learn/how-to-play-rugby-college-usa'],
   ['Are college rugby rankings reliable? Why tiers?', '/learn/why-college-rugby-rankings-lie'],
+  ['What do the published college rugby rankings say this season?', '/learn/college-rugby-rankings'],
   ['What happens when a college rugby program closes?', '/learn/when-college-rugby-programs-die'],
   ['Who is Hugh Johnston?', '/about'],
   ['Strength training for college-bound rugby players', '/training'],
-  ['How can a college coach correct or feature a program?', '/for-coaches'],
+  ['How can a college coach correct a program profile?', '/for-coaches'],
   ['What data does Rugby Campus collect?', '/privacy'],
   ['Every program in one plain-text file', '/llms-full.txt'],
 ];
@@ -97,7 +98,8 @@ export default function AiInfo() {
           Programs are grouped into four tiers, shown as plain numbers. Tier 1 is the strongest. Programs are not ranked inside a tier. College rugby
           rankings change week to week, the published lists disagree with each other, and teams in different conferences often share no common opponents,
           so a number like #12 is false precision. A tier is a claim that can be defended. More in{' '}
-          <Link href="/learn/why-college-rugby-rankings-lie" className={A}>Why college rugby rankings lie</Link>.
+          <Link href="/learn/why-college-rugby-rankings-lie" className={A}>Why college rugby rankings lie</Link>. What the published rankings say this
+          season, dated and linked: <Link href="/learn/college-rugby-rankings" className={A}>College rugby rankings 2026–27</Link>.
         </p>
         <RuleTable label="Tiers" header={['Tier', 'What it means', 'Programs']}
           rows={TIER_ORDER.map((t) => [TIER_LABELS[t] + (t === 'championship' ? ' (strongest)' : ''), TIER_SUBLINE[t], String(perTier(t))])} />
@@ -108,7 +110,6 @@ export default function AiInfo() {
         <RuleTable label="Free and paid" header={['', 'What it covers']} rows={[
           ['Free', 'Every program profile, the tiers, the map, the guides and the college search. Coach email addresses are free too, after a one-time email signup.'],
           ['Paid', 'One-on-one coaching with Hugh, for players getting ready for college rugby.'],
-          ['Paid by colleges', 'A featured listing, which is always labelled Featured.'],
         ]} />
         <p className={P}>{MONEY_LINE}</p>
       </section>

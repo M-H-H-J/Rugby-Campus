@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
-import { SITE_NAME, SITE_URL } from '@/config';
+import { HOME_TITLE, SITE_NAME, SITE_URL } from '@/config';
 import { OG_HEIGHT, OG_WIDTH, SITE_OG, shareCardFor } from '@/data/shareImages';
-
-const HOME_TITLE = `${SITE_NAME} | Best Rugby Colleges in America, Mapped`;
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, value: string) {
   let el = document.querySelector(selector) as HTMLMetaElement | null;
