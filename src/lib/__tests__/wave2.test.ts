@@ -407,9 +407,9 @@ describe('"How did you find us?" (optional, after sign-up only)', () => {
     expect(body).not.toMatch(/email_subscribers|contacts/);
     expect(body).not.toMatch(/\b(DELETE|TRUNCATE|DROP TABLE)\b/);
   });
-  it('the privacy page says what it stores, and that no email goes with it', () => {
-    expect(src('src/pages/Privacy.tsx')).toContain('"How did you find us?" (optional)');
-    expect(src('src/pages/Privacy.tsx')).toContain('Saved without your email, name or IP address');
+  it('the privacy notice says what it stores, and that no email goes with it', () => {
+    expect(src('src/components/PrivacyNotice.tsx')).toContain('The optional "How did you find us?" answer');
+    expect(src('src/components/PrivacyNotice.tsx')).toContain('saved without your email, name or IP address');
   });
 });
 

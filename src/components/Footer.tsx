@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Check } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { captureEmail } from '@/lib/supabase';
 import { useSaveState } from '@/lib/useSaveState';
 import SaveError from '@/components/SaveError';
 import PrivacyNote from '@/components/PrivacyNote';
+import PrivacyNotice, { OPEN_PRIVACY_EVENT } from '@/components/PrivacyNotice';
 import FoundUsPrompt from '@/components/FoundUsPrompt';
 import { CONTACT_EMAIL, MONEY_LINE } from '@/config';
 
@@ -14,6 +15,19 @@ export default function Footer() {
   // The homepage has its own newsletter band; one sign-up per screen is enough.
   const [location] = useLocation();
   const showNewsletter = location !== '/';
+  const onPrivacyPage = location === '/privacy';
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const privacyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const open = () => {
+      setPrivacyOpen(true);
+      requestAnimationFrame(() => privacyRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    };
+    if (window.location.hash === '#privacy') open();
+    window.addEventListener(OPEN_PRIVACY_EVENT, open);
+    return () => window.removeEventListener(OPEN_PRIVACY_EVENT, open);
+  }, []);
 
   const subscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,9 +101,23 @@ export default function Footer() {
           <p className="text-white/75 text-[11px] leading-relaxed">Program information can be incomplete or change; verify with the school or coach.</p>
           <p className="text-white/75 text-[11px] leading-relaxed">{MONEY_LINE}</p>
           <div className="flex flex-col sm:flex-row justify-between gap-3">
-            <p className="text-white/70 text-[11px]">© 2026 Rugby Campus. <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link> · <Link href="/ai-info" className="hover:text-white transition-colors">For AI assistants</Link></p>
+            <p className="text-white/70 text-[11px]">
+              © 2026 Rugby Campus.{' '}
+              {onPrivacyPage ? <span className="text-white">Privacy</span> : (
+                <button type="button" onClick={() => setPrivacyOpen((o) => !o)} aria-expanded={privacyOpen} aria-controls="privacy"
+                  className="inline-flex items-center gap-0.5 hover:text-white transition-colors">
+                  Privacy <ChevronDown size={11} aria-hidden="true" className={`transition-transform ${privacyOpen ? 'rotate-180' : ''}`} />
+                </button>
+              )}
+              {' · '}<Link href="/ai-info" className="hover:text-white transition-colors">For AI assistants</Link>
+            </p>
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-white/70 hover:text-white text-[11px] transition-colors">{CONTACT_EMAIL}</a>
           </div>
+          {!onPrivacyPage && (
+            <div id="privacy" ref={privacyRef} hidden={!privacyOpen} className="max-w-2xl scroll-mt-6">
+              <PrivacyNotice dark />
+            </div>
+          )}
         </div>
       </div>
     </footer>
