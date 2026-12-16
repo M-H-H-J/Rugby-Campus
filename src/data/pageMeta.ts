@@ -21,7 +21,7 @@ export const PAGE_META = {
   },
   '/learn': {
     title: 'College Rugby Guides',
-    description: 'Guides on US college rugby: the best programs, how recruitment works, why rankings mislead, scholarships, and what happens when programs die.',
+    description: 'Guides on US college rugby: the best programs, this season\'s rankings, how recruitment works, scholarships, and what happens when programs die.',
   },
   '/training': {
     title: 'Rugby Training',

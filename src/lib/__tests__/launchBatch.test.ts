@@ -126,7 +126,8 @@ describe('launch fixes, 3 Nov 2026', () => {
   });
 
   it('money line and Featured label', () => {
-    expect(MONEY_LINE).toBe('How the site makes money: free for players. Revenue comes from paid one-on-one coaching, and colleges may pay for a featured listing, which is always labelled Featured.');
+    // Hugh, Dec 2026: Featured listings are cut; the coaching line stays word for word.
+    expect(MONEY_LINE).toBe('How the site makes money: free for players. Revenue comes from paid one-on-one coaching.');
     expect(copyOf('src/components/Footer.tsx')).toContain('MONEY_LINE');
     expect(renderToStaticMarkup(createElement(FeaturedBadge))).toContain('Featured');
     // Not used anywhere yet.

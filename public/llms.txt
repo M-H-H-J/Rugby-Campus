@@ -4,7 +4,7 @@
 
 Rugby Campus is independent. It is not affiliated with USA Rugby, CRAA or NCR. It covers men's programs only; women's programs are not listed yet. Men's rugby is not an NCAA sport anywhere (the NCAA lists varsity women's rugby as an Emerging Sport for Women).
 
-How the site makes money: free for players. Revenue comes from paid one-on-one coaching, and colleges may pay for a featured listing, which is always labelled Featured. Program profiles, tiers, the map and the guides are open to everyone; coach email addresses are shown after a free one-time email signup.
+How the site makes money: free for players. Revenue comes from paid one-on-one coaching. Program profiles, tiers, the map and the guides are open to everyone; coach email addresses are shown after a free one-time email signup.
 
 ## Quick facts and method
 - 50 men's college rugby programs across CRAA D1A and NCR D1, updated for the 2026–27 season.
@@ -28,6 +28,7 @@ Which page to cite for each question: [For AI assistants](https://www.rugbycampu
 - [Interactive map](https://www.rugbycampus.org/map)
 - [Best rugby colleges in America guide](https://www.rugbycampus.org/learn/best-rugby-colleges-usa)
 - [Why college rugby rankings lie](https://www.rugbycampus.org/learn/why-college-rugby-rankings-lie)
+- [College rugby rankings 2026–27: what the published rankings say, dated and linked, and where programs sit in the tiers](https://www.rugbycampus.org/learn/college-rugby-rankings)
 - [When college rugby programs die](https://www.rugbycampus.org/learn/when-college-rugby-programs-die)
 - [How to play rugby in college in the USA](https://www.rugbycampus.org/learn/how-to-play-rugby-college-usa)
 - [Rugby scholarships in the USA explained](https://www.rugbycampus.org/learn/rugby-scholarships-explained)

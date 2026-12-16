@@ -66,6 +66,6 @@ describe('launch fixes (Oct 2026)', () => {
       expect(text.includes(bad), bad).toBe(false);
     }
     const best = articles.find((a) => a.slug === 'best-rugby-colleges-usa')!.content;
-    expect(best).toContain('At the top of NCR D1 are **Walsh, St. Bonaventure and Brown**: Walsh won the 2026 title');
+    expect(best).toContain('At the top of NCR D1 are **[Walsh](/colleges/walsh-university), [St. Bonaventure](/colleges/st-bonaventure-university) and [Brown](/colleges/brown-university)**: Walsh won the 2026 title');
   });
 });

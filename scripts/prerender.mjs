@@ -19,7 +19,7 @@ await build({ ...shared, entryPoints: [resolve(root, 'scripts/page-entry.tsx')],
   // react-dom/server is CommonJS and requires Node built-ins.
   banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" } });
 const { renderPage, PRIVACY_UPDATED, PRIVACY_TITLE, PRIVACY_DESCRIPTION, AI_INFO_UPDATED, AI_INFO_TITLE, AI_INFO_DESCRIPTION, CITE_TABLE } = await import(pathToFileURL(pagesTmp).href);
-const { colleges, articles, formatGuideDate, collegeUpdated, tierNumber, HOME_HEADLINE, homeDescription, MONEY_LINE, HUGH_TITLE, HUGH_SOURCES, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, SITE_URL, SITE_NAME, CONTACT_EMAIL, costText, climateText, weatherSentence, climateFromTemps, airportRows, rugbyAidText, SAFETY_TEXT, SAFETY_URL, CAMPUS_FEEL_LABEL, SIZE_LABEL, sizeBand, isVeryHot, VERY_HOT_LABEL, sizeText, mlrSummary, visibleBadges, shareCardFor, guideCard, OG_WIDTH, OG_HEIGHT, campusSources, CAMPUS_SIZES, startsTable, readTable, KEY_FACTS, GUIDE_TAKEAWAYS, PAGE_META, fullTitleFor, mapDescription, collegeTitle, collegeMetaDescription, collegeShareCard, monthYear, DATA_REVIEWED, SEASON_LINE, headingId, guideSections, GUIDES_WITH_CONTENTS } = await import(pathToFileURL(tmp).href);
+const { colleges, articles, formatGuideDate, collegeUpdated, tierNumber, HOME_HEADLINE, HOME_TITLE, homeDescription, MONEY_LINE, HUGH_TITLE, HUGH_SOURCES, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, SITE_URL, SITE_NAME, CONTACT_EMAIL, costText, climateText, weatherSentence, climateFromTemps, airportRows, rugbyAidText, SAFETY_TEXT, SAFETY_URL, CAMPUS_FEEL_LABEL, SIZE_LABEL, sizeBand, isVeryHot, VERY_HOT_LABEL, sizeText, mlrSummary, visibleBadges, shareCardFor, guideCard, OG_WIDTH, OG_HEIGHT, campusSources, CAMPUS_SIZES, startsTable, readTable, KEY_FACTS, GUIDE_TAKEAWAYS, PAGE_META, fullTitleFor, mapDescription, collegeTitle, collegeMetaDescription, collegeShareCard, monthYear, DATA_REVIEWED, SEASON_LINE, headingId, guideSections, GUIDES_WITH_CONTENTS, similarPrograms } = await import(pathToFileURL(tmp).href);
 const searchFacts = JSON.parse(readFileSync(resolve(root, 'src/data/collegeSearchFacts.json'), 'utf8')).colleges;
 
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
@@ -55,7 +55,7 @@ const header = `<header class="prerender-header"><div class="prerender-header-in
  *  preload: extra <link rel="preload"> markup for the page's first image. */
 function page({ path, title, fullTitle: givenTitle, description, jsonld, body, image, noindex = false, file, lastmod, app = false, preload = '' }) {
   const url = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
-  const fullTitle = givenTitle ?? (path === '/' ? `${SITE_NAME} | Best Rugby Colleges in America, Mapped` : `${title} | ${SITE_NAME}`);
+  const fullTitle = givenTitle ?? (path === '/' ? HOME_TITLE : `${title} | ${SITE_NAME}`);
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ORG, PERSON, WEBSITE, ...jsonld] });
   const card = typeof image === 'string' ? null : image ?? shareCardFor(path);
   const shareImage = absUrl(card ? card.file : image);
@@ -195,7 +195,7 @@ for (const c of colleges) {
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: 'Colleges', item: `${SITE_URL}/colleges` },
         { '@type': 'ListItem', position: 3, name: c.name, item: `${SITE_URL}/colleges/${c.slug}` }] }],
-    body: `<h1>${esc(c.name)} Rugby</h1><p><strong>${esc(c.affiliation)} · ${esc(c.conference)} · ${esc(TIER_LABELS[c.tier])}</strong><br>${esc(c.location)}</p><p>${esc(c.description)}</p>
+    body: `<h1>${esc(c.name)} Rugby</h1><p><strong>${esc(c.affiliation)} · ${esc(c.conference)} · ${esc(TIER_LABELS[c.tier])}</strong><br>${esc(c.location)}<br>Last checked <time datetime="${collegeUpdated(c.slug)}">${esc(formatGuideDate(collegeUpdated(c.slug)))}</time></p><p>${esc(c.description)}</p>
     ${visibleBadges(c.badges).length ? `<p><strong>${visibleBadges(c.badges).map(esc).join(' · ')}</strong></p>` : ''}
     <h2>Head coach</h2><p>${c.coachName ? `${esc(c.coachName)}.${c.coachEmail ? ' Email available on the page after a free one-time signup.' : ''}` : 'Head coach not confirmed yet. To be confirmed.'}</p>
     ${club}${c.contactNote ? `<p>${esc(c.contactNote)}</p>` : ''}
@@ -205,6 +205,8 @@ for (const c of colleges) {
     ${mlr.drafted > 0 ? `<p>${esc(mlr.breakdown)}${c.mlrNote ? ` ${esc(c.mlrNote)}` : ''} ${esc(mlr.explainer)}</p><p>${esc(mlr.sources)}</p>` : ''}
     ${factsHtml(c.slug)}
     ${c.achievements.length ? `<h2>Recent achievements</h2><ul>${c.achievements.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+    <p>Thinking about this program? Compare it with the rest in the <a href="/learn/best-rugby-colleges-usa">best rugby colleges in America guide</a>.</p>
+    <h2>Similar programs</h2><ul>${similarPrograms(c, colleges).map((o) => `<li><a href="/colleges/${o.slug}">${esc(o.name)} rugby</a> — ${esc(TIER_LABELS[o.tier])} · ${esc(o.affiliation)} · ${esc(o.location)}</li>`).join('')}</ul>
     <p><a href="/colleges">All programs</a> · <a href="/map">Map</a> · <a href="/about">About</a></p>`,
   });
 }

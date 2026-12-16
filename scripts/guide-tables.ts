@@ -1,7 +1,7 @@
 // Builds the data tables in the Best Rugby Colleges guide from colleges.ts and collegeSearchFacts.json, so the guide
 // never states a tier, label, title or cost the profiles don't. `node scripts/gen-guide-tables.mjs` rewrites them in
 // src/data/articles.ts; src/lib/__tests__/wave2.test.ts fails when they drift from the data.
-import { colleges, tierNumber, TIER_ORDER, type College } from '@/data/colleges';
+import { colleges, tierNumber, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, type College } from '@/data/colleges';
 import { visibleBadges } from '@/lib/search/display';
 import factsFile from '@/data/collegeSearchFacts.json';
 import type { CollegeFacts, FactsFile } from '@/lib/search/facts';
@@ -83,7 +83,17 @@ export function fitTable(): string {
   ]);
 }
 
-/** The blocks gen-guide-tables.mjs writes into the guide. It finds each old block by its first line. */
+/** Every program in its tier, alphabetical inside a tier (the rankings round-up). */
+export function tierTable(): string {
+  return table(['Tier', 'What it means', 'Programs'], TIER_ORDER.map((t) => [
+    `${TIER_LABELS[t]}${t === 'championship' ? ' (strongest)' : ''}`,
+    TIER_SUBLINE[t],
+    colleges.filter((c) => c.tier === t).sort(byName).map(link).join(', '),
+  ]));
+}
+
+/** The blocks gen-guide-tables.mjs writes into the guides. It finds each old block by its first line. */
 export const GUIDE_BLOCKS: Record<string, string[]> = {
   'best-rugby-colleges-usa': [programTable(), bodyTable(), selectivityTable(), fitTable(), varsityList()],
+  'college-rugby-rankings': [tierTable()],
 };

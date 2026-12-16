@@ -1,6 +1,6 @@
 export { colleges, TIER_LABELS, TIER_ORDER, TIER_SUBLINE, SEASON_LABEL, DATA_REVIEWED, collegeUpdated, tierNumber } from '@/data/colleges';
 export { articles, formatGuideDate } from '@/data/articles';
-export { SITE_URL, SITE_NAME, CONTACT_EMAIL, HOME_HEADLINE, homeDescription, MONEY_LINE, HUGH_TITLE, HUGH_SOURCES } from '@/config';
+export { SITE_URL, SITE_NAME, CONTACT_EMAIL, HOME_HEADLINE, HOME_TITLE, homeDescription, MONEY_LINE, HUGH_TITLE, HUGH_SOURCES } from '@/config';
 export { costText } from '@/lib/search/cost';
 export { climateText, weatherSentence, climateFromTemps, airportRows, rugbyAidText, SAFETY_TEXT, SAFETY_URL, CAMPUS_FEEL_LABEL, SIZE_LABEL, sizeBand, isVeryHot, VERY_HOT_LABEL, sizeText, mlrSummary, visibleBadges } from '@/lib/search/display';
 export { shareCardFor, guideCard, OG_WIDTH, OG_HEIGHT } from '@/data/shareImages';
@@ -11,3 +11,4 @@ export { PAGE_META, fullTitleFor, mapDescription } from '@/data/pageMeta';
 export { collegeTitle, collegeMetaDescription, collegeShareCard, monthYear } from '@/lib/collegeMeta';
 export { SEASON_LINE } from '@/lib/seasonLine';
 export { headingId, guideSections, GUIDES_WITH_CONTENTS } from '@/lib/markdownTable';
+export { similarPrograms } from '@/lib/similarPrograms';

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { colleges } from '@/data/colleges';
-import { HOME_HEADLINE, HUGH_TITLE, SITE_NAME, homeDescription } from '@/config';
+import { HOME_HEADLINE, HOME_TITLE, HUGH_TITLE, SITE_NAME, homeDescription } from '@/config';
 import { PAGE_META, fullTitleFor, mapDescription } from '@/data/pageMeta';
 import { collegeMetaDescription, collegeShareCard, collegeTitle } from '@/lib/collegeMeta';
 import { SEASON_LINE } from '@/lib/seasonLine';
@@ -89,7 +89,7 @@ describe('search engines and AI assistants (Prompt 8)', () => {
   });
   it.runIf(hasDist)('prerendered title and description match what the live page sets, on every route', () => {
     const routes: [string, string, string][] = [
-      ['index.html', `${SITE_NAME} | Best Rugby Colleges in America, Mapped`, homeDescription(colleges.length)],
+      ['index.html', HOME_TITLE, homeDescription(colleges.length)],
       ['map/index.html', fullTitleFor(PAGE_META['/map']), mapDescription(colleges.length)],
       ...(['/colleges', '/learn', '/training', '/about', '/for-coaches', '/privacy', '/ai-info'] as const)
         .map((p) => [`${p.slice(1)}/index.html`, fullTitleFor(PAGE_META[p]), PAGE_META[p].description] as [string, string, string]),

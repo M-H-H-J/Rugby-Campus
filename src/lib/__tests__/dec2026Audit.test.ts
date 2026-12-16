@@ -84,7 +84,7 @@ describe('2026 NCR D1 season (Prompt 2)', () => {
     const die = guide('when-college-rugby-programs-die');
     expect(die.content).toContain('In December 2026, Walsh won the NCR D1 national title.');
     expect(die.content).not.toContain('legitimate NCR D1 side now');
-    expect(guide('best-rugby-colleges-usa').updatedDate).toBe('2026-12-13');
+    expect(guide('best-rugby-colleges-usa').updatedDate).toBe('2026-12-16');
     expect(die.updatedDate).toBe('2026-12-13');
   });
   it('site facts keep 2025 and add 2026', () => {
